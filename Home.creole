@@ -68,7 +68,9 @@ If you questions and comments or you would like to be notified about new version
 
 == Common commands and examples ==
 
-==== //"De novo" phylogenetic tree building with any sets of genomes// ====
+
+==== "De novo" phylogenetic tree building with any sets of genomes ====
+
 If you would like to build a phylogenetic tree using any set of private or public genomes all you need to do is creating a folder in the {{{input}}} folder and copy inside one multifasta file (with extension ".faa") for each genome containing the peptidic sequences. If you call this folder "my_genomes" here is the command you need to call:
 {{{
 #!bash
@@ -76,7 +78,9 @@ $ ./phylophlan.py -u my_genomes
 }}}
 when finished, the resulting tree will appear in the {{{output/my_genomes}}} folder.
 
-==== //Example 1: Corynebacterium "de novo" phylogenetic tree building// ====
+
+==== Example 1: Corynebacterium "de novo" phylogenetic tree building ====
+
 You can try out this operation ({{{-u}}}) using an example included in the PhyloPhlAn package you downloaded called {{{example_corynebacteria}}} and stored in the {{{input}}} folder. In contains a protein multifasta file for each of the 30 genomes available for the [[http://wikipedia.org/wiki/Corynebacterium|Corynebacterium genus]] as February 2012 plus two [[http://wikipedia.org/wiki/Streptomyces|Streptomyces]] genomes as a meaningful outgroup. As mentioned above, the command for obtaining the phylogenetic tree is:
 {{{
 #!bash
@@ -88,7 +92,8 @@ In the {{{output/example_corynebacteria/}}} folder you'll find a [[http://en.wik
 
 Also the full three of life reported above has been originally generated in this way. Notice that the concatenated alignment used to generate the tree with FastTree is stored in {{{data/example_corynebacteria/aln.fna}}} and can be used as input for other phylogenetic reconstruction software such as [[https://github.com/stamatak/standard-RAxML|RAxML]] or [[http://www.megasoftware.net/|Mega]] among [[http://en.wikipedia.org/wiki/List_of_phylogenetics_software|many others]].
 
-==== //Inserting new genomes to the tree of life// ====
+
+==== Inserting new genomes to the tree of life ====
 
 PhyloPhlAn let you insert a genome (or a set of genomes) into the already built microbial tree of life (containing >3,000 genomes, see figure and tree files above). Also in this case you need to create a dedicated folder (e.g. {{{my_genomes_to_insert}}}) in the {{{input}}} folder to store the protein multifasta files of interest. The command is:
 {{{
@@ -99,7 +104,8 @@ If possible, we would recommend to use as many threads as possible ({{{--nproc}}
 
 The resulting tree file {{{output/my_genomes_to_insert/my_genomes_to_insert.tree.int.nwk}}} can be inspected with tree visualization software to check where the new genomes are rooted and their relations with already well characterized strains.
 
-==== //Example 2: inserting Lactobacillus and Sulfolobus genomes into the tree of life// ====
+
+==== Example 2: inserting Lactobacillus and Sulfolobus genomes into the tree of life ====
 
 As an example of insertion, we included in the {{{input}}} folder contained in the PhyloPhlAn package, three genomes recently sequenced and not yet included into the PhyloPhlAn tree and repository. These are two [[http://wikipedia.org/wiki/Lactobacillus|Lactobacillus]] and one [[http://wikipedia.org/wiki/Sulfolobus|Sulfolobus]] genomes available in IMG (accessions [[http://img.jgi.doe.gov/cgi-bin/w/main.cgi?section=TaxonDetail&page=taxonDetail&taxon_oid=2511231185|2511231185]], [[http://img.jgi.doe.gov/cgi-bin/w/main.cgi?section=TaxonDetail&page=taxonDetail&taxon_oid=2519899592|2519899592]], and [[http://img.jgi.doe.gov/cgi-bin/w/main.cgi?section=TaxonDetail&page=taxonDetail&taxon_oid=2524023197|2524023197]] respectively). 
 {{{
@@ -108,7 +114,8 @@ $ ./phylophlan.py -i example_insertion --nproc 16
 }}}
 The resulting file {{{example_insertion.tree.int.nwk}}} now contains the thousands of genomes in the PhyloPhlAn repository as well as the three "new" genomes.
 
-==== //Imputing taxonomic labels for newly integrated genomes// ====
+
+==== Imputing taxonomic labels for newly integrated genomes ====
 
 You can also ask PhyloPhlAn to try to automatically assign a taxonomic labels to the genomes integrated into the tree of life ({{{-i}}} option introduced above). This is possible simply adding the {{{-t}}} flag (for taxonomic analysis) to the same command line:
 {{{
@@ -117,7 +124,8 @@ $ ./phylophlan.py -i -t my_genomes_to_insert --nproc 16
 }}}
 In addition to the {{{output/my_genomes_to_insert/my_genomes_to_insert.tree.int.nwk}}} file, you will obtain tab-separated text files with the most confident taxonomic predictions for your genomes in the {{{output/my_genomes_to_insert/}}} folder.
 
-==== //Example 3: predicting the taxonomic labels of three "new" genomes// ====
+
+==== Example 3: predicting the taxonomic labels of three "new" genomes ====
 
 Suppose you don't know the taxonomic labels of the Lactobacillus and Sulfolobus genomes used as examples above, possibly because of insufficient phenotipic characterization or because you obtained them with metagenomic assembly. You can call the PhyloPhlAn taxonomic imputation pipeline as:
 {{{ 
