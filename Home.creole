@@ -1,5 +1,4 @@
-﻿
-== **PhyloPhlAn: microbial Tree of Life using 400 universal proteins** ==
+﻿== PhyloPhlAn: microbial Tree of Life using 400 universal proteins ==
 
 PhyloPhlAn is a computational pipeline for reconstructing highly accurate and resolved phylogenetic trees based on whole-genome sequence information. 
 The pipeline is scalable to thousands of genomes and uses the most conserved 400 proteins for extracting the phylogenetic signal. PhyloPhlAn also 
@@ -12,14 +11,15 @@ The main features of PhyloPhlAn are:
 * taxonomy estimation for the newly inserted genomes
 * taxonomic curation for the produced phylogenetic trees
 
-== **new PhyloPhlAn implementation** [alpha version] ==
+
+== new PhyloPhlAn implementation [alpha version] ==
 
 We are developing a new version of PhyloPhlAn and [[https://bitbucket.org/nsegata/phylophlan/wiki/phylophlan2|here]] you can find the new PhyloPhlAn wiki page.
 
 Please note that it is still an alpha release available in the {{{dev}}} branch of the repository.
 
 
-== **Obtaining PhyloPhlAn** ==
+== Obtaining PhyloPhlAn ==
 
 PhyloPhlAn can be  [[https://bitbucket.org/nsegata/phylophlan/get/default.tar.gz|downloaded here]] or accessed from our [[https://bitbucket.org/nsegata/phylophlan|live source code repository]].
 
@@ -34,7 +34,9 @@ PhyloPhlAn has been developed and tested on Unix-based systems. On Windows or Ma
 
 ----
 
-== **Citing PhyloPhlAn** ==
+
+== Citing PhyloPhlAn ==
+
 If you find the software or methodology useful, please cite the accompanying manuscript:
 
 [[http://www.ncbi.nlm.nih.gov/pubmed/23942190|PhyloPhlAn is a new method for improved phylogenetic and taxonomic placement of microbes]] \\
@@ -44,7 +46,6 @@ Nature Communications 4, 2013
 You can download PhyloPhlAn's [[https://bitbucket.org/nsegata/phylophlan/wiki/bs_tree.reroot.nwk|inferred phylogenetic tree as a Newick file]] (with bootstrapping support) in which the genome 
 labels are encoded with [[http://img.jgi.doe.gov/cgi-bin/w/main.cgi|IMG]] taxon ID (prefixed with 't'). The same tree with leaf nodes annotated with labels for [[https://bitbucket.org/nsegata/phylophlan/wiki/bs_tree.reroot.spe_labels.nwk|species]], [[https://bitbucket.org/nsegata/phylophlan/wiki/bs_tree.reroot.gen_labels.nwk|genera]], [[https://bitbucket.org/nsegata/phylophlan/wiki/bs_tree.reroot.fam_labels.nwk|families]], and [[https://bitbucket.org/nsegata/phylophlan/wiki/bs_tree.reroot.phy_labels.nwk|phyla]] are available. In addition, we provide the [[https://bitbucket.org/nsegata/phylophlan/src/ee2e2ed911c8/data/ppaalns/ppa.aln.tar.bz2|400 alignments]], and the [[https://bitbucket.org/nsegata/phylophlan/wiki/ppafull.aln.faa.tar.bz2|subsampled concatenated alignment]].
 
-
 ----
 
 The image below reports the comprehensive, automated, and high-resolution microbial tree of life with taxonomic annotations obtained with PhyloPhlAn.
@@ -53,9 +54,10 @@ It contains a total of 3,737 microbial genomes
 {{https://bitbucket.org/nsegata/phylophlan/wiki/phylophlan.png|PhyloPhlAn}}
 
 A high-resolution version of this image can be downloaded [[https://bitbucket.org/nsegata/phylophlan/wiki/phylophlan.hr.png|here]].
- 
 
-== **Updates and mailing list** ==
+
+== Updates and mailing list ==
+
 Software updates will be posted on the [[https://bitbucket.org/nsegata/phylophlan/|bitbucket repository]]. You are more than welcome to use the [[https://bitbucket.org/nsegata/phylophlan/issues|Issue Tracking system]] on Bitbucket (or email [[mailto:nsegata@hsph.harvard.edu|us]]) to provide feedback, report bugs, and suggest/request new features.
 
 If you questions and comments or you would like to be notified about new version, new features, or any other news related to PhyloPhlAn please join our mailing list:
@@ -64,7 +66,7 @@ If you questions and comments or you would like to be notified about new version
 
 ----
 
-== **Common commands and examples** ==
+== Common commands and examples ==
 
 ==== //"De novo" phylogenetic tree building with any sets of genomes// ====
 If you would like to build a phylogenetic tree using any set of private or public genomes all you need to do is creating a folder in the {{{input}}} folder and copy inside one multifasta file (with extension ".faa") for each genome containing the peptidic sequences. If you call this folder "my_genomes" here is the command you need to call:
@@ -131,8 +133,8 @@ Lactobacillus_rhamnosus_LRHMDP3 d__Bacteria.p__Firmicutes.c__Bacilli.o__Lactobac
 As expected, the all three genomes are assigned to the right genera. The two lactobacilli could also be assigned to the right species ({{{s__rhamnosus}}}) whereas PhyloPhlAn does not find enough support to assign the Sulfolobus genome to the "acidocaldarius" species.
 
 
+== All command line options and parameters ==
 
-== **All command line options and parameters** ==
 {{{
 $ ./phylophlan.py -h
 usage: phylophlan.py [-h] [-i] [-u] [-t] [--tax_test TAX_TEST] [-c]
@@ -178,19 +180,23 @@ optional arguments:
 
 }}}
 
-== **External Software Dependencies** ==
+
+== External Software Dependencies ==
+
 * [[http://www.drive5.com/muscle/|muscle]] version v3.8.31 or higher must be present in the system path and called "muscle"
 * [[http://www.drive5.com/usearch/|usearch]] version v5.2.32 (notice that version 6 is currently NOT supported) must be present in the system path and called "usearch"
 * [[http://www.microbesonline.org/fasttree/|FastTree]] version 2.1 or higher must be present in the system path and called "FastTree"
 * [[http://biopython.org/wiki/Download|Biopython]] it is a PyPhlAn dependency, actually, but used inside PhyloPhlAn
 
-== **Acknowledgements** ==
+
+== Acknowledgements ==
+
 The authors of PhyloPhlAn would like to thank Ashlee Earl and the Human Microbiome Project Strains Working Group for insightful suggestions, Morgan 
 Price for his helpful comments on applying FastTree, and Levi Waldron, Joshua Reyes and Timothy Tickle for their suggestions on methodology and tree 
 visualization
 
 
-== **Change log** ==
+== Change log ==
 
 Changes in version 0.99 (8 May 2013)
 {{{
