@@ -1,0 +1,254 @@
+<phyloxml xmlns="http://www.phyloxml.org" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.phyloxml.org http://www.phyloxml.org/1.10/phyloxml.xsd">
+  <phylogeny rooted="true">
+    <clade>
+      <branch_length>1.0</branch_length>
+      <clade>
+        <branch_length>1.269985</branch_length>
+        <confidence type="unknown">0.995</confidence>
+        <clade>
+          <branch_length>0.28664</branch_length>
+          <confidence type="unknown">1.0</confidence>
+          <clade>
+            <branch_length>0.41938</branch_length>
+            <confidence type="unknown">1.0</confidence>
+            <clade>
+              <branch_length>0.29003</branch_length>
+              <clade>
+                <branch_length>0.50066</branch_length>
+                <confidence type="unknown">1.0</confidence>
+                <clade>
+                  <branch_length>0.3843</branch_length>
+                  <confidence type="unknown">1.0</confidence>
+                  <clade>
+                    <name>C_genitalium_ATCC33030</name>
+                    <branch_length>0.50934</branch_length>
+                  </clade>
+                  <clade>
+                    <name>C_lipophiloflavum_DSM44291</name>
+                    <branch_length>0.58779</branch_length>
+                  </clade>
+                </clade>
+                <clade>
+                  <branch_length>0.58533</branch_length>
+                  <confidence type="unknown">1.0</confidence>
+                  <clade>
+                    <name>C_ammoniagenes_DSM20306</name>
+                    <branch_length>0.57213</branch_length>
+                  </clade>
+                  <clade>
+                    <branch_length>0.26544</branch_length>
+                    <confidence type="unknown">1.0</confidence>
+                    <clade>
+                      <branch_length>0.3135</branch_length>
+                      <confidence type="unknown">1.0</confidence>
+                      <clade>
+                        <branch_length>0.22202</branch_length>
+                        <confidence type="unknown">1.0</confidence>
+                        <clade>
+                          <name>C_accolens_ATCC49725</name>
+                          <branch_length>0.00954</branch_length>
+                        </clade>
+                        <clade>
+                          <name>C_accolens_ATCC49726</name>
+                          <branch_length>0.00716</branch_length>
+                        </clade>
+                      </clade>
+                      <clade>
+                        <branch_length>0.1454</branch_length>
+                        <confidence type="unknown">1.0</confidence>
+                        <clade>
+                          <name>C_pseudogenitalium_ATCC33035</name>
+                          <branch_length>0.01128</branch_length>
+                        </clade>
+                        <clade>
+                          <name>C_tuberculostearicum_SK141</name>
+                          <branch_length>0.02063</branch_length>
+                        </clade>
+                      </clade>
+                    </clade>
+                    <clade>
+                      <branch_length>0.10343</branch_length>
+                      <confidence type="unknown">0.995</confidence>
+                      <clade>
+                        <name>C_striatum_ATCC6940</name>
+                        <branch_length>0.29229</branch_length>
+                      </clade>
+                      <clade>
+                        <name>C_aurimucosum_ATCC700975</name>
+                        <branch_length>0.33215</branch_length>
+                      </clade>
+                    </clade>
+                  </clade>
+                </clade>
+              </clade>
+              <clade>
+                <branch_length>0.26339</branch_length>
+                <confidence type="unknown">0.985</confidence>
+                <clade>
+                  <branch_length>0.86653</branch_length>
+                  <confidence type="unknown">1.0</confidence>
+                  <clade>
+                    <branch_length>0.27682</branch_length>
+                    <confidence type="unknown">1.0</confidence>
+                    <clade>
+                      <name>C_efficiens_YS314A</name>
+                      <branch_length>0.00014</branch_length>
+                    </clade>
+                    <clade>
+                      <name>C_efficiens_YS314B</name>
+                      <branch_length>0.0002</branch_length>
+                    </clade>
+                  </clade>
+                  <clade>
+                    <branch_length>0.41375</branch_length>
+                    <confidence type="unknown">1.0</confidence>
+                    <clade>
+                      <name>C_glutamicum_R</name>
+                      <branch_length>0.01099</branch_length>
+                    </clade>
+                    <clade>
+                      <branch_length>0.01557</branch_length>
+                      <confidence type="unknown">1.0</confidence>
+                      <clade>
+                        <name>C_glutamicum_ATCC13032K</name>
+                        <branch_length>0.00026</branch_length>
+                      </clade>
+                      <clade>
+                        <name>C_glutamicum_ATCC13032B</name>
+                        <branch_length>0.00054</branch_length>
+                      </clade>
+                    </clade>
+                  </clade>
+                </clade>
+                <clade>
+                  <branch_length>0.44912</branch_length>
+                  <confidence type="unknown">1.0</confidence>
+                  <clade>
+                    <branch_length>0.85984</branch_length>
+                    <confidence type="unknown">1.0</confidence>
+                    <clade>
+                      <name>C_matruchotii_ATCC33806</name>
+                      <branch_length>0.01156</branch_length>
+                    </clade>
+                    <clade>
+                      <name>C_matruchotii_ATCC14266</name>
+                      <branch_length>0.00723</branch_length>
+                    </clade>
+                  </clade>
+                  <clade>
+                    <branch_length>0.39684</branch_length>
+                    <confidence type="unknown">1.0</confidence>
+                    <clade>
+                      <name>C_diphtheriae_NCTC13129</name>
+                      <branch_length>0.33394</branch_length>
+                    </clade>
+                    <clade>
+                      <branch_length>0.61684</branch_length>
+                      <confidence type="unknown">1.0</confidence>
+                      <clade>
+                        <name>C_pseudotuberculosis_FRC41</name>
+                        <branch_length>0.00014</branch_length>
+                      </clade>
+                      <clade>
+                        <branch_length>0.00379</branch_length>
+                        <confidence type="unknown">0.986</confidence>
+                        <clade>
+                          <name>C_pseudotuberculosis_1002</name>
+                          <branch_length>0.00014</branch_length>
+                        </clade>
+                        <clade>
+                          <branch_length>0.0011</branch_length>
+                          <confidence type="unknown">0.964</confidence>
+                          <clade>
+                            <name>C_pseudotuberculosis_C231</name>
+                            <branch_length>0.00028</branch_length>
+                          </clade>
+                          <clade>
+                            <name>C_pseudotuberculosis_I19</name>
+                            <branch_length>0.00014</branch_length>
+                          </clade>
+                        </clade>
+                      </clade>
+                    </clade>
+                  </clade>
+                </clade>
+              </clade>
+            </clade>
+            <clade>
+              <branch_length>1.28962</branch_length>
+              <confidence type="unknown">1.0</confidence>
+              <clade>
+                <name>C_glucuronolyticum_ATCC51867</name>
+                <branch_length>0.01196</branch_length>
+              </clade>
+              <clade>
+                <name>C_glucuronolyticum_ATCC51866</name>
+                <branch_length>0.00016</branch_length>
+              </clade>
+            </clade>
+          </clade>
+          <clade>
+            <branch_length>0.26955</branch_length>
+            <confidence type="unknown">0.999</confidence>
+            <clade>
+              <name>C_kroppenstedtii_DSM44385</name>
+              <branch_length>0.97594</branch_length>
+            </clade>
+            <clade>
+              <branch_length>0.44692</branch_length>
+              <confidence type="unknown">1.0</confidence>
+              <clade>
+                <name>C_variabile_DSM44702</name>
+                <branch_length>0.75564</branch_length>
+              </clade>
+              <clade>
+                <branch_length>0.33192</branch_length>
+                <confidence type="unknown">1.0</confidence>
+                <clade>
+                  <name>C_urealyticum_DSM7109</name>
+                  <branch_length>0.58687</branch_length>
+                </clade>
+                <clade>
+                  <branch_length>0.16826</branch_length>
+                  <confidence type="unknown">1.0</confidence>
+                  <clade>
+                    <name>C_resistens_DSM45100</name>
+                    <branch_length>0.43552</branch_length>
+                  </clade>
+                  <clade>
+                    <branch_length>0.41326</branch_length>
+                    <confidence type="unknown">1.0</confidence>
+                    <clade>
+                      <name>C_jeikeium_K411</name>
+                      <branch_length>0.02185</branch_length>
+                    </clade>
+                    <clade>
+                      <name>C_jeikeium_ATCC43734</name>
+                      <branch_length>0.01545</branch_length>
+                    </clade>
+                  </clade>
+                </clade>
+              </clade>
+            </clade>
+          </clade>
+        </clade>
+        <clade>
+          <name>C_amycolatum_SK46</name>
+          <branch_length>0.72695</branch_length>
+        </clade>
+      </clade>
+      <clade>
+        <branch_length>1.269985</branch_length>
+        <confidence type="unknown">1.0</confidence>
+        <clade>
+          <name>Streptomyces_outgroup2</name>
+          <branch_length>0.25277</branch_length>
+        </clade>
+        <clade>
+          <name>Streptomyces_outgroup1</name>
+          <branch_length>0.21667</branch_length>
+        </clade>
+      </clade>
+    </clade>
+  </phylogeny>
+</phyloxml>
