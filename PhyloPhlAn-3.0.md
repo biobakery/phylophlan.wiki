@@ -1,4 +1,4 @@
-# **PhyloPhlAn2** #
+# **PhyloPhlAn 3.0** #
 
 PhyloPhlAn2 is an integrated pipeline for large-scale phylogenetic profiling of genomes and metagenomes.
 
