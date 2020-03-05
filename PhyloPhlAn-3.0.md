@@ -4,11 +4,11 @@ PhyloPhlAn 3.0 is an integrated pipeline for large-scale phylogenetic profiling 
 
 Most likely the easiest way to understand how you can use PhyloPhlAn 3.0 in your analysis is to check out the examples below:
 
-1. [Phylogenetically characterization of isolate genomes of a given species (*S. aureus*)](PhyloPhlAn-3.0:-Example-01:-S.-aureus)
-2. [Prokaryotes Tree of life reconstruction](PhyloPhlAn-3.0:-Example-02:-Tree-of-life)
-3. [PhyloPhlAn 3.0 metagenomic application](PhyloPhlAn-3.0:-Example-03:-Metagenomic-application)
-4. [High-resolution phylogeny of known genomes reconstructed from metagenomes of a given species (*E. coli*) ](PhyloPhlAn-3.0:-Example-04:-E.-coli)
-5. [Phylogenetically characterization of unknown SGB from the Proteobacteria phylum](PhyloPhlAn-3.0:-Example-05:-Proteobacteria)
+1. [Phylogenetically characterization of isolate genomes of a given species (*S. aureus*)](https://github.com/biobakery/PhyloPhlAn/wiki/PhyloPhlAn-3.0:-Example-01:-S.-aureus)
+2. [Prokaryotes Tree of life reconstruction](https://github.com/biobakery/PhyloPhlAn/wiki/PhyloPhlAn-3.0:-Example-02:-Tree-of-life)
+3. [PhyloPhlAn 3.0 metagenomic application](https://github.com/biobakery/PhyloPhlAn/wiki/PhyloPhlAn-3.0:-Example-03:-Metagenomic-application)
+4. [High-resolution phylogeny of known genomes reconstructed from metagenomes of a given species (*E. coli*) ](https://github.com/biobakery/PhyloPhlAn/wiki/PhyloPhlAn-3.0:-Example-04:-E.-coli)
+5. [Phylogenetically characterization of unknown SGB from the Proteobacteria phylum](https://github.com/biobakery/PhyloPhlAn/wiki/PhyloPhlAn-3.0:-Example-05:-Proteobacteria)
 
 In PhyloPhlAn 3.0 the markers database used to extract the phylogenetic signal can be either one of the two provided: PhyloPhlAn and AMPHORA2, or one defined by the user.
 For the correct working of PhyloPhlAn 3.0, a script that format the database to be used by PhyloPhlAn 3.0 is provided.
@@ -31,8 +31,6 @@ There are three installation methods available, we recommend you to use the Cond
 ~~This requires a working [Conda](https://conda.io/docs/user-guide/install/index.html) installation.~~
 
 ```
-#!bash
-
 conda install phylophlan
 ```
 
@@ -96,8 +94,6 @@ git clone https://github.com/biobakery/phylophlan
 To verify that PhyloPhlAn 3.0 is properly installed, you can try executing the following command:
 
 ```
-#!bash
-
 phylophlan.py --version
 ```
 
@@ -120,8 +116,6 @@ cd phylophlan/
 * Add to your `.bashrc` file the following line:
 
 ```
-#!bash
-
 export PATH="<path-to-directory>:$PATH"
 ```
 
@@ -436,9 +430,7 @@ The following sections are strictly required to be defined in any configuration 
 | Mandatory section | Description |
 |-------------------|-------------|
 | `--db_dna` and/or `--db_aa` | specify the command to use for creating and indexed database; choices for `db_dna`: `makeblastdb`; choices for `db_aa`: `usearch`, `diamond` |
-| `--map_dna` and/or `--map_aa` | specify the software for mapping the database against genomes and proteomes, respectively;
-choices for `map_dna`: `blastn`, `tblastn`, `diamond`;
-choices for `map_aa`: `usearch`, `diamond` |
+| `--map_dna` and/or `--map_aa` | specify the software for mapping the database against genomes and proteomes, respectively; choices for `map_dna`: `blastn`, `tblastn`, `diamond`; choices for `map_aa`: `usearch`, `diamond` |
 | `--msa` | specify the software for performing the multiple-sequence alignment; choices are: `muscle`, `mafft`, `opal`, `upp` |
 | `--tree1` | specify the software for inferring the phylogeny; choices are: `fasttree`, `raxml`, `iqtree`, `astral`, `astrid` |
 
@@ -681,7 +673,6 @@ The `phylophlan_draw_metagenomic.py` script can be used to visualize the results
 
 ```
 phylophlan_draw_metagenomic.py -i <output_metagenomic> --map <bin2meta.tsv>
-
 ```
 
 where:
