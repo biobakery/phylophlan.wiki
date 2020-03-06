@@ -1,22 +1,3 @@
-
-~~~Bash
-mkdir -p input_bins
-for i in $(grep uSGB_19436 ../03_metagenomic/output_metagenomic.tsv | cut -f1); do
-    cp -a ../03_metagenomic/input_metagenomic/$i.fna input_bins/;
-done;
-~~~
-
-```Bash
-mkdir -p input_bins
-for i in $(grep uSGB_19436 ../03_metagenomic/output_metagenomic.tsv | cut -f1); do
-    cp -a ../03_metagenomic/input_metagenomic/$i.fna input_bins/;
-done;
-```
-
-
-
-
-
 # **Phylogenetic characterization of unknown SGBs from the Proteobacteria phylum** #
 
 ---
