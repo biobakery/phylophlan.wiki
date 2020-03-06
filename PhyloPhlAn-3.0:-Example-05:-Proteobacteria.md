@@ -23,10 +23,10 @@ By following these steps, the user will be able to phylogentically characterize 
 Create a folder named `input_bins` and retrieve MAGs assigned to the uSGB 19436 from the example [3. Metagenomic analysis of the Ethiopian cohort](https://github.com/biobakery/PhyloPhlAn/wiki/PhyloPhlAn-3.0:-Example-03:-Metagenomic-application).
 
 ~~~Bash
-mkdir -p input_bins;
+mkdir -p input_bins
 for i in $(grep uSGB_19436 ../03_metagenomic/output_metagenomic.tsv | cut -f1); do
-    cp -a ../03_metagenomic/input_metagenomic/$i.fna input_bins/;
-done;
+    cp -a ../03_metagenomic/input_metagenomic/$i.fna input_bins/
+done
 ~~~
 
 
@@ -51,7 +51,7 @@ By following these steps you will download a zip file that contains four files w
 In the exaple folder you'll find these two files, and to automatically download the genomes you can execute the following command:
 
 ~~~Bash
-./download_files.sh sequence_url_opendata_19436.txt input_bins;
+./download_files.sh sequence_url_opendata_19436.txt input_bins
 ~~~
 
 
@@ -66,7 +66,7 @@ Now we are going to download up to one reference genome for each species in the 
 phylophlan_get_reference.py -g c__Espilonproteobacteria \
     -n -1 \
     -o input_bins \
-    --verbose 2>&1 | tee logs/phylophlan_get_reference.log;
+    --verbose 2>&1 | tee logs/phylophlan_get_reference.log
 ~~~
 
 
@@ -82,7 +82,7 @@ for i in Spirochaetes Chlamydiae Planctomycetes Candidatus_Omintrophica Lentisph
     phylophlan_get_reference.py -g p__${i} \
         -n 1 \
         -o input_bins \
-        --verbose 2>&1 | tee logs/phylophlan_get_reference_${i}.log;
+        --verbose 2>&1 | tee logs/phylophlan_get_reference_${i}.log
 done;
 ~~~
 
