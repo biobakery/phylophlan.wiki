@@ -128,7 +128,10 @@ where `<path-to-directory>` is the absolute path to the repository folder.
 # Basic usage
 
 ```
-phylophlan.py -i <input_folder> -d <database> --diversity <low-medium-high> -f <configuration_file>
+phylophlan.py -i <input_folder> \
+    -d <database> \
+    --diversity <low-medium-high> \
+    -f <configuration_file>
 ```
 
 where:
@@ -199,7 +202,11 @@ For instance, using the `supermatrix_aa.cfg` configuration file that can be auto
 The user can specify the number of CPUs to use with the `--nproc` parameter:
 
 ```
-phylophlan.py -i <input_folder> -d <database> --diversity <low-med-high> -f <configuration_file> --nproc <N>
+phylophlan.py -i <input_folder> \
+    -d <database> \
+    --diversity <low-med-high> \
+    -f <configuration_file> \
+    --nproc <N>
 ```
 
 Please note that regardless of the number of CPUs specified with `--nproc`, PhyloPhlAn 3.0 will run:
@@ -357,7 +364,10 @@ When using the PhyloPhlAn database (`-d phylophlan`), `--sort` will be automatic
 To build a custom database, we provide the `phylophlan_setup_database.py` script to be run with the following syntax:
 
 ```
-phylophlan_setup_database.py -i <input_file_or_folder> -d <database_name> -e <input_extension> -t <database_type>
+phylophlan_setup_database.py -i <input_file_or_folder> \
+    -d <database_name> \
+    -e <input_extension> \
+    -t <database_type>
 ```
 
 where:
