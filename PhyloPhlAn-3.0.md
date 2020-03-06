@@ -4,16 +4,11 @@ PhyloPhlAn 3.0 is an integrated pipeline for large-scale phylogenetic profiling 
 
 Most likely the easiest way to understand how you can use PhyloPhlAn 3.0 in your analysis is to check out the examples below:
 
-1. [Phylogenetically characterization of isolate genomes of a given species (*S. aureus*)](https://github.com/biobakery/PhyloPhlAn/wiki/PhyloPhlAn-3.0:-Example-01:-S.-aureus)
+1. [Phylogenetic characterization of isolate genomes of a given species (*S. aureus*)](https://github.com/biobakery/PhyloPhlAn/wiki/PhyloPhlAn-3.0:-Example-01:-S.-aureus)
 2. [Prokaryotes Tree of life reconstruction](https://github.com/biobakery/PhyloPhlAn/wiki/PhyloPhlAn-3.0:-Example-02:-Tree-of-life)
 3. [PhyloPhlAn 3.0 metagenomic application](https://github.com/biobakery/PhyloPhlAn/wiki/PhyloPhlAn-3.0:-Example-03:-Metagenomic-application)
-4. [High-resolution phylogeny of known genomes reconstructed from metagenomes of a given species (*E. coli*) ](https://github.com/biobakery/PhyloPhlAn/wiki/PhyloPhlAn-3.0:-Example-04:-E.-coli)
-5. [Phylogenetically characterization of unknown SGB from the Proteobacteria phylum](https://github.com/biobakery/PhyloPhlAn/wiki/PhyloPhlAn-3.0:-Example-05:-Proteobacteria)
-
-In PhyloPhlAn 3.0 the markers database used to extract the phylogenetic signal can be either one of the two provided: PhyloPhlAn and AMPHORA2, or one defined by the user.
-For the correct working of PhyloPhlAn 3.0, a script that format the database to be used by PhyloPhlAn 3.0 is provided.
-The phylogenetic pipeline can be entirely configured through a set of input parameters and a configuration file (scripts are provided to generate different configuration files to perform different phylogenetic analysis) where the user can specify the preferred software to be used to perform each step of the pipeline.
-In addition, several parameters can be used to define whether to apply trimming and subsampling of the alignments produced, for instance, the type of trimming, the function to use to score the multiple-sequence alignments and the function that selects how many position to consider for each of the multiple-sequence alignment.
+4. [High-resolution phylogeny of genomes and MAGs of a known species (*E. coli*)](https://github.com/biobakery/PhyloPhlAn/wiki/PhyloPhlAn-3.0:-Example-04:-E.-coli)
+5. [Phylogenetically characterization of an unknown SGB from the Proteobacteria phylum](https://github.com/biobakery/PhyloPhlAn/wiki/PhyloPhlAn-3.0:-Example-05:-Proteobacteria)
 
 
 ---
@@ -39,11 +34,11 @@ conda install phylophlan
 
 ## Conda environment [medium]
 
-This installation procedure doesn't bring the [external tools](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#external-tools). You are advised to follow this procedure if you wish to install and configure the tools independently.
+This installation procedure doesn't install the [external tools](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#external-tools). You are advised to follow this procedure if you wish to install and configure the tools independently.
 
 **Step 1**: Clone the `ppa2` conda environment
 
-This requires a working [Conda](https://conda.io/docs/user-guide/install/index.html) installation.
+This step requires a working [Conda](https://conda.io/docs/user-guide/install/index.html) installation.
 
 ~~~Bash
 conda env create fasnicar/ppa2
@@ -51,7 +46,7 @@ conda env create fasnicar/ppa2
 
 **Step 2**: Clone the PhyloPhlAn repository
 
-This requires [git](https://git-scm.com).
+This step requires [git](https://git-scm.com).
 
 ~~~Bash
 git clone https://github.com/biobakery/phylophlan
@@ -69,7 +64,7 @@ Before running PhyloPhlAn 3.0, you need to activate the conda environment:
 conda activate ppa2
 ~~~
 
-If correctly activated, at the beginning of the command line you should see the `(ppa2) ` prefix.
+If correctly activated, at the beginning of the command line you should see the `(ppa2)` prefix.
 
 **Note**: If you follow the medium installation process you should be aware that every command for each [example](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#phylophlan-30) has to be preceded by `./`.
 
