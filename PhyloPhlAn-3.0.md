@@ -69,7 +69,7 @@ If correctly activated, at the beginning of the command line you should see the 
 **Note**: If you follow the medium installation process you should be aware that every command for each [example](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#phylophlan-30) has to be preceded by `./`.
 
 
-## Repository from Bitbucket [hard]
+## Repository from GitHub [hard]
 
 **Step 1**: Get the latest PhyloPhlAn 3.0 version from the repository
 
@@ -86,7 +86,7 @@ git clone https://github.com/biobakery/phylophlan
 
 ## Test PhyloPhlAn 3.0 installation
 
-To verify that PhyloPhlAn 3.0 is properly installed, you can try executing the following command:
+To verify that PhyloPhlAn 3.0 is properly installed, you can execute the following command:
 
 ~~~Bash
 phylophlan.py --version
@@ -95,7 +95,7 @@ phylophlan.py --version
 that should output:
 
 ~~~
-PhyloPhlAn 3.0 version 0.43 (2 March 2020)
+PhyloPhlAn version 3.0 (1 April 2020)
 ~~~
 
 **Note 1**: The above version number and date might be different according to the version you have installed.
@@ -133,7 +133,7 @@ where:
 
 * `<input_folder>` is the folder containing your input genomes and/or proteomes, a [detailed description is available here](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#input-files)
 * `<database>` is the name of the database of markers to use, a [detailed description is available here](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#databases)
-* `--diversity` takes value in {`low`, `medium`, `high`} and its used to automatically set the analysis to the type of phylogeny to build, a [detailed description is available here](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#diversity)
+* `--diversity` takes value in {`low`, `medium`, `high`} and it's used to automatically set the analysis to the type of phylogeny to build, a [detailed description is available here](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#diversity)
 * `<configuration_file>` is the path to the configuration file necessary to properly run PhyloPhlAn 3.0, a [detailed description is available here](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#configuration-file)
 
 
@@ -142,20 +142,20 @@ where:
 PhyloPhlAn 3.0 takes FASTA files (also compressed in Gzip, `.gz` and/or Bzip2, `.bz2`) as input.
 Inputs can be both genomes and proteomes, also mixed, and by default genomes and proteomes are distinguished by the `.fna` and `.faa` extension, respectively.
 
-If needed, genomes and proteomes file extensions can be configured using the `--genome_extension` and `--proteome_extension` params, respectively.
+If needed, genomes and proteomes file extensions can be specified using the `--genome_extension` and `--proteome_extension` params, respectively.
 
 
 ## Nucleotide or Amino acid
 
-When using PhyloPhlAn 3.0 the user can customize each step of the pipeline used to build the tree (marker genes identification, multiple sequence alignment, concatenation or gene trees inference, and phylogeny reconstruction) by specifying the desired tools in the [configuration file](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#configuration-file). These steps should be tuned according to the type of markers present in the database and the input used in the analysis:
+When using PhyloPhlAn 3.0, the user can customize each step of the pipeline to build the tree (marker genes identification, multiple sequence alignment, concatenation or gene trees inference, and phylogeny reconstruction) by specifying the desired tools in the [configuration file](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#configuration-file). These steps should be tuned according to the type of markers present in the database and the input used in the analysis:
 
-* when both markers and inputs are nucleotides the phylogenetic analysis will be done on nucleotides and the configuration file should specify the tools and params to work with nucleotides
-* when markers are proteins and inputs a mix of genomes and proteomes it will proceed in translated sequence space, so amino acids. If the input are all genomes, the user can decide to specify the `--force_nucletides` parameter to perform the phylogenetic analysis on nucleotides. The configuration file should be created using the `--force_nucleotides` parameter with the `phylophlan_write_config_file.py` script.
+* when both markers and inputs are nucleotides, the phylogenetic analysis will be done on nucleotides and the configuration file should specify the tools and params to work with nucleotides
+* when markers are proteins and inputs a mix of genomes and proteomes, it will proceed in translated sequence space, so amino acids. If the inputs are all genomes, the user can decide to specify the `--force_nucletides` parameter to perform the phylogenetic analysis on nucleotides. The configuration file should be created using the `--force_nucleotides` parameter with the `phylophlan_write_config_file.py` script.
 
 
 ## Diversity
 
-The `--diversity` parameter is an easy way that allows for three distinct pre-defined options used to set several other parameters (e.g., trimming, subsampling, fragmentary removal, etc.) to reflect the expected diversity in the phylogeny to be built.
+The `--diversity` parameter allows for three pre-defined options to set several parameters at once (e.g., trimming, subsampling, fragmentary removal, etc.) in accordance with the expected diversity of the phylogeny to be built.
 
 The user can choose among three values:
 
@@ -168,11 +168,11 @@ The user can choose among three values:
 
 ## Accurate or Fast
 
-If not specified, PhyloPhlAn 3.0 will automatically run with the `--accurate` option, that basically will consider more phylogenetic positions that should reflect in a more accurate phylogenetic reconstruction.
+If not specified, PhyloPhlAn 3.0 will automatically run with the `--accurate` option, which will consider more phylogenetic positions and should result in a more accurate phylogenetic reconstruction.
 
 The `--fast` option can be specified to have a faster phylogenetic pipeline.
 
-Both options will affect several other parameters that also depends on the `--diversity` param. A [detailed description is available here](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#accurate-or-fast-1).
+Both options will affect several other parameters that depend on the `--diversity` parameter. A [detailed description is available here](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#accurate-or-fast-1).
 
 
 ## Output
@@ -206,7 +206,7 @@ phylophlan.py -i <input_folder> \
 
 Please note that regardless of the number of CPUs specified with `--nproc`, PhyloPhlAn 3.0 will run:
 
-1. RAxML with no more than 20 CPUs in the case `--nproc` is greater than 20 as in our experience using more than 20 CPUs with RAxML do not shorten the computational time required for the phylogeny reconstruction.
+1. RAxML with no more than 20 CPUs in the case `--nproc` is greater than 20 as in our experience using more than 20 CPUs with RAxML does not shorten the computational time required for the phylogeny reconstruction.
 2. FastTree with 3 CPUs (as suggested in the [FastTree FAQs](http://www.microbesonline.org/fasttree/#FAQ)) but this is not regulated by the `--nproc` param because FastTree uses the `OMP_NUM_THREADS` variable, which is defined in the configuration file.
 
 **Note**: if you specify with `--nproc` a higher number of CPUs compared to the ones available in your machine, you will experience a significant drop in performances, as also reported in the [RAxML manual](https://sco.h-its.org/exelixis/resource/download/NewManual.pdf).
@@ -232,7 +232,7 @@ In this section, we provide as many details as possible for the parameters and c
 
 ## Quality control of inputs and phylogenetic markers
 
-When building a phylogeny PhyloPhlAn 3.0 makes sure that input genomes/proteomes and markers respect a certain threshold of quality. It is possible to customize these through the two following parameters:
+When building a phylogeny, PhyloPhlAn 3.0 makes sure that input genomes/proteomes and markers respect a certain threshold of quality. It is possible to customize these thresholds through the two following parameters:
 
 * `--min_num_proteins <n>`: used to discard proteomes (.faa) with less than the specified number of proteins. Default is 1.
 * `--min_len_protein <n>`: this parameter is associated with the previous one and it is used to specify the minimum length of a protein in the proteomes. Proteins shorter than this value will not be considered. Default is 50.
@@ -243,14 +243,14 @@ The above two parameters have no effect when inputs are only genomes, see this [
 
 * `--min_num_entries <n>`: database markers that are found in less than the specified number of inputs will be discarded. Default is 4.
 
-* `--remove_fragmentary_entries`: if specified the multiple sequence alignment (MSA) will be checked and cleaned from fragmentary entries. See `--fragmentary_threshold` for the threshold values above which an entry will be considered fragmentary. Default is False.
+* `--remove_fragmentary_entries`: if specified, the multiple sequence alignment (MSA) will be checked and cleaned from fragmentary entries. See `--fragmentary_threshold` for the threshold values above which an entry will be considered fragmentary. Default is False.
 * `--fragmentary_threshold <n>`: used to specify the fraction of gaps for each input in the MSA to be considered fragmentary and hence removed. Default is 0.85.
 * `--remove_only_gaps_entries`: if specified, entries in the MSAs composed only of gaps will be removed. This is equivalent to specifying `--remove_fragmentary_entries` and `--fragmentary_threshold 1`. Default is False.
 
 
 ## Accurate or Fast
 
-The following table shows the parameters affected according to the combination of the `--diversity` and `--accurate/--fast` parameters.
+The following table shows the parameters affected by the combination of the `--diversity` and `--accurate/--fast` parameters.
 
 |   | `--accurate` | `--fast` |
 |---|--------------|----------|
@@ -268,8 +268,8 @@ You can specify the trimming strategy to use with the `--trim` parameter. The us
 |`--trim` | Description |
 |---------|-------------|
 |`gap_trim` | will perform what specified in the `trim` section of the configuration file, which by default is trimAl with the `--gappyout` parameter, as presented in *[Capella-Gutiérrez S, et al. Bioinformatics 25.15 (2009)](https://academic.oup.com/bioinformatics/article/25/15/1972/213148)* and in the [trimAl website](http://trimal.cgenomics.org/use_of_the_command_line_trimal_v1.2) |
-|`gap_perc` | remove columns with a percentage of gaps above a certain threshold, regulated by the `--gap_perc_threshold` parameter, which default value is 0.67 |
-|`not_variant` | removes columns from a multiple-sequence aligned file that has at least one amino acid appearing above a certain threshold set by the `--not_variant_threshold` parameter, which default value is 0.99 |
+|`gap_perc` | remove columns with a percentage of gaps above a certain threshold, regulated by the `--gap_perc_threshold` parameter, whose default value is 0.67 |
+|`not_variant` | removes columns from a multiple-sequence aligned file that has at least one amino acid appearing above a certain threshold set by the `--not_variant_threshold` parameter, whose default value is 0.99 |
 |`greedy` | performs all the above trimming options |
 
 The default is `None`, the trimming step will not be performed.
