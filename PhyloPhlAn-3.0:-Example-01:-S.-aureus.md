@@ -1,153 +1,175 @@
-# **High-resolution phylogeny of 135 *Staphylococcus aureus* isolate genomes** #
+# High-resolution phylogeny of 135 *Staphylococcus aureus* isolate genomes
 
 ---
 
-**[PhyloPhlAn2 wiki](https://bitbucket.org/nsegata/phylophlan/wiki/phylophlan2)**
+Go back to the main **[PhyloPhlAn 3.0 wiki](https://github.com/biobakery/PhyloPhlAn/wiki/PhyloPhlAn-3.0)**
 
 ---
 
-Before starting make sure to have PhyloPhlAn2 [installed](https://bitbucket.org/nsegata/phylophlan/wiki/phylophlan2#markdown-header-installation).
+Before starting make sure to have PhyloPhlAn 3.0 [installed](https://github.com/biobakery/PhyloPhlAn/wiki/PhyloPhlAn-3.0#installation).
 
-* Make sure PhyloPhlAn2 scripts are executable and available in your command line
-* The commands in this tutorial assumes that you are in the tutorial folder, in this case `examples/01_saureus`
-* All the steps below are reported in the `run_01.sh` script.
+* Make sure PhyloPhlAn 3.0 scripts are executable and available in your command line
+* The commands in this tutorial assumes that you are inside the tutorial folder `examples/01_saureus`
+* All the steps below are reported in the `run_01.sh` script
 
 By following these steps, the user will be able to build a high-resolution phylogeny of 135 *S. aureus* isolate genomes as published in *[Manara, S et al. Genome Medicine (2018)](https://doi.org/10.1186/s13073-018-0593-7)*.
 
----
-
-[TOC]
 
 ---
 
 
-# Step 1. **Download the 135 *S. aureus* isolate genomes** #
+# Step 1. Download the 135 *S. aureus* isolate genomes
 
-Create a directory called `input_isolates` in the PhyloPhlAn2 `examples/01_saureus` directory:
+Create a directory called `input_isolates` in the PhyloPhlAn 3.0 `examples/01_saureus` directory:
 
 ~~~Bash
 mkdir -p input_isolates
 ~~~
 
-The 135 genomes needed for this tutorial can be downloaded by following one of the below steps:
+The 135 *S. aureus* isoltae genomes used in this tutorial can be downloaded by following one of the below steps:
 
-* Automatic download using the `download_saureus_genomes.sh` script (remember to execute this command from the main directory):
+1. Automatic download using the `download_saureus_genomes.sh` script, which is done as shown below:
 
 ~~~Bash
 for i in $(cut -f4 135_saureus_isolates.tsv | sed 1d); do
-    o=`basename $i | cut -f1 -d'.'`;
-    wget $i -O input_isolates/${o}.fna.gz;
-done;
+    o=`basename $i | cut -f1 -d'.'`
+    wget $i -O input_isolates/${o}.fna.gz
+done
 ~~~
 
-* or, alternatively, manual download the genomes deposited in NCBI, Bioproject: [PRJNA400143](https://www.ncbi.nlm.nih.gov/bioproject/400143), and move the downloaded genomes into the `input_genomes` directory, i.e.:
+3. Manual download the genomes deposited in NCBI, Bioproject: [PRJNA400143](https://www.ncbi.nlm.nih.gov/bioproject/400143), and move the downloaded genomes into the `input_genomes` directory.
 
-~~~Bash
-mv *.fna input_isolates/
-~~~
 
 ---
 
 
-# Step 2. **Generate the phylogenetic markers database for *S. aureus* based on the core set of UniRef90 proteins** #
+# Step 2. Generate the database f UniRef90 core proteins for *S. aureus*
 
-Automatically retrieve the core genes based on the UniRef90 for the *S. aureus* species
+Automatically retrieve the set of core UniRef90 proteins for the *S. aureus* species:
 
 ~~~Bash
-phylophlan2_setup_database.py -g s__Staphylococcus_aureus -o examples/01_saureus/ \
-    --verbose 2>&1 | tee logs/phylophlan2_setup_database.log
+phylophlan_setup_database.py -g s__Staphylococcus_aureus \
+    -o examples/01_saureus/ \
+    --verbose 2>&1 | tee logs/phylophlan_setup_database.log
 ~~~
 
-When downloading UniRef90 proteins some downloads might fail, PhyloPhlAn2 will try to solve invalid IDs. 
-In the end, if there are proteins that were not downloaded they will be reported in `<db_name>/<db_name>_core_proteins_not_mapped.txt`, so in this case in `s__Staphylococcus_aureus/s__Staphylococcus_aureus_core_proteins_not_mapped.txt`
+During the above download some UniRef90 might fail, PhyloPhlAn 3.0 will automatically try to resolve invalid IDs and re-download them.
+
+**Note**: if there are UniRef90 proteins that were not downloaded they will be reported in `<db_name>/<db_name>_core_proteins_not_mapped.txt`
+
 
 ---
 
 
-# Step 3. **Build the phylogeny of the 135 *S. aureus* isolate genomes** #
+# Step 3. Build the phylogeny of the 135 *S. aureus* isolate genomes
 
-In order to build a high-resolution phylogenetic tree of the *S. aureus* isolate genomes, provide to PhyloPhlAn2 the directory containing the input genomes with `-i`, the database generated in the previous step with `-d` and a configuration file with `-f`
+The phylogenetic tree of the 135 isolate genomes of *S. aurues* can be reconstructed with the following command:
 
 ~~~Bash
-phylophlan2.py \
+phylophlan.py \
     -i input_isolates \
     -o output_isolates \
     -d s__Staphylococcus_aureus \
-    --trim greedy --not_variant_threshold 0.99 --remove_fragmentary_entries \
-    --fragmentary_threshold 0.67 --min_num_entries 135 -t a \
-    -f isolates_config.cfg --diversity low --force_nucleotides --nproc 4 \
-    --verbose 2>&1 | tee logs/phylophlan2__output_isolates.log
+    --trim greedy \
+    --not_variant_threshold 0.99 \
+    --remove_fragmentary_entries \
+    --fragmentary_threshold 0.67 \
+    --min_num_entries 135 \
+    -t a \
+    -f isolates_config.cfg \
+    --diversity low \
+    --force_nucleotides \
+    --nproc 4 \
+    --verbose 2>&1 | tee logs/phylophlan__output_isolates.log
 ~~~
 
-The configuration file is already provided in the file `isolates_config.cfg` and can be easily generated with: 
+The output phylogeny s `RAxML_bestTree.output_isolates_refined.tre` and can be found inside the `output_isolates` output folder.
 
-~~~Bash
-phylophlan2_write_config_file.py -o isolates_config.cfg -d a --force_nucleotides --db_aa diamond \
-    --map_aa diamond --map_dna diamond --msa mafft --trim trimal --tree1 fasttree --tree2 raxml
-~~~
+**Note 1**: in this example ee use the `--diversity low` option since we are building a phylogenetic tree with genomes all from a single bacterial species.
 
-We use the `--diversity low` option since we are building a phylogenetic tree with genomes coming from a single bacterial species.
-If you would like to run PhyloPhlAn2 with a different number of CPUs, modify the option `--nproc` as explained in the main [tutorial](https://bitbucket.org/nsegata/phylophlan/wiki/phylophlan2#markdown-header-parallel-computations)
-
+**Note 2**: you can change the `--nproc` param to modify the numbe of CPUs used by PhyloPhlAn 3.0 as explained in the main [tutorial](https://bitbucket.org/nsegata/phylophlan/wiki/phylophlan#markdown-header-parallel-computations).
 Using 4 CPUs the process should take approximately 24 hours.
 
-The files produced by the pipeline are available in the `output_isolates` output folder.
-The final refined Newick phylogeny will be the `RAxML_bestTree.output_isolates_refined.tre` file.
+The configuration file is provided in the example folder and can be generated with:
+
+~~~Bash
+phylophlan_write_config_file.py -o isolates_config.cfg \
+    -d a \
+    --force_nucleotides \
+    --db_aa diamond \
+    --map_aa diamond \
+    --map_dna diamond \
+    --msa mafft \
+    --trim trimal \
+    --tree1 fasttree \
+    --tree2 raxml
+~~~
+
 
 ---
 
 
-# Step 4. **Add *S. aureus* reference genomes** #
+# Step 4. Add *S. aureus* reference genomes
 
-This command allows to download a number `-n` of *S. aureus* reference genomes:
+If we want to add public available reference genomes of *S. aureus* we can use PhyloPhlAn 3.0 to download them:
 
 ~~~Bash
-phylophlan2_get_reference.py -g s__Staphylococcus_aureus -o input_references/ \
-    -n 1000 --verbose 2>&1 | tee logs/phylophlan2_get_reference.log
+phylophlan_get_reference.py -g s__Staphylococcus_aureus \
+    -o input_references/ \
+    -n 1000 \
+    --verbose 2>&1 | tee logs/phylophlan_get_reference.log
 ~~~
 
-To create a phylogenetic tree that includes both the 135 *S. aureus* isolates and the 1000 *S. aureus* reference genomes, first you need them to be in the same directory: 
+We copy the 135 isolate genomes inside `input_isolates` into the `input_references` folder that contains the 1,000 reference genomes just downloaded:
 
 ~~~Bash
 cp -a input_isolates/* input_references/
 ~~~
 
-Now you can execute the following command:
+And we can now build a new phylogenetic tree of 1,135 *S. aureus* genomes:
 
 ~~~Bash
-phylophlan2.py \
+phylophlan.py \
     -i input_references \
     -o output_references \
     -d s__Staphylococcus_aureus \
-    -t a -f references_config.cfg --nproc 4 \
-    --subsample twentyfivepercent --diversity low --fast \
-    2>&1 |tee logs/phylophlan2__reference_genomes__s__Staphylococcus_aureus.log
+    -t a -f references_config.cfg \
+    --nproc 4 \
+    --subsample twentyfivepercent \
+    --diversity low \
+    --fast \
+    2>&1 |tee logs/phylophlan__reference_genomes__s__Staphylococcus_aureus.log
 ~~~
 
-The configuration file provided as `references_config.cfg` has been generated with: 
+The output phylogeny is `RAxML_bestTree.output_references_refined.tre` and can be found inside the `output_references` folder.
+
+The configuration file provided as `references_config.cfg` can be generated with:
 
 ~~~Bash
-phylophlan2_write_config_file.py -o references_config.cfg -d a --db_aa diamond \
-    --map_aa diamond --map_dna diamond --msa mafft --trim trimal --tree1 fasttree --tree2 raxml
+phylophlan_write_config_file.py -o references_config.cfg \
+    -d a \
+    --db_aa diamond \
+    --map_aa diamond \
+    --map_dna diamond \
+    --msa mafft \
+    --trim trimal \
+    --tree1 fasttree \
+    --tree2 raxml
 ~~~
 
-The files produced by the pipeline are available in the `output_references` folder and
-`RAxML_bestTree.output_references_refined.tre` is the final refined Newick tree.
 
 ---
 
 
-# Step 5. **Visualize the phylogenetic tree with GraPhlAn** #
+# Step 5. Visualize the phylogenetic tree with GraPhlAn
 
-The resulting tree can be visualized using all the common tree editors ([see here for a list](https://en.wikipedia.org/wiki/List_of_phylogenetic_tree_visualization_software))
+The phylogeny obtined at [**Step 3** ](https://github.com/biobakery/PhyloPhlAn/wiki/PhyloPhlAn-3.0:-Example-01:-S.-aureus#step-3-build-the-phylogeny-of-the-135-s-aureus-isolate-genomes) can be visualized using any of the common tree editors ([see here for a list](https://en.wikipedia.org/wiki/List_of_phylogenetic_tree_visualization_software)).
 
-For this example, we provide instructions and annotations files to visualize the phylogenetic tree with [GraphlAn](https://bitbucket.org/nsegata/graphlan/wiki/Home), built from the 135 *S. aureus* isolates.
+For this example, we provide the annotations file (`isolates_annotation.txt` inside the `graphlan` directory) to visualize the phylogenetic tree using [GraphlAn]().
 
-Make sure to have GraphlAn installed in your system, [see here for the installation instructions](https://bitbucket.org/nsegata/graphlan/wiki/Home).
+**Note**: Make sure to have GraphlAn installed in your system, [see here for the installation instructions]().
 
-The annotation file is available as `isolates_annotation.txt` in the `graphlan` directory.
-
-The first step links the annotation file to the phylogenetic tree:
+We first annotate the phylogenetic tree:
 
 ~~~Bash
 graphlan_annotate.py --annot graphlan/isolates_annotation.txt \
@@ -155,12 +177,16 @@ graphlan_annotate.py --annot graphlan/isolates_annotation.txt \
     graphlan/isolates_annotated.xml
 ~~~
 
-The second step generates the output image in *png* format with a resolution of 300 dpi (other formats available: svg, pdf, ps, eps)
+And then generate the output image in png format with a resolution of 300 dpi (other formats available: svg, pdf, ps, eps)
 
 ~~~Bash
-graphlan.py --dpi 300 graphlan/isolates_annotated.xml \
+graphlan.py --dpi 300 \
+    graphlan/isolates_annotated.xml \
     graphlan/saureus_isolates.png
 ~~~
 
-*Final image resulting from GraPhlAn*
-![saureus_isolates2.png](https://bitbucket.org/repo/z8ybnR/images/2943820464-saureus_isolates2.png)
+
+---
+
+
+![ppa3_ex1.png](ppa3_ex1.png)
