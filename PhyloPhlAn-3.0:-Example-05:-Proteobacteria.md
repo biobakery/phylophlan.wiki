@@ -132,4 +132,3 @@ phylophlan_write_config_file.py  \
 
 
 ![ppa3_ex5.png](ppa3_ex5.png)
-*Annotated phylogeny reconstructed*
