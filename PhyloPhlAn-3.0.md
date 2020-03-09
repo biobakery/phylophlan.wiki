@@ -542,7 +542,7 @@ After the `input` option, there is the output redirect sign (`>`) followed by th
 
 # Supermatrix or Supertree approach
 
-PhyloPhlAn 3.0 allows performing either a Supermatrix (or concatenation) pipeline, as well as a Supertree (or gene trees) pipeline.
+PhyloPhlAn 3.0 allows performing either a Supermatrix (or concatenation) pipeline or a Supertree (or gene trees) pipeline.
 
 The type of phylogenetic pipeline that will be executed is determined based on the settings present in the configuration file.
 
@@ -581,7 +581,7 @@ version = -i /../path_to_astral/../astral-4.11.1/test_data/song_mammals.424.gene
 
 PhyloPhlAn 3.0 allows you to assign to each bin that comes from a metagenomic assembly analysis its closest species-level genome bins (SGBs, as defined in *[Pasolli, E et al. Cell (2019)](https://doi.org/10.1016/j.cell.2019.01.001)*).
 
-The only mandatory parameter is `-i` followed by the name of the input directory that contains the bins, for example:
+The only mandatory parameter is `-i`, followed by the name of the input directory that contains the bins, for example:
 
 ~~~Bash
 phylophlan_metagenomic.py -i <input_folder>
