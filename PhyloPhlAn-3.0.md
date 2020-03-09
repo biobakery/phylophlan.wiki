@@ -277,15 +277,15 @@ The default is `None`, the trimming step will not be performed.
 
 ## Subsampling
 
-Site subsampling strategy allows retaining a certain amount of phylogenetically relevant (decided based on the [scoring function](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#scoring-function)) positions only.
+Site subsampling strategy allows retaining only a certain amount of phylogenetically relevant positions (selected based on the [scoring function](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#scoring-function)).
 
-In PhyloPhlAn 3.0 you can specify the subsample strategy using the `--subsample` parameter.
+In PhyloPhlAn 3.0, you can specify the subsample strategy using the `--subsample` parameter.
 
 There are several options available that will set a different amount of retained positions:
 
 | `--subsample` | Description |
 |---------------|-------------|
-| `phylophlan` | uses the formula presented in *[Segata, N et al. NatComm 4:2304 (2013)](http://dx.doi.org/10.1038/ncomms3304)* to determine how many positions to retain for each one of the 400 PhyloPhlAn markers |
+| `phylophlan` | uses the formula presented in *[Segata, N et al. NatComm 4:2304 (2013)](http://dx.doi.org/10.1038/ncomms3304)* to determine how many positions to retain for each of the 400 PhyloPhlAn markers |
 | `onethousand` | retains up-to 1,000 positions for each marker |
 | `sevenhundred` | retains up-to 700 positions for each marker |
 | `fivehundred` | retains up-to 500 positions for each marker |
@@ -297,14 +297,14 @@ There are several options available that will set a different amount of retained
 | `twentyfivepercent` | retains 25% of the positions for each marker |
 | `fiftypercent` | retains 50% of the positions for each marker |
 
-**Note**: the `--subsample phylophlan` option works when using the PhyloPhlAn database only, specified via `-d phylophlan`
+**Note**: the `--subsample phylophlan` option works only when using the PhyloPhlAn database, specified via `-d phylophlan`
 
 The default is `None`. In this case, the subsampling will not be performed and the full-length alignment will be used.
 
 
 ## Scoring function
 
-A scoring function is used in PhyloPhlAn 3.0 to assign to each column in the MSAs a phylogenetic score, that will be then used to rank the MSA positions to retain a subset of them (see [Subsampling](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#subsampling)).
+In PhyloPhlAn 3.0, a scoring function is used to assign a phylogenetic score to each column in the MSAs, that will be then used to rank the MSA positions to retain a subset of them (see [Subsampling](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#subsampling)).
 
 The `--scoring_function` parameter allows three different scoring functions:
 
@@ -339,16 +339,16 @@ PhyloPhlAn 3.0 implements the `--mutation_rates` option that computes the amount
 
 In the  output folder `<input_folder>_<database>/mutation_rates/`, you can find a mutation rate table for all the markers whereas the `<input_folder>_<database>/mutation_rates.tsv` output file contains the summarized mutation rates table for the complete multiple sequence alignment.
 
-The upper-triangular of the mutation rates table contains the decimal value of the mutation rate (e.g., 0.01), while the lower-triangular contains the fraction (e.g., 1/100) and this can be used to evaluate if the value is computed over a meaningful number of positions w.r.t. the length of the MSA.
+The upper-triangular of the mutation rates table contains the decimal value of the mutation rate (e.g., 0.01), while the lower-triangular contains the fraction (e.g., 1/100), which can be used to evaluate if the value is computed over a meaningful number of positions w.r.t. the length of the MSA.
 
 
 ## Sorting
 
-Using the `--sort` it is possible to sort the markers and hence force PhyloPhlAn 3.0 to consider them in a specific order when concatenating the sequences.
+Using the `--sort` parameter it is possible to sort the markers and hence force PhyloPhlAn 3.0 to consider them in a specific order when concatenating the sequences.
 
 When using the PhyloPhlAn database (`-d phylophlan`), `--sort` will be automatically set to `True`.
 
-**Note**: the sort preference is used only for the super-matrix approach (concatenation) only.
+**Note**: the sort preference is used only for the super-matrix approach (concatenation).
 
 
 ---
@@ -367,14 +367,14 @@ phylophlan_setup_database.py -i <input_file_or_folder> \
 
 where:
 
-* `<input_file_or_folder>`: is the folder containing markers files or a multi-fasta file containing the markers
+* `<input_file_or_folder>`: is the folder containing markers' files or a multi-fasta file containing the markers
 * `<database_name>`: is the database name chosen by the user (the name to provide to `phylophlan.py` when running it)
 * `<input_extension>`: is the extension of the input file(s)
-* `<database_type>`: has to be `n` if it is a nucleotide database or `a` if it is an amino acids database
+* `<database_type>`: has to be `n` if the user is using a nucleotide database or `a` if the user is using an amino acids database
 
 The database will be created in the same folder of the input file(s), or you can specify an output folder with the `-o` option.
 
-The `phylophlan_setup_database.py` script can be also used to automatically retrieve a set of core proteins of a specific species using the `-g` option (instead of the `-i` param). In this case, you need to specify the species name like `-g s__<species_name>`. This is also going to be the default name of the database if not differently specified with `-d`.
+The `phylophlan_setup_database.py` script can also be used to automatically retrieve a set of core proteins of a specific species using the `-g` option (instead of the `-i` param). In this case, you need to specify the species name like `-g s__<species_name>`. This is also going to be the default name of the database if not differently specified with `-d`.
 
 
 ---
@@ -386,7 +386,7 @@ PhyloPhlAn 3.0 relies on the configuration file for handling the external softwa
 
 A configuration file can be specified in `phylophlan.py` with `-f <config_file>`.
 
-A configuration file is composed of different sections (some are [mandatory](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#mandatory-sections) and are needed to ensure to execute the minimum steps in the pipeline to complete a phylogenetic analysis, and some are [optional](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#optional-sections)).
+A configuration file is composed of different sections (some are [mandatory](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#mandatory-sections) and needed to ensure to execute the minimum steps in the pipeline to complete a phylogenetic analysis, and some are [optional](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#optional-sections)).
 Each section refers to a specific step in the phylogenetic pipeline and contains all the details for the external software to be correctly executed.
 
 In PhyloPhlAn 3.0 you can find the `phylophlan_write_default_configs.sh` script that will generate four ready-to-use configuration files:
@@ -398,7 +398,7 @@ In PhyloPhlAn 3.0 you can find the `phylophlan_write_default_configs.sh` script 
 
 More information about the supermatrix and supertree approaches are available in the following [section](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#supermatrix-or-supertree-approach).
 
-**Note**: Please, be careful if you have specified in your configuration file and are going to use [diamond](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#known-issues) in your analysis.
+**Note**: Please, if you have specified in your configuration file and are going to use diamond in your analysis, be aware that there are [known issues](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#known-issues).
 
 
 ## Custom configuration file
