@@ -422,15 +422,15 @@ python phylophlan_write_config_file.py \
 where:
 
 * `-o`: is the output filename
-* `-d`: indicates the type of database this configuration file is tailored for, a [detailed description is available here](#markdown-header-databases)
-* `--db_dna`, `--map_dna`, `--msa`, `--trim`, `--tree1`, `--tree2`: each indicate the sections the configuration file will contain
+* `-d`: indicates the type of database this configuration file is tailored for (a [detailed description is available here](#markdown-header-databases) )
+* `--db_dna`, `--map_dna`, `--msa`, `--trim`, `--tree1`, `--tree2`: indicate the sections the configuration file will contain
 
-**Note**: Please, be careful if you have specified in your configuration file and are going to use [diamond](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#known-issues) in your analysis.
+**Note**: Please, if you have specified in your configuration file and are going to use diamond in your analysis, be aware that there are [known issues](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#known-issues).
 
 
 ## Mandatory sections
 
-The following sections are strictly required to be defined in any configuration file:
+The following sections are strictly required in any configuration file:
 
 | Mandatory section | Description |
 |-------------------|-------------|
@@ -454,7 +454,7 @@ The following sections are strictly required to be defined in any configuration 
 
 PhyloPhlAn 3.0 allows users to integrate new tools that are not available in the framework, as well as their parameters, for each of the different steps. This is done by manually editing the configuration file or creating a new configuration file with the desired tools/parameters.
 
-**Important**: The only requirement for this integration is that the input and output file formats of the tool are compatible with the framework's default tools.
+**Important**: The only requirement for this integration is that the input and output files of the tool to be integrated are in the same format used by PhyloPhlAn.
 
 Here is an example section of a default supermatrix configuration file that uses MAFFT for MSA:
 
@@ -481,7 +481,7 @@ command_line = #program_name# #params# #input# #output#
 
 ## Configuration variables explained
 
-A configuration file can be composed by several different sections, but there exists a minimum set of sections that has to be present to completes a phylogenetic analysis.
+A configuration file can be composed of several different sections, but there is a minimum set of sections that has to be present to complete a phylogenetic analysis.
 
 The mandatory sections are:
 
@@ -489,7 +489,7 @@ The mandatory sections are:
 * `msa`
 * `tree1`
 
-The complete list of sections available are:
+The complete list of available sections is:
 
 * `map_dna`
 * `map_aa`
@@ -502,14 +502,14 @@ The complete list of sections available are:
 
 Each of the above sections can have several different options specified.
 
-These are required in order to be able to compose a command line that can run an external tool.
+These are required in order to compose a command line that can run an external tool.
 
-The set of mandatory options that each of the section in a configuration file has to specify are:
+The set of mandatory options that each of the sections in a configuration file has to specify are:
 
 * `program_name`
 * `command_line`
 
-The complete list of options available are:
+The complete list of available options is:
 
 * `program_name`
 * `params`
@@ -522,7 +522,7 @@ The complete list of options available are:
 * `environment`
 * `command_line`
 
-In particular, the `command_line` option specifies how the other options should be arranged in order to build a running command line. For instance, taking the following section of a configuration file:
+In particular, the `command_line` option specifies how the other options should be arranged in order to build a running command line. For instance, taking the following section of a configuration file as an example:
 
 ~~~
 [msa]
@@ -532,9 +532,8 @@ version = --version
 command_line = #program_name# #params# #input# > #output#
 ~~~
 
-In the `command_line` option it is specified that first element there should be the information provided in the `program_name` option, followed by the information in the `params` options.
-Then there is the information about the `input` option.
-After the `input` option there is the output redirect sign (`>`) followed by the `output` option.
+In the `command_line` option it is specified that there should be the information provided in the `program_name` option as the first element, followed by the information in the `params` option and the information about the `input` option.
+After the `input` option, there is the output redirect sign (`>`) followed by the `output` option.
 
 **Note 1**: no `input` option is specified, so PhyloPhlAn 3.0 will read the input from the standard input.
 
