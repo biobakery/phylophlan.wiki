@@ -69,7 +69,7 @@ If correctly activated, at the beginning of the command line you should see the 
 **Note**: If you follow the medium installation process you should be aware that every command for each [example](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#phylophlan-30) has to be preceded by `./`.
 
 
-## Repository from Bitbucket [hard]
+## Repository from GitHub [hard]
 
 **Step 1**: Get the latest PhyloPhlAn 3.0 version from the repository
 
@@ -86,7 +86,7 @@ git clone https://github.com/biobakery/phylophlan
 
 ## Test PhyloPhlAn 3.0 installation
 
-To verify that PhyloPhlAn 3.0 is properly installed, you can try executing the following command:
+To verify that PhyloPhlAn 3.0 is properly installed, you can execute the following command:
 
 ~~~Bash
 phylophlan.py --version
@@ -95,7 +95,7 @@ phylophlan.py --version
 that should output:
 
 ~~~
-PhyloPhlAn 3.0 version 0.43 (2 March 2020)
+PhyloPhlAn version 3.0 (1 April 2020)
 ~~~
 
 **Note 1**: The above version number and date might be different according to the version you have installed.
@@ -133,7 +133,7 @@ where:
 
 * `<input_folder>` is the folder containing your input genomes and/or proteomes, a [detailed description is available here](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#input-files)
 * `<database>` is the name of the database of markers to use, a [detailed description is available here](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#databases)
-* `--diversity` takes value in {`low`, `medium`, `high`} and its used to automatically set the analysis to the type of phylogeny to build, a [detailed description is available here](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#diversity)
+* `--diversity` takes value in {`low`, `medium`, `high`} and it's used to automatically set the analysis to the type of phylogeny to build, a [detailed description is available here](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#diversity)
 * `<configuration_file>` is the path to the configuration file necessary to properly run PhyloPhlAn 3.0, a [detailed description is available here](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#configuration-file)
 
 
@@ -142,20 +142,20 @@ where:
 PhyloPhlAn 3.0 takes FASTA files (also compressed in Gzip, `.gz` and/or Bzip2, `.bz2`) as input.
 Inputs can be both genomes and proteomes, also mixed, and by default genomes and proteomes are distinguished by the `.fna` and `.faa` extension, respectively.
 
-If needed, genomes and proteomes file extensions can be configured using the `--genome_extension` and `--proteome_extension` params, respectively.
+If needed, genomes and proteomes file extensions can be specified using the `--genome_extension` and `--proteome_extension` params, respectively.
 
 
 ## Nucleotide or Amino acid
 
-When using PhyloPhlAn 3.0 the user can customize each step of the pipeline used to build the tree (marker genes identification, multiple sequence alignment, concatenation or gene trees inference, and phylogeny reconstruction) by specifying the desired tools in the [configuration file](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#configuration-file). These steps should be tuned according to the type of markers present in the database and the input used in the analysis:
+When using PhyloPhlAn 3.0, the user can customize each step of the pipeline to build the tree (marker genes identification, multiple sequence alignment, concatenation or gene trees inference, and phylogeny reconstruction) by specifying the desired tools in the [configuration file](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#configuration-file). These steps should be tuned according to the type of markers present in the database and the input used in the analysis:
 
-* when both markers and inputs are nucleotides the phylogenetic analysis will be done on nucleotides and the configuration file should specify the tools and params to work with nucleotides
-* when markers are proteins and inputs a mix of genomes and proteomes it will proceed in translated sequence space, so amino acids. If the input are all genomes, the user can decide to specify the `--force_nucletides` parameter to perform the phylogenetic analysis on nucleotides. The configuration file should be created using the `--force_nucleotides` parameter with the `phylophlan_write_config_file.py` script.
+* when both markers and inputs are nucleotides, the phylogenetic analysis will be done on nucleotides and the configuration file should specify the tools and params to work with nucleotides
+* when markers are proteins and inputs a mix of genomes and proteomes, it will proceed in translated sequence space, so amino acids. If the inputs are all genomes, the user can decide to specify the `--force_nucletides` parameter to perform the phylogenetic analysis on nucleotides. The configuration file should be created using the `--force_nucleotides` parameter with the `phylophlan_write_config_file.py` script.
 
 
 ## Diversity
 
-The `--diversity` parameter is an easy way that allows for three distinct pre-defined options used to set several other parameters (e.g., trimming, subsampling, fragmentary removal, etc.) to reflect the expected diversity in the phylogeny to be built.
+The `--diversity` parameter allows for three pre-defined options to set several parameters at once (e.g., trimming, subsampling, fragmentary removal, etc.) in accordance with the expected diversity of the phylogeny to be built.
 
 The user can choose among three values:
 
@@ -168,11 +168,11 @@ The user can choose among three values:
 
 ## Accurate or Fast
 
-If not specified, PhyloPhlAn 3.0 will automatically run with the `--accurate` option, that basically will consider more phylogenetic positions that should reflect in a more accurate phylogenetic reconstruction.
+If not specified, PhyloPhlAn 3.0 will automatically run with the `--accurate` option, which will consider more phylogenetic positions and should result in a more accurate phylogenetic reconstruction.
 
 The `--fast` option can be specified to have a faster phylogenetic pipeline.
 
-Both options will affect several other parameters that also depends on the `--diversity` param. A [detailed description is available here](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#accurate-or-fast-1).
+Both options will affect several other parameters that depend on the `--diversity` parameter. A [detailed description is available here](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#accurate-or-fast-1).
 
 
 ## Output
@@ -206,7 +206,7 @@ phylophlan.py -i <input_folder> \
 
 Please note that regardless of the number of CPUs specified with `--nproc`, PhyloPhlAn 3.0 will run:
 
-1. RAxML with no more than 20 CPUs in the case `--nproc` is greater than 20 as in our experience using more than 20 CPUs with RAxML do not shorten the computational time required for the phylogeny reconstruction.
+1. RAxML with no more than 20 CPUs in the case `--nproc` is greater than 20 as in our experience using more than 20 CPUs with RAxML does not shorten the computational time required for the phylogeny reconstruction.
 2. FastTree with 3 CPUs (as suggested in the [FastTree FAQs](http://www.microbesonline.org/fasttree/#FAQ)) but this is not regulated by the `--nproc` param because FastTree uses the `OMP_NUM_THREADS` variable, which is defined in the configuration file.
 
 **Note**: if you specify with `--nproc` a higher number of CPUs compared to the ones available in your machine, you will experience a significant drop in performances, as also reported in the [RAxML manual](https://sco.h-its.org/exelixis/resource/download/NewManual.pdf).
@@ -232,7 +232,7 @@ In this section, we provide as many details as possible for the parameters and c
 
 ## Quality control of inputs and phylogenetic markers
 
-When building a phylogeny PhyloPhlAn 3.0 makes sure that input genomes/proteomes and markers respect a certain threshold of quality. It is possible to customize these through the two following parameters:
+When building a phylogeny, PhyloPhlAn 3.0 makes sure that input genomes/proteomes and markers respect a certain threshold of quality. It is possible to customize these thresholds through the two following parameters:
 
 * `--min_num_proteins <n>`: used to discard proteomes (.faa) with less than the specified number of proteins. Default is 1.
 * `--min_len_protein <n>`: this parameter is associated with the previous one and it is used to specify the minimum length of a protein in the proteomes. Proteins shorter than this value will not be considered. Default is 50.
@@ -243,14 +243,14 @@ The above two parameters have no effect when inputs are only genomes, see this [
 
 * `--min_num_entries <n>`: database markers that are found in less than the specified number of inputs will be discarded. Default is 4.
 
-* `--remove_fragmentary_entries`: if specified the multiple sequence alignment (MSA) will be checked and cleaned from fragmentary entries. See `--fragmentary_threshold` for the threshold values above which an entry will be considered fragmentary. Default is False.
+* `--remove_fragmentary_entries`: if specified, the multiple sequence alignment (MSA) will be checked and cleaned from fragmentary entries. See `--fragmentary_threshold` for the threshold values above which an entry will be considered fragmentary. Default is False.
 * `--fragmentary_threshold <n>`: used to specify the fraction of gaps for each input in the MSA to be considered fragmentary and hence removed. Default is 0.85.
 * `--remove_only_gaps_entries`: if specified, entries in the MSAs composed only of gaps will be removed. This is equivalent to specifying `--remove_fragmentary_entries` and `--fragmentary_threshold 1`. Default is False.
 
 
 ## Accurate or Fast
 
-The following table shows the parameters affected according to the combination of the `--diversity` and `--accurate/--fast` parameters.
+The following table shows the parameters affected by the combination of the `--diversity` and `--accurate/--fast` parameters.
 
 |   | `--accurate` | `--fast` |
 |---|--------------|----------|
@@ -268,8 +268,8 @@ You can specify the trimming strategy to use with the `--trim` parameter. The us
 |`--trim` | Description |
 |---------|-------------|
 |`gap_trim` | will perform what specified in the `trim` section of the configuration file, which by default is trimAl with the `--gappyout` parameter, as presented in *[Capella-Gutiérrez S, et al. Bioinformatics 25.15 (2009)](https://academic.oup.com/bioinformatics/article/25/15/1972/213148)* and in the [trimAl website](http://trimal.cgenomics.org/use_of_the_command_line_trimal_v1.2) |
-|`gap_perc` | remove columns with a percentage of gaps above a certain threshold, regulated by the `--gap_perc_threshold` parameter, which default value is 0.67 |
-|`not_variant` | removes columns from a multiple-sequence aligned file that has at least one amino acid appearing above a certain threshold set by the `--not_variant_threshold` parameter, which default value is 0.99 |
+|`gap_perc` | remove columns with a percentage of gaps above a certain threshold, regulated by the `--gap_perc_threshold` parameter, whose default value is 0.67 |
+|`not_variant` | removes columns from a multiple-sequence aligned file that has at least one amino acid appearing above a certain threshold set by the `--not_variant_threshold` parameter, whose default value is 0.99 |
 |`greedy` | performs all the above trimming options |
 
 The default is `None`, the trimming step will not be performed.
@@ -277,15 +277,15 @@ The default is `None`, the trimming step will not be performed.
 
 ## Subsampling
 
-Site subsampling strategy allows retaining a certain amount of phylogenetically relevant (decided based on the [scoring function](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#scoring-function)) positions only.
+Site subsampling strategy allows retaining only a certain amount of phylogenetically relevant positions (selected based on the [scoring function](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#scoring-function)).
 
-In PhyloPhlAn 3.0 you can specify the subsample strategy using the `--subsample` parameter.
+In PhyloPhlAn 3.0, you can specify the subsample strategy using the `--subsample` parameter.
 
 There are several options available that will set a different amount of retained positions:
 
 | `--subsample` | Description |
 |---------------|-------------|
-| `phylophlan` | uses the formula presented in *[Segata, N et al. NatComm 4:2304 (2013)](http://dx.doi.org/10.1038/ncomms3304)* to determine how many positions to retain for each one of the 400 PhyloPhlAn markers |
+| `phylophlan` | uses the formula presented in *[Segata, N et al. NatComm 4:2304 (2013)](http://dx.doi.org/10.1038/ncomms3304)* to determine how many positions to retain for each of the 400 PhyloPhlAn markers |
 | `onethousand` | retains up-to 1,000 positions for each marker |
 | `sevenhundred` | retains up-to 700 positions for each marker |
 | `fivehundred` | retains up-to 500 positions for each marker |
@@ -297,14 +297,14 @@ There are several options available that will set a different amount of retained
 | `twentyfivepercent` | retains 25% of the positions for each marker |
 | `fiftypercent` | retains 50% of the positions for each marker |
 
-**Note**: the `--subsample phylophlan` option works when using the PhyloPhlAn database only, specified via `-d phylophlan`
+**Note**: the `--subsample phylophlan` option works only when using the PhyloPhlAn database, specified via `-d phylophlan`
 
 The default is `None`. In this case, the subsampling will not be performed and the full-length alignment will be used.
 
 
 ## Scoring function
 
-A scoring function is used in PhyloPhlAn 3.0 to assign to each column in the MSAs a phylogenetic score, that will be then used to rank the MSA positions to retain a subset of them (see [Subsampling](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#subsampling)).
+In PhyloPhlAn 3.0, a scoring function is used to assign a phylogenetic score to each column in the MSAs, that will be then used to rank the MSA positions to retain a subset of them (see [Subsampling](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#subsampling)).
 
 The `--scoring_function` parameter allows three different scoring functions:
 
@@ -339,16 +339,16 @@ PhyloPhlAn 3.0 implements the `--mutation_rates` option that computes the amount
 
 In the  output folder `<input_folder>_<database>/mutation_rates/`, you can find a mutation rate table for all the markers whereas the `<input_folder>_<database>/mutation_rates.tsv` output file contains the summarized mutation rates table for the complete multiple sequence alignment.
 
-The upper-triangular of the mutation rates table contains the decimal value of the mutation rate (e.g., 0.01), while the lower-triangular contains the fraction (e.g., 1/100) and this can be used to evaluate if the value is computed over a meaningful number of positions w.r.t. the length of the MSA.
+The upper-triangular of the mutation rates table contains the decimal value of the mutation rate (e.g., 0.01), while the lower-triangular contains the fraction (e.g., 1/100), which can be used to evaluate if the value is computed over a meaningful number of positions w.r.t. the length of the MSA.
 
 
 ## Sorting
 
-Using the `--sort` it is possible to sort the markers and hence force PhyloPhlAn 3.0 to consider them in a specific order when concatenating the sequences.
+Using the `--sort` parameter it is possible to sort the markers and hence force PhyloPhlAn 3.0 to consider them in a specific order when concatenating the sequences.
 
 When using the PhyloPhlAn database (`-d phylophlan`), `--sort` will be automatically set to `True`.
 
-**Note**: the sort preference is used only for the super-matrix approach (concatenation) only.
+**Note**: the sort preference is used only for the super-matrix approach (concatenation).
 
 
 ---
@@ -367,14 +367,14 @@ phylophlan_setup_database.py -i <input_file_or_folder> \
 
 where:
 
-* `<input_file_or_folder>`: is the folder containing markers files or a multi-fasta file containing the markers
+* `<input_file_or_folder>`: is the folder containing markers' files or a multi-fasta file containing the markers
 * `<database_name>`: is the database name chosen by the user (the name to provide to `phylophlan.py` when running it)
 * `<input_extension>`: is the extension of the input file(s)
-* `<database_type>`: has to be `n` if it is a nucleotide database or `a` if it is an amino acids database
+* `<database_type>`: has to be `n` if the user is using a nucleotide database or `a` if the user is using an amino acids database
 
 The database will be created in the same folder of the input file(s), or you can specify an output folder with the `-o` option.
 
-The `phylophlan_setup_database.py` script can be also used to automatically retrieve a set of core proteins of a specific species using the `-g` option (instead of the `-i` param). In this case, you need to specify the species name like `-g s__<species_name>`. This is also going to be the default name of the database if not differently specified with `-d`.
+The `phylophlan_setup_database.py` script can also be used to automatically retrieve a set of core proteins of a specific species using the `-g` option (instead of the `-i` param). In this case, you need to specify the species name like `-g s__<species_name>`. This is also going to be the default name of the database if not differently specified with `-d`.
 
 
 ---
@@ -386,7 +386,7 @@ PhyloPhlAn 3.0 relies on the configuration file for handling the external softwa
 
 A configuration file can be specified in `phylophlan.py` with `-f <config_file>`.
 
-A configuration file is composed of different sections (some are [mandatory](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#mandatory-sections) and are needed to ensure to execute the minimum steps in the pipeline to complete a phylogenetic analysis, and some are [optional](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#optional-sections)).
+A configuration file is composed of different sections (some are [mandatory](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#mandatory-sections) and needed to ensure to execute the minimum steps in the pipeline to complete a phylogenetic analysis, and some are [optional](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#optional-sections)).
 Each section refers to a specific step in the phylogenetic pipeline and contains all the details for the external software to be correctly executed.
 
 In PhyloPhlAn 3.0 you can find the `phylophlan_write_default_configs.sh` script that will generate four ready-to-use configuration files:
@@ -398,7 +398,7 @@ In PhyloPhlAn 3.0 you can find the `phylophlan_write_default_configs.sh` script 
 
 More information about the supermatrix and supertree approaches are available in the following [section](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#supermatrix-or-supertree-approach).
 
-**Note**: Please, be careful if you have specified in your configuration file and are going to use [diamond](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#known-issues) in your analysis.
+**Note**: Please, if you have specified in your configuration file and are going to use diamond in your analysis, be aware that there are [known issues](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#known-issues).
 
 
 ## Custom configuration file
@@ -422,15 +422,15 @@ python phylophlan_write_config_file.py \
 where:
 
 * `-o`: is the output filename
-* `-d`: indicates the type of database this configuration file is tailored for, a [detailed description is available here](#markdown-header-databases)
-* `--db_dna`, `--map_dna`, `--msa`, `--trim`, `--tree1`, `--tree2`: each indicate the sections the configuration file will contain
+* `-d`: indicates the type of database this configuration file is tailored for (a [detailed description is available here](#markdown-header-databases) )
+* `--db_dna`, `--map_dna`, `--msa`, `--trim`, `--tree1`, `--tree2`: indicate the sections the configuration file will contain
 
-**Note**: Please, be careful if you have specified in your configuration file and are going to use [diamond](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#known-issues) in your analysis.
+**Note**: Please, if you have specified in your configuration file and are going to use diamond in your analysis, be aware that there are [known issues](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#known-issues).
 
 
 ## Mandatory sections
 
-The following sections are strictly required to be defined in any configuration file:
+The following sections are strictly required in any configuration file:
 
 | Mandatory section | Description |
 |-------------------|-------------|
@@ -454,7 +454,7 @@ The following sections are strictly required to be defined in any configuration 
 
 PhyloPhlAn 3.0 allows users to integrate new tools that are not available in the framework, as well as their parameters, for each of the different steps. This is done by manually editing the configuration file or creating a new configuration file with the desired tools/parameters.
 
-**Important**: The only requirement for this integration is that the input and output file formats of the tool are compatible with the framework's default tools.
+**Important**: The only requirement for this integration is that the input and output files of the tool to be integrated are in the same format used by PhyloPhlAn.
 
 Here is an example section of a default supermatrix configuration file that uses MAFFT for MSA:
 
@@ -481,7 +481,7 @@ command_line = #program_name# #params# #input# #output#
 
 ## Configuration variables explained
 
-A configuration file can be composed by several different sections, but there exists a minimum set of sections that has to be present to completes a phylogenetic analysis.
+A configuration file can be composed of several different sections, but there is a minimum set of sections that has to be present to complete a phylogenetic analysis.
 
 The mandatory sections are:
 
@@ -489,7 +489,7 @@ The mandatory sections are:
 * `msa`
 * `tree1`
 
-The complete list of sections available are:
+The complete list of available sections is:
 
 * `map_dna`
 * `map_aa`
@@ -502,14 +502,14 @@ The complete list of sections available are:
 
 Each of the above sections can have several different options specified.
 
-These are required in order to be able to compose a command line that can run an external tool.
+These are required in order to compose a command line that can run an external tool.
 
-The set of mandatory options that each of the section in a configuration file has to specify are:
+The set of mandatory options that each of the sections in a configuration file has to specify are:
 
 * `program_name`
 * `command_line`
 
-The complete list of options available are:
+The complete list of available options is:
 
 * `program_name`
 * `params`
@@ -522,7 +522,7 @@ The complete list of options available are:
 * `environment`
 * `command_line`
 
-In particular, the `command_line` option specifies how the other options should be arranged in order to build a running command line. For instance, taking the following section of a configuration file:
+In particular, the `command_line` option specifies how the other options should be arranged in order to build a running command line. For instance, taking the following section of a configuration file as an example:
 
 ~~~
 [msa]
@@ -532,9 +532,8 @@ version = --version
 command_line = #program_name# #params# #input# > #output#
 ~~~
 
-In the `command_line` option it is specified that first element there should be the information provided in the `program_name` option, followed by the information in the `params` options.
-Then there is the information about the `input` option.
-After the `input` option there is the output redirect sign (`>`) followed by the `output` option.
+In the `command_line` option it is specified that there should be the information provided in the `program_name` option as the first element, followed by the information in the `params` option and the information about the `input` option.
+After the `input` option, there is the output redirect sign (`>`) followed by the `output` option.
 
 **Note 1**: no `input` option is specified, so PhyloPhlAn 3.0 will read the input from the standard input.
 
@@ -543,7 +542,7 @@ After the `input` option there is the output redirect sign (`>`) followed by the
 
 # Supermatrix or Supertree approach
 
-PhyloPhlAn 3.0 allows performing either a Supermatrix (or concatenation) pipeline, as well as a Supertree (or gene trees) pipeline.
+PhyloPhlAn 3.0 allows performing either a Supermatrix (or concatenation) pipeline or a Supertree (or gene trees) pipeline.
 
 The type of phylogenetic pipeline that will be executed is determined based on the settings present in the configuration file.
 
@@ -582,7 +581,7 @@ version = -i /../path_to_astral/../astral-4.11.1/test_data/song_mammals.424.gene
 
 PhyloPhlAn 3.0 allows you to assign to each bin that comes from a metagenomic assembly analysis its closest species-level genome bins (SGBs, as defined in *[Pasolli, E et al. Cell (2019)](https://doi.org/10.1016/j.cell.2019.01.001)*).
 
-The only mandatory parameter is `-i` followed by the name of the input directory that contains the bins, for example:
+The only mandatory parameter is `-i`, followed by the name of the input directory that contains the bins, for example:
 
 ~~~Bash
 phylophlan_metagenomic.py -i <input_folder>
@@ -637,9 +636,9 @@ In this case, `phylophlan_metagenomic.py` produces a square matrix of all pairwi
 
 This feature is used for retrieving reference genomes of a specified taxonomy.
 
-This is particularly useful when you need to build a tree to phylogenetically compare your genomes with available ones in public database.
+This is particularly useful when you need to build a tree to phylogenetically compare your genomes with those available in public databases.
 
-The only mandatory parameter is `-g <label>` used to specify the taxonomic label for which you need to download the set of references.
+The only mandatory parameter is `-g <label>` used to specify the taxonomic label for which you need to download the reference genomes.
 
 The `<label>` must represent any valid taxonomic level or the special case `all`:
 
@@ -657,10 +656,12 @@ The `phylophlan_strain_finder.py` script can be used to automatically detect sub
 
 These threshold values for these two measures can be tuned using:
 
-* `--phylo_thr <num> `: the normalized phylogenetic distance between any node from the same subtree that should be less than this
-* `--mutrate_thr <num>`: the mutation rates between any node from the same subtree that should be less than this
+* `--phylo_thr <num> `: the normalized phylogenetic distance between any node from the same subtree
+* `--mutrate_thr <num>`: the mutation rates between any node from the same subtree
 
-The `phylophlan_strain_finder.py` script requires as input the phylogenetic tree (`-i` param) and the mutation rates table with (`-m` param):
+When both of these conditions are satisfied for all nodes of a sub-tree, they are defined as the same strain.
+
+The `phylophlan_strain_finder.py` script requires as input the phylogenetic tree (`-i` param) and the mutation rates table with the `-m` param:
 
 ~~~Bash
 phylophlan_strain_finder.py -i <input_tree> -m <mutation_rates.tsv>
@@ -674,7 +675,7 @@ phylophlan_strain_finder.py -i <input_tree> -m <mutation_rates.tsv>
 
 # Drawing heatmaps to visualize the output from phylophlan_metagenomic.py
 
-The `phylophlan_draw_metagenomic.py` script can be used to visualize the results obtained form `phylophlan_metagenomic.py` and its basic usage is:
+The `phylophlan_draw_metagenomic.py` script can be used to visualize the results obtained form `phylophlan_metagenomic.py`. Its basic usage is:
 
 ~~~Bash
 phylophlan_draw_metagenomic.py -i <output_metagenomic> --map <bin2meta.tsv>
@@ -685,7 +686,7 @@ where:
 * `<output_metagenomic>`: is the output file generated by `phylophlan_metagenomic.py` as detailed [above](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#phylophlan-metagenomic-sgbs)
 * `<bin2meta.tsv>`: is a mapping file that links each bin to the metagenome it has been reconstructed from. It is a tab-separated file where the input bins are in the first column and metagenomes in the second column
 
-**Note**: when building the mapping file make sure the names used for bins are consistent with the ones used as inputs with `phylophlan_metagenomic.py`.
+**Note**: when building the mapping file, make sure the names used for bins are consistent with the ones used as inputs with `phylophlan_metagenomic.py`
 
 A usage example of `phylophlan_draw_metagenomic.py` is given in the example [3. Metagenomic analysis of the Ethiopian cohort](https://github.com/biobakery/PhyloPhlAn/wiki/PhyloPhlAn-3.0:-Example-03:-Metagenomic-application).
 
@@ -719,18 +720,18 @@ PhyloPhlAn 3.0 also needs the following tools:
 
 # Known Issues
 
-If you use DIAMOND we notice that sometimes it can happen that it crashes, most likely due to temporary files not removed.
-So, if PhyloPhlAn 3.0 crashes during the use of diamond, remove the last directory that has been generated in the `output/tmp` folder and re-launch the main command to restart PhyloPhlan from where it failed.
+If you use DIAMOND, be aware that sometimes it may crash, most likely due to temporary files not removed.
+This means that if PhyloPhlAn 3.0 crashes during the execution of DIAMOND, the user has to remove the last directory generated in the `output/tmp` folder and re-launch the main command to restart PhyloPhlan 3.0 from where it crashed.
 
-In general, given that PhyloPhlAn 3.0 is a pipeline that interacts with external software it might happen that from time to time the failure of one of the external tool may cause an unwanted interruption of the execution.
+In general, given that PhyloPhlAn 3.0 is a pipeline that interacts with external software, it might happen that from time to time the failure of one of the external tools may cause an unwanted interruption of the execution.
 
 What we advise to do to continue the analysis is, in this order:
 
 * Remove the last directory that has been generated in the `output/tmp` folder and re-launch the command, PhyloPhlan will re-start from where it failed, so the computation made up to that point is not lost.
 
-* If the previous solution did not work, re-start PhyloPhlAn changing the `-i` parameter with `-c` in order to clean all the `output` and `output/tmp` folders.
+* If the previous solution does not work, re-start PhyloPhlAn changing the `-i` parameter with `-c` in order to clean all the `output` and `output/tmp` folders.
 
-* If also the previous solution did not work, re-start PhyloPhlAn with `--clean_all` and this will remove all installation and database files that are automatically generated at the first run of PhyloPhlAn 3.0.
+* If also the previous solution does not work, re-start PhyloPhlAn with `--clean_all` and this will remove all installation and database files that are automatically generated at the first run of PhyloPhlAn 3.0.
 
 
 ---
@@ -790,7 +791,7 @@ optional arguments:
                         the input folder concatenated with the name of the
                         database used (default: None)
   -d DATABASE, --database DATABASE
-                        The name of the database of markers to use. (default:
+                        The name of the database of markers to use (default:
                         None)
   -t {n,a}, --db_type {n,a}
                         Specify the type of the database of markers, where "n"
@@ -798,21 +799,21 @@ optional arguments:
                         specified, PhyloPhlAn will automatically detect the
                         type of database (default: None)
   -f CONFIG_FILE, --config_file CONFIG_FILE
-                        The configuration file to load, four ready-to-use
+                        The configuration file to load. Four ready-to-use
                         configuration files can be generated using the
                         "write_default_configs.sh" script present in the
                         "configs" folder (default: None)
   --diversity {low,medium,high}
-                        Specify the expected diversity of the phylogeny,
+                        Specify the expected diversity of the phylogeny to
                         automatically adjust some parameters: "low": for
                         genus-/species-/strain-level phylogenies; "medium":
                         for class-/order-level phylogenies; "high": for
                         phylum-/tree-of-life size phylogenies (default: None)
-  --accurate            Use more phylogenetic signal which can result in more
+  --accurate            Use more phylogenetic signal, which can result in more
                         accurate phylogeny; affected parameters depend on the
                         "--diversity" level (default: False)
-  --fast                Perform more a faster phylogeny reconstruction by
-                        reducing the phylogenetic positions to use; affected
+  --fast                Perform a faster phylogeny reconstruction by
+                        reducing the phylogenetic positions to be used; affected
                         parameters depend on the "--diversity" level (default:
                         False)
   --clean_all           Remove all installation and database files
@@ -821,7 +822,7 @@ optional arguments:
                         specified with the -d/--database option (default:
                         False)
   -s SUBMAT, --submat SUBMAT
-                        Specify the substitution matrix to use, available
+                        Specify the substitution matrix to use. Available
                         substitution matrices can be listed with "--
                         submat_list" (default: None)
   --submat_list         List of all the available substitution matrices that
@@ -845,11 +846,11 @@ optional arguments:
                         execute what specified in the "trim" section of the
                         configuration file; "gap_perc": remove columns with a
                         percentage of gaps above a certain threshold (see "--
-                        gap_perc_threshold" parameter)"not_variant": remove
+                        gap_perc_threshold" parameter); "not_variant": remove
                         columns with at least one nucleotide/amino acid
                         appearing above a certain threshold (see "--
                         not_variant_threshold" parameter); "greedy": performs
-                        all the above trimming steps; If not specified, no
+                        all the above trimming steps; if not specified, no
                         trimming will be performed (default: None)
   --gap_perc_threshold GAP_PERC_THRESHOLD
                         Specify the value used to consider a column not
@@ -861,17 +862,17 @@ optional arguments:
                         (default: 0.99)
   --subsample {phylophlan,onethousand,sevenhundred,fivehundred,threehundred,onehundred,fifty,twentyfive,tenpercent,twentyfivepercent,fiftypercent}
                         The number of positions to retain from each single
-                        marker, available option are: "phylophlan": specific
+                        marker. Available options are: "phylophlan": specific
                         number of positions for each PhyloPhlAn marker (only
-                        when "--database phylophlan"); "onethousand": return
-                        the top 1000 positions; "sevenhundred": return the top
-                        700; "fivehundred": return the top 500; "threehundred"
+                        when "--database phylophlan" is specified); "onethousand":
+                        return the top 1000 positions; "sevenhundred": return the
+                        top 700; "fivehundred": return the top 500; "threehundred"
                         return the top 300; "onehundred": return the top 100
                         positions; "fifty": return the top 50 positions;
                         "twentyfive": return the top 25 positions;
                         "fiftypercent": return the top 50 percent positions;
                         "twentyfivepercent": return the top 25% positions;
-                        "tenpercent": return the top 10% positions; If not
+                        "tenpercent": return the top 10% positions; if not
                         specified, the complete alignment will be used
                         (default: None)
   --unknown_fraction UNKNOWN_FRACTION
@@ -880,11 +881,11 @@ optional arguments:
   --scoring_function {trident,muscle,random}
                         Specify which scoring function to use to evaluate
                         columns in the MSA results (default: None)
-  --sort                If specified, the markers will be ordered, when using
+  --sort                If specified, the markers will be ordered. When using
                         the PhyloPhlAn database, it will be automatically set
                         to "True" (default: False)
   --remove_fragmentary_entries
-                        If specified the MSAs will be checked and cleaned from
+                        If specified, the MSAs will be checked and cleaned from
                         fragmentary entries. See --fragmentary_threshold for
                         the threshold values above which an entry will be
                         considered fragmentary (default: False)
@@ -894,43 +895,43 @@ optional arguments:
   --min_num_entries MIN_NUM_ENTRIES
                         The minimum number of entries to be present for each
                         of the markers in the database (default: 4)
-  --maas MAAS           Select a mapping file that specifies the substitution
-                        model of amino acid to use for each of the markers for
-                        the gene tree reconstruction. File must be tab-
+  --maas MAAS           Select a mapping file that specifies the amino acid
+                        substitution model to be used for each of the markers
+                        for the gene tree reconstruction. The file must be tab-
                         separated (default: None)
   --remove_only_gaps_entries
                         If specified, entries in the MSAs composed only of
                         gaps ("-") will be removed. This is equivalent to
                         specify "--remove_fragmentary_entries
                         --fragmentary_threshold 1" (default: False)
-  --mutation_rates      If specified will produced a mutation rates table for
+  --mutation_rates      If specified, will produce a mutation rates table for
                         each of the aligned markers and a summary table for
                         the concatenated MSA. This operation can take a long
                         time to finish (default: False)
-  --force_nucleotides   If specified force PhyloPhlAn to use nucleotide
+  --force_nucleotides   If specified, force PhyloPhlAn to use nucleotide
                         sequences for the phylogenetic analysis, even in the
-                        case of a database of amino acids (default: False)
+                        case of a amino acids database (default: False)
   --update              Update the databases file (default: False)
-  --verbose             Makes PhyloPhlAn verbose (default: False)
-  -v, --version         Prints the current PhyloPhlAn version and exit
+  --verbose             Make PhyloPhlAn verbose (default: False)
+  -v, --version         Print the current PhyloPhlAn version and exit
 
 Folder paths:
-  Parameters for setting the folder locations
+  Parameters for setting folder locations
 
   --input_folder INPUT_FOLDER
                         Path to the folder containing the input data (default:
                         input/)
   --data_folder DATA_FOLDER
                         Path to the folder where to store the intermediate
-                        files, default is "tmp" inside the project's output
+                        files. Default is "tmp" inside the project's output
                         folder (default: None)
   --databases_folder DATABASES_FOLDER
                         Path to the folder containing the database files
                         (default: phylophlan_databases/)
   --submat_folder SUBMAT_FOLDER
                         Path to the folder containing the substitution
-                        matrices to use to compute the column score for the
-                        subsampling step (default:
+                        matrices to be used to compute the column score for 
+                        the subsampling step (default:
                         phylophlan_substitution_matrices/)
   --submod_folder SUBMOD_FOLDER
                         Path to the folder containing the mapping file with
@@ -958,7 +959,7 @@ Filename extensions:
 
 # `phylophlan_setup_database.py`
 
-This script is used to build a custom database and it should be used if the user decides not to use one of the two [databases provided](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#databases). The output is a folder containing the markers ready to be used in `phylophlan.py` through the option `-d` followed by the name of the said folder.
+This script is used to build a custom database and it should be used if the user decides not to use one of the two [databases provided](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#databases). The output is a folder containing the markers ready to be used in `phylophlan.py` through the option `-d`, followed by the name of the said folder.
 Other information [here](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#database-setup).
 
 ~~~
