@@ -636,9 +636,9 @@ In this case, `phylophlan_metagenomic.py` produces a square matrix of all pairwi
 
 This feature is used for retrieving reference genomes of a specified taxonomy.
 
-This is particularly useful when you need to build a tree to phylogenetically compare your genomes with available ones in public database.
+This is particularly useful when you need to build a tree to phylogenetically compare your genomes with those available in public databases.
 
-The only mandatory parameter is `-g <label>` used to specify the taxonomic label for which you need to download the set of references.
+The only mandatory parameter is `-g <label>` used to specify the taxonomic label for which you need to download the reference genomes.
 
 The `<label>` must represent any valid taxonomic level or the special case `all`:
 
@@ -656,10 +656,12 @@ The `phylophlan_strain_finder.py` script can be used to automatically detect sub
 
 These threshold values for these two measures can be tuned using:
 
-* `--phylo_thr <num> `: the normalized phylogenetic distance between any node from the same subtree that should be less than this
-* `--mutrate_thr <num>`: the mutation rates between any node from the same subtree that should be less than this
+* `--phylo_thr <num> `: the normalized phylogenetic distance between any node from the same subtree
+* `--mutrate_thr <num>`: the mutation rates between any node from the same subtree
 
-The `phylophlan_strain_finder.py` script requires as input the phylogenetic tree (`-i` param) and the mutation rates table with (`-m` param):
+When both of these conditions are satisfied for all nodes of a sub-tree, they are defined as the same strain.
+
+The `phylophlan_strain_finder.py` script requires as input the phylogenetic tree (`-i` param) and the mutation rates table with the `-m` param:
 
 ~~~Bash
 phylophlan_strain_finder.py -i <input_tree> -m <mutation_rates.tsv>
