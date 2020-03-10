@@ -970,18 +970,18 @@ usage: phylophlan_setup_database.py [-h] [-i INPUT | -g GET_CORE_PROTEINS]
                                     [--overwrite] [--verbose] [-v]
 
 The phylophlan_setup_database.py script can be used to either format an input
-folder or multi-fasta file to be used as database in phylophlan.py, or
+folder or multi-fasta file to be used as database in phylophlan.py, or to
 automatically download a pre-identified set of core UniRef90 proteins for the
 taxonomic label of a given species
 
 optional arguments:
-  -h, --help            show this help message and exit
+  -h, --help            Show this help message and exit
   -i INPUT, --input INPUT
                         Specify the path to either the folder containing the
                         marker files or the file of markers, in (multi-)fasta
                         format (default: None)
   -g GET_CORE_PROTEINS, --get_core_proteins GET_CORE_PROTEINS
-                        Specify the taxonomic label for which download the set
+                        Specify the taxonomic label for which to download the set
                         of core proteins. The label must represent a species:
                         "--get_core_proteins s__Escherichia_coli" (default:
                         None)
@@ -1000,10 +1000,10 @@ optional arguments:
                         nucleotides and "a" for amino acids (default: None)
   -x OUTPUT_EXTENSION, --output_extension OUTPUT_EXTENSION
                         Set the database output extension (default: None)
-  --overwrite           If specified and the output file exists it will be
+  --overwrite           If specified and the output file exists, it will be
                         overwritten (default: False)
-  --verbose             Prints more stuff (default: False)
-  -v, --version         Prints the current phylophlan_setup_database.py
+  --verbose             Print more stuff (default: False)
+  -v, --version         Print the current phylophlan_setup_database.py
                         version and exit
 ~~~
 
@@ -1013,7 +1013,7 @@ optional arguments:
 
 # `phylophlan_write_config_file.py`
 
-This script allows the user to customize the phylogenetic analysis by creating a personalized configuration file, deciding which software to use for every [mandatory section](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#mandatory-sections) among the available ones, as seen above. The output is a text file, so if the user desires to customize the parameters of the selected software according to his need and the type of the analysis to be executed, he simply should open the generated configuration file with a text editor and then add/remove the specific options.
+This script allows the user to customize the phylogenetic analysis by creating a personalized configuration file, deciding which software to use for every [mandatory section](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#mandatory-sections) among the available ones, as seen above. The output is a text file, so if the user desires to customize the parameters of the selected software according to specific needs and the type of the analysis to be executed, the user should open the generated configuration file with a text editor and then add/remove the specific options.
 Other information [here](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#custom-configuration-file).
 
 ~~~
@@ -1037,7 +1037,7 @@ software can be added/modified/removed by editing the generated configuration
 file using a text editor
 
 optional arguments:
-  -h, --help            show this help message and exit
+  -h, --help            Show this help message and exit
   -o OUTPUT, --output OUTPUT
                         Specify the output file where to write the
                         configurations (default: None)
@@ -1064,8 +1064,8 @@ optional arguments:
                         Add the "msa" section of the selected software that
                         will be used for producing the MSAs (default: None)
   --trim {trimal}       Add the "trim" section of the selected software that
-                        will be used for the gappy regions removal of the MSAs
-                        (default: None)
+                        will be used for the removal of the gappy regions of
+                        the MSAs (default: None)
   --gene_tree1 {fasttree,raxml,iqtree}
                         Add the "gene_tree1" section of the selected software
                         that will be used for building the phylogenies for the
@@ -1085,13 +1085,13 @@ optional arguments:
   -a, --absolute_path   Write the absolute path to the executable instead of
                         the executable name as found in the system path
                         environment (default: False)
-  --force_nucleotides   If specified sets parameters for phylogenetic analysis
+  --force_nucleotides   If specified, sets parameters for phylogenetic analysis
                         software so that they use nucleotide sequences, even
                         in the case of a database of amino acids (default:
                         None)
   --overwrite           Overwrite output file if it exists (default: False)
-  --verbose             Prints more stuff (default: False)
-  -v, --version         Prints the current phylophlan_write_config_file.py
+  --verbose             Print more stuff (default: False)
+  -v, --version         Print the current phylophlan_write_config_file.py
                         version and exit
 ~~~
 
@@ -1101,7 +1101,7 @@ optional arguments:
 
 # `phylophlan_metagenomic.py`
 
-This script allows the user to assign to each bin that comes from a metagenomic assembly analysis its closest species-level genome bins (SGBs). This is particularly useful when the user needs to identify bins assembled from metagenomes. The main output file to consider will be a tsv file containing for each genome information about the bin it has been assigned to.
+For each bin that comes from a metagenomic assembly analysis, this script reports the closest species-level genome bins (SGBs). This is particularly useful when the user needs to analyze bins assembled from metagenomes. The main output file to consider will be a tsv file containing, for each bin of interest, information about the SGB it has been assigned to.
 Other information [here](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#phylophlan-metagenomic-sgbs).
 
 ~~~
@@ -1113,15 +1113,15 @@ usage: phylophlan_metagenomic.py [-h] [-i INPUT] [-o OUTPUT_PREFIX]
                                  [--only_input] [--add_ggb] [--add_fgb]
                                  [--overwrite] [--verbose] [-v]
 
-The phylophlan_metagenomic.py script assign SGB and taxonomy to a given set of
-input genomes. Outputs can be of three types: (1) for each input genomes
+The phylophlan_metagenomic.py script assigns SGB and taxonomy to a given set of
+input genomes. Outputs can be of three types: (1) for each input genome,
 returns the list of the closest -n/--how_many SGBs sorted by average Mash
-distance; (2) for each input genomes returns the closest SGB, GGB, FGB, and
-reference genomes; (3) returns a all vs. all matrix with all the pairwise mash
+distance; (2) for each input genome, returns the closest SGB, GGB, FGB, and
+reference genomes; (3) returns an all vs. all matrix with all the pairwise mash
 distances
 
 optional arguments:
-  -h, --help            show this help message and exit
+  -h, --help            Show this help message and exit
   -i INPUT, --input INPUT
                         Input folder containing the metagenomic bins to be
                         indexed (default: None)
@@ -1130,7 +1130,7 @@ optional arguments:
                         distance estimations. If not specified, the input
                         folder will be used (default: None)
   -d DATABASE, --database DATABASE
-                        Database name, available options can be listed using
+                        Database name. Available options can be listed using
                         the --database_list parameter (default: None)
   --database_list       List of all the available databases that can be
                         specified with the -d/--database option (default:
@@ -1138,8 +1138,8 @@ optional arguments:
   --database_update     Update the databases file (default: False)
   -e INPUT_EXTENSION, --input_extension INPUT_EXTENSION
                         Specify the extension of the input file(s) specified
-                        via -i/--input. If not specified will try to infer it
-                        from the input files (default: None)
+                        via -i/--input. If not specified, PhyloPhlAn will try
+                        to infer it from the input files (default: None)
   -n HOW_MANY, --how_many HOW_MANY
                         Specify the number of SGBs to report in the output;
                         "all" is a special value to report all the SGBs; this
@@ -1149,20 +1149,20 @@ optional arguments:
   --database_folder DATABASE_FOLDER
                         Path to the folder that contains the database file
                         (default: phylophlan_databases/)
-  --only_input          If specified provides a distance matrix between only
+  --only_input          If specified, provide a distance matrix between only
                         the input genomes provided (default: False)
-  --add_ggb             If specified adds GGB assignments. If specified with
+  --add_ggb             If specified, add GGB assignments. If specified with
                         --add_fgb, then -n/--how_many will be set to 1 and
                         will be adding a column that reports the closest
                         reference genome (default: False)
-  --add_fgb             If specified adds FGB assignments. If specified with
+  --add_fgb             If specified, add FGB assignments. If specified with
                         --add_ggb, then -n/--how_many will be set to 1 and
                         will be adding a column that reports the closest
                         reference genome (default: False)
-  --overwrite           If specified overwrite the output file if exists
+  --overwrite           If specified, overwrite the output file if exists
                         (default: False)
-  --verbose             Prints more stuff (default: False)
-  -v, --version         Prints the current phylophlan_metagenomic.py version
+  --verbose             Print more stuff (default: False)
+  -v, --version         Print the current phylophlan_metagenomic.py version
                         and exit
 ~~~
 
@@ -1172,7 +1172,7 @@ optional arguments:
 
 # `phylophlan_get_reference.py`
 
-This script is used to get reference genomes of a specified species. This is particularly useful when the user needs to build a tree to confront samples with an existing one. When using the `-g` parameter the output will be a directory with the requested genomes. Other information [here](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#getting-reference-genomes-of-a-specified-species).
+This script is used to get reference genomes of a specified species. This is particularly useful when the user needs to build a tree to confront samples with an existing one. When using the `-g` parameter, the output will be a directory with the requested genomes. Other information [here](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#getting-reference-genomes-of-a-specified-species).
 
 ~~~
 usage: phylophlan_get_reference.py [-h] [-g GET | -l] [--database_update]
@@ -1184,11 +1184,11 @@ The phylophlan_get_reference.py script allows to download a specified number
 (-n/--how_many) of reference genomes from the Genbank repository. Special case
 "all" allows to download a specified number of reference genomes for all
 available taxonomic species. With the -l/--list_clades params the
-phylophlan_get_reference.py scripts returns the list of all species in the
+phylophlan_get_reference.py script returns the list of all species in the
 database
 
 optional arguments:
-  -h, --help            show this help message and exit
+  -h, --help            Show this help message and exit
   -g GET, --get GET     Specify the taxonomic label for which download the set
                         of reference genomes. The label must represent a valid
                         taxonomic level or the special case "all" (default:
@@ -1197,21 +1197,21 @@ optional arguments:
                         reference genomes available (default: False)
   --database_update     Update the databases file (default: False)
   -e OUTPUT_FILE_EXTENSION, --output_file_extension OUTPUT_FILE_EXTENSION
-                        Specify path to the extension of the output files
+                        Specify extension of the output files
                         (default: .fna.gz)
   -o OUTPUT, --output OUTPUT
-                        Specify path to the output folder where to save the
-                        files, required when -g/--get is specified (default:
-                        None)
+                        Specify the path to the output folder where to save 
+                        the files, required when -g/--get is specified 
+                        (default: None)
   -n HOW_MANY, --how_many HOW_MANY
                         Specify how many reference genomes to download, where
                         -1 stands for "all available" (default: 4)
   -m GENBANK_MAPPING, --genbank_mapping GENBANK_MAPPING
-                        The local GenBank mapping file, if not found it will
+                        The local GenBank mapping file. If not found, it will
                         be automatically downloaded (default:
                         assembly_summary_genbank.txt)
-  --verbose             Prints more stuff (default: False)
-  -v, --version         Prints the current phylophlan_get_reference.py version
+  --verbose             Print more stuff (default: False)
+  -v, --version         Print the current phylophlan_get_reference.py version
                         and exit
 ~~~
 
@@ -1221,7 +1221,7 @@ optional arguments:
 
 # `phylophlan_strain_finder.py`
 
-This script can be used to perform analysis on trees built with `phylophlan.py`. The output is a table that contains the subtrees and information about the minimum, mean, and maximum distance between nodes in the subtree, the minimum, mean and maximum mutation rate between nodes in the subtree, the distance and mutation rate between each node in the subtree.
+This script can be used to perform analysis on trees built with `phylophlan.py`. The output is a table that contains the subtrees and information about the minimum, mean, and maximum distance between nodes in the subtree, the minimum, mean and maximum mutation rate between nodes in the subtree, and the distance and mutation rate between each node in the subtree.
 Other information [here](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#finding-strains-in-trees).
 
 ~~~
@@ -1240,7 +1240,7 @@ rate threshold (computed on the aligned sequences of the markers used in the
 phylogenetic analysis)
 
 optional arguments:
-  -h, --help            show this help message and exit
+  -h, --help            Show this help message and exit
   -i INPUT, --input INPUT
                         Specify the file of the phylogenetic tree as generated
                         from phylophlan.py (default: None)
@@ -1257,13 +1257,13 @@ optional arguments:
   --tree_format {newick,nexus,phyloxml,cdao,nexml}
                         Specify the format of the input tree (default: newick)
   -o OUTPUT, --output OUTPUT
-                        Specify the output filename, if not specified will be
-                        stdout (default: None)
+                        Specify the output filename. If not specified, it will 
+                        be stdout (default: None)
   --overwrite           Overwrite the output file if exists (default: False)
   -s {;,,,	}, --separator {;,,,	}
                         Specify the separator to use in the output (default: )
-  --verbose             Write more stuff (default: False)
-  -v, --version         Prints the current phylophla2_strain_finder.py version
+  --verbose             Print more stuff (default: False)
+  -v, --version         Print the current phylophlan_strain_finder.py version
                         and exit
 ~~~
 
@@ -1273,7 +1273,7 @@ optional arguments:
 
 # `phylophlan_draw_metagenomic.py`
 
-This script can be used to visualize the results obtained in `phylophlan_metagenomic.py`. The outputs are two heatmaps, one showing the presence/absence of the top SGBs (customizable through `--top`) in the metagenomes, the other showing the number of kSGBs and uSGBs in each metagenome, and two relative output files containing the data used to build them.
+This script can be used to visualize the results obtained with `phylophlan_metagenomic.py`. The outputs are two heatmaps, one showing the presence/absence of the top SGBs (customizable through `--top`) in the metagenomes, the other showing the number of kSGBs and uSGBs in each metagenome, and two relative output files containing the data used to build them.
 Other information [here](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#drawing-heatmaps-to-visualize-the-output-from-phylophlan_metagenomicpy)
 
 ~~~
@@ -1282,13 +1282,12 @@ usage: phylophlan_draw_metagenomic.py [-h] -i INPUT -m MAP [--top TOP]
                                       [-f F] [--verbose] [-v]
 
 The phylophlan_draw_metagenomic.py script takes as input the output table
-generated form the phylophlan_metagenomic.py script and produces two heatmap
-figures: (1) presence/absence heatmap of the SGBs and the metagenomic samples
-of the recontructed input genomes; and (2) heatmap showing the amount of kSGB,
-uSGB, and unassinged for each metagenome
+generated from the phylophlan_metagenomic.py script and produces two heatmap
+figures: (1) presence/absence heatmap of the SGBs in the metagenomic samples;
+and (2) heatmap showing the amount of kSGBs and uSGBs in each metagenome.
 
 optional arguments:
-  -h, --help            show this help message and exit
+  -h, --help            Show this help message and exit
   -i INPUT, --input INPUT
                         The input file generated from
                         phylophlan_metagenomic.py (default: None)
@@ -1297,12 +1296,12 @@ optional arguments:
   --top TOP             The number of SGBs to display in the figure (default:
                         20)
   -o OUTPUT, --output OUTPUT
-                        Prefix output files (default: output_heatmap)
+                        Prefix of the output files (default: output_heatmap)
   -s SEPARATOR, --separator SEPARATOR
                         The separator used in the mapping file (default: )
   --dpi DPI             Dpi resolution of the images (default: 200)
   -f F                  Images output format (default: svg)
-  --verbose             Prints more stuff (default: False)
-  -v, --version         Prints the current phylophlan_draw_metagenomic.py
+  --verbose             Print more stuff (default: False)
+  -v, --version         Print the current phylophlan_draw_metagenomic.py
                         version and exit
 ~~~
