@@ -12,7 +12,7 @@ Before starting make sure to have PhyloPhlAn 3.0 [installed](https://github.com/
 * The commands in this tutorial assumes that you are inside the tutorial folder `examples/05_chlamydiae`
 * All the steps below are reported in the `run_05.sh` script
 
-By following these steps, the user will be able to phylogentically characterize the MAGs of the uSGB 19436 including the MAGs from the example [3. Metagenomic analysis of the Ethiopian cohort](https://github.com/biobakery/PhyloPhlAn/wiki/PhyloPhlAn-3.0:-Example-03:-Metagenomic-application). The uSGB 19436 have been assigned to the Proteobacteria phylum according to the SGB release of [XXX link a Metaref XXX]().
+By following these steps, the user will be able to phylogenetically characterize the MAGs of the uSGB 19436 including the MAGs from the example [3. Metagenomic analysis of the Ethiopian cohort](https://github.com/biobakery/PhyloPhlAn/wiki/PhyloPhlAn-3.0:-Example-03:-Metagenomic-application). The uSGB 19436 have been assigned to the Proteobacteria phylum according to the SGB release of [XXX link a Metaref XXX]().
 
 
 ---
