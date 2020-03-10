@@ -1,70 +1,81 @@
-# ** Build the tree of life and insert newly sequenced genomes into it** #
+# Prokaryotes Tree of life reconstruction #
 
 ---
 
-**[PhyloPhlAn2 wiki](https://bitbucket.org/nsegata/phylophlan/wiki/phylophlan2)**
+Go back to the main **[PhyloPhlAn 3.0 wiki](https://github.com/biobakery/PhyloPhlAn/wiki/PhyloPhlAn-3.0)**
 
 ---
-Before starting make sure to have PhyloPhlAn2 [installed](https://bitbucket.org/nsegata/phylophlan/wiki/phylophlan2#markdown-header-installation).
 
-* Make sure PhyloPhlAn2 scripts are executable and available in your command line
-* The commands in this tutorial assumes that you are in the tutorial folder, in this case `examples/02_tol`
-* All the steps below are reported in the `run_02.sh` script.
+Before starting make sure to have PhyloPhlAn 3.0 [installed](https://github.com/biobakery/PhyloPhlAn/wiki/PhyloPhlAn-3.0#installation).
+
+* Make sure PhyloPhlAn 3.0 scripts are executable and available in your command line
+* The commands in this tutorial assumes that you are inside the tutorial folder `examples/02_tol`
+* All the steps below are reported in the `run_02.sh` script
 
 By following these steps, the user will be able to build the microbial tree of life and, if desired, place newly sequenced genomes into it.
 
----
-
-[TOC]
 
 ---
 
-# Step 1. ** Download the genomes for the microbial tree of life ** #
 
-For this tutorial, you need to download at least one genome from each species. The parameters needed for this purpose are `-n 1` and `-g all` as explained in the [tutorial](https://bitbucket.org/nsegata/phylophlan/wiki/phylophlan2#markdown-header-getting-reference-genomes-of-a-specified-species-phylophlan2_get_referencepy-usage):
+# Step 1. Download reference genomes
 
-~~~Bash
-phylophlan2_get_reference.py -g all -o input_genomes/ \
--n 1 --verbose 2>&1 | tee logs/phylophlan2_get_reference.log
-~~~
-
-This will create a directory called `input_genomes` in the PhyloPhlAn2 `examples/02_tol` directory, containing all the genomes necessary to build the tree of life.
-
-If you wish to insert your genomes into the tree, move your newly sequenced genomes in the same directory of the tree of life genomes:
+For this tutorial, you need to download at least one genome from each bacterial and archaeal species and you can do this by using `phylophlan_get_reference` with the parameters `-n 1` and `-g all` as explained in the [tutorial](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#getting-reference-genomes-of-a-specified-species):
 
 ~~~Bash
-mv <your_genome*.fna> input_genomes/
+phylophlan_get_reference.py -g all \
+    -o input_genomes/ \
+    -n 1 \
+    --verbose 2>&1 | tee logs/phylophlan_get_reference.log
 ~~~
+
+This will create a directory called `input_genomes` inside the `examples/02_tol` directory, that will containing all the genomes necessary to build the prokaryotes tree of life.
+
+If you wish to phylogenetically place your genomes into the prokaryotes tree of life, you can move your newly sequenced genomes inside the same directory where the reference genomes have been downloaded (i.e. `examples/02_tol/input_genomes`).
+
+
 ---
 
-# Step 2. ** Build the microbial tree of life with your genomes ** #
 
-Providing the directory containing the genomes and the proper configuration file, you will be able to build the tree of life containing your "newly" sequenced genomes and check where they are rooted in the tree.
-We provide the `02_tol.cfg` configuration file that can be easily built with the following command: 
+# Step 2. Reconstruct the prokaryotes tree of life
 
-~~~Bash
-phylophlan2_write_config_file.py  \
--d a -o tol_config.cfg --db_aa diamond \
---map_dna diamond --map_aa diamond \
---msa mafft --trim trimal \
---tree1 iqtree --verbose 2>&1 | \
-tee phylophlan2_write_config_file.log
-~~~
-
-We use the `--diversity high` and `--fast` options since we are building a phylogenetic tree with genomes coming from many bacterial phyla [see here for more information](https://bitbucket.org/nsegata/phylophlan/wiki/phylophlan2#markdown-header-accurate-or-fast).
+To reconstruct the prokaryotes tree of life (and potentially with also your newly sequenced genomes) you can run PhyloPhlAn 3.0 as follows:
 
 ~~~Bash
 phylophlan2.py -i input_genomes \
--d phylophlan -f 02_tol.cfg --diversity high --fast \
--o output_tol \
---verbose 2>&1 | tee logs/phylophlan2.log 
+    -d phylophlan \
+    -f 02_tol.cfg \
+    --diversity high \
+    --fast \
+    -o output_tol \
+    --nproc 16 \
+    --verbose 2>&1 | tee logs/phylophlan2.log 
 ~~~
 
-In this case, we suggest to run PhyloPhlAn2 with as many cores as possible by adding the option `--nproc` as explained in the main [tutorial](https://bitbucket.org/nsegata/phylophlan/wiki/phylophlan2#markdown-header-parallel-computations). Since the tree of life contains many genomes, it's computationally expensive.
+In this case, we specified both `--diversity high` and `--fast` since we want to use the configurations inside PhyloPhlAn 3.0 tuned for very-large phylogenies (see [here](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#accurate-or-fast) for more information).
 
-The files produced by the pipeline are available in the folder created in the `output_tol` directory; the final tree file is `input_genomes.tre.treefile`.
+Also, in the above command, we specified `--nproc 16`, but we suggest to use as many cores as possible as explained in the [tutorial](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#parallel-computations).
 
-The resulting tree can be visualized using all the common tree editors ([see here for a list](https://en.wikipedia.org/wiki/List_of_phylogenetic_tree_visualization_software)).
+The output files produced by the pipeline are available in the output folder `output_tol` and the final tree file is `input_genomes.tre.treefile`.
 
-*Final image resulting from GraPhlAn*
-![treeoflife_thesis-min.png](https://bitbucket.org/repo/z8ybnR/images/1107200413-treeoflife_thesis-min.png)
+The resulting tree can be visualized using all the common tree editors (see [here](https://en.wikipedia.org/wiki/List_of_phylogenetic_tree_visualization_software) for a list).
+
+The configuration file for this analysis is provided in the file `02_tol.cfg` and can be generated with the following command: 
+
+~~~Bash
+phylophlan_write_config_file.py -d a \
+    -o 02_tol.cfg \
+    --db_aa diamond \
+    --map_dna diamond \
+    --map_aa diamond \
+    --msa mafft \
+    --trim trimal \
+    --tree1 iqtree \
+    --verbose 2>&1 | tee phylophlan2_write_config_file.log
+~~~
+
+
+---
+
+
+![PhyloPhlAn 3.0: Example 02: Tree of life](ppa3_ex2.png)
