@@ -131,4 +131,4 @@ phylophlan_write_config_file.py  \
 ---
 
 
-![ppa3_ex5.png](ppa3_ex5.png)
+![PhyloPhlAn 3.0: Example 05: Proteobacteria](ppa3_ex5.png)
