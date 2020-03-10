@@ -78,4 +78,4 @@ phylophlan_write_config_file.py -d a \
 ---
 
 
-![PhyloPhlAn 3.0: Example 2: Tree of life](ppa3_ex2.png)
+![PhyloPhlAn 3.0: Example 02: Tree of life](ppa3_ex2.png)
