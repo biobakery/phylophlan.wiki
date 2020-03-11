@@ -6,10 +6,10 @@ Go back to the main **[PhyloPhlAn 3.0 wiki](https://github.com/biobakery/PhyloPh
 
 ---
 
-Before starting make sure to have PhyloPhlAn 3.0 [installed].
+Before starting, make sure to have PhyloPhlAn 3.0 [installed].
 
 * Make sure PhyloPhlAn 3.0 scripts are executable and available in your command line
-* The commands in this tutorial assumes that you are inside the tutorial folder `examples/03_metagenomic`
+* The commands in this tutorial assume that you are inside the tutorial folder `examples/03_metagenomic`
 * All the steps below are reported in the `run_03.sh` script
 
 By following these steps, the user will be able to build two heatmaps of the 21 species-level genome bins (SGBs) most prevalent in 50 Ethiopian metagenomes. 
@@ -22,7 +22,7 @@ By following these steps, the user will be able to build two heatmaps of the 21 
 
 The Ethiopian metagenomes from which the genomes bins for this example were assembled are deposited in NCBI with Bioproject: [PRJNA504891](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA504891).
 
-You can download Ethiopian genome bins from [here](https://www.dropbox.com/s/fuafzwj67tguj31/ethiopian_mags.tar.bz2?dl=1) or retrieve them from the console as follows:
+You can download the Ethiopian genome bins from [here](https://www.dropbox.com/s/fuafzwj67tguj31/ethiopian_mags.tar.bz2?dl=1) or retrieve them from the console as follows:
 
 ~~~Bash
 wget https://www.dropbox.com/s/fuafzwj67tguj31/ethiopian_mags.tar.bz2?dl=1 -O ethiopian_mags.tar.bz2
@@ -55,10 +55,10 @@ In this case, we are interested in only the closest SGB for each genome bin (`-n
 
 # Step 3. Heatmaps of the top 21 SGBs found in the Ethiopian metagenomes
 
-This step allows you to visualize the top 21 SGBs found in the Ethiopian metagenome.
+This step allows you to visualize the top 21 SGBs found in the Ethiopian metagenomes.
 
 To be able to do this, you need to provide a mapping file that maps each genome bin to the metagenome it was assembled from.
-The mapping file should be a text file tab-separated where the genome bins are listed in the first column and their metagenome in the second column. 
+The mapping file should be a tab-separated text file where the genome bins are listed in the first column and the corresponding metagenome in the second column. 
 
 For this example, we are providing the mapping file `bin2meta.tsv` present inside the example folder.
 
@@ -71,8 +71,8 @@ phylophlan_draw_metagenomic.py -i output_metagenomic.tsv \
 ~~~
 
 This will produce two heatmaps:
-1. The first heatmap shows the presence/absence profile for the top 21 SGBs found in each metagenome
-2. The second heatmap shows how many uSGBs, kSGBs, and unassigned bins there are in each metagenome
+1. The first heatmap shows, for each metagenome, the presence/absence profile of the top 21 SGBs found in the Ethiopian cohort
+2. The second heatmap shows how many uSGBs, kSGBs, and unassigned bins are present in each metagenome
 
 
 ---
@@ -89,8 +89,8 @@ This will produce two heatmaps:
 
 # What to do after the SGBs profiling?
 
-The SGBs profiles of the Ethiopian metagenomes cohort can be further analyzed focusing on some specific known and/or unknown species recapitulated in their SGB.
+The SGBs profiles of the Ethiopian cohort can be further analyzed focusing on some specific known and/or unknown SGBs.
 
-For instance, if we focus on the common gut commensal *Escherichia coli*, we can put into phylogenetic context the 8 Ethiopian bins falling into the kSGB 10068, as shown in [4. High-resolution phylogeny of genomes and MAGs of a known species (*E. coli*)](https://github.com/biobakery/PhyloPhlAn/wiki/PhyloPhlAn-3.0:-Example-04:-E.-coli).
+For instance, if we focus on the common gut commensal *Escherichia coli*, we can put into phylogenetic context the 8 Ethiopian bins falling into kSGB 10068, as shown in [4. High-resolution phylogeny of genomes and MAGs of a known species (*E. coli*)](https://github.com/biobakery/PhyloPhlAn/wiki/PhyloPhlAn-3.0:-Example-04:-E.-coli).
 
-Moreover, if we focus on the most prevalent unknown SGBs in the Ethiopian cohort: uSGB 19436, we can further phylogenetically characterize the 13 Ethiopian bins with respect to the reference genomes of the Proteobacteria phylum and the MAGs from *[Pasolli, E et al. Cell (2019)](https://doi.org/10.1016/j.cell.2019.01.001)* belonging to the uSGB 19436, as shown in [5. Phylogenetically characterization of an unknown SGB from the Proteobacteria phylum](https://github.com/biobakery/PhyloPhlAn/wiki/PhyloPhlAn-3.0:-Example-05:-Proteobacteria).
+Moreover, if we focus on the most prevalent unknown SGB in the Ethiopian cohort (uSGB 19436), we can further phylogenetically characterize the 13 Ethiopian bins in the context of the reference genomes of the Proteobacteria phylum and the MAGs from *[Pasolli, E et al. Cell (2019)](https://doi.org/10.1016/j.cell.2019.01.001)* belonging to the same uSGB 19436, as shown in [5. Phylogenetically characterization of an unknown SGB from the Proteobacteria phylum](https://github.com/biobakery/PhyloPhlAn/wiki/PhyloPhlAn-3.0:-Example-05:-Proteobacteria).
