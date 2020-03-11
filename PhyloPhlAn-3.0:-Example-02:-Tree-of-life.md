@@ -6,10 +6,10 @@ Go back to the main **[PhyloPhlAn 3.0 wiki](https://github.com/biobakery/PhyloPh
 
 ---
 
-Before starting make sure to have PhyloPhlAn 3.0 [installed](https://github.com/biobakery/PhyloPhlAn/wiki/PhyloPhlAn-3.0#installation).
+Before starting, make sure to have PhyloPhlAn 3.0 [installed](https://github.com/biobakery/PhyloPhlAn/wiki/PhyloPhlAn-3.0#installation).
 
 * Make sure PhyloPhlAn 3.0 scripts are executable and available in your command line
-* The commands in this tutorial assumes that you are inside the tutorial folder `examples/02_tol`
+* The commands in this tutorial assume that you are inside the tutorial folder `examples/02_tol`
 * All the steps below are reported in the `run_02.sh` script
 
 By following these steps, the user will be able to build the microbial tree of life and, if desired, place newly sequenced genomes into it.
@@ -29,7 +29,7 @@ phylophlan_get_reference.py -g all \
     --verbose 2>&1 | tee logs/phylophlan_get_reference.log
 ~~~
 
-This will create a directory called `input_genomes` inside the `examples/02_tol` directory, that will containing all the genomes necessary to build the prokaryotes tree of life.
+This will create a directory called `input_genomes` inside the `examples/02_tol` directory, which will contain all the genomes necessary to build the prokaryotes tree of life.
 
 If you wish to phylogenetically place your genomes into the prokaryotes tree of life, you can move your newly sequenced genomes inside the same directory where the reference genomes have been downloaded (i.e. `examples/02_tol/input_genomes`).
 
@@ -39,7 +39,7 @@ If you wish to phylogenetically place your genomes into the prokaryotes tree of 
 
 # Step 2. Reconstruct the prokaryotes tree of life
 
-To reconstruct the prokaryotes tree of life (and potentially with also your newly sequenced genomes) you can run PhyloPhlAn 3.0 as follows:
+To reconstruct the prokaryotes tree of life (potentially including your newly sequenced genomes) you can run PhyloPhlAn 3.0 as follows:
 
 ~~~Bash
 phylophlan2.py -i input_genomes \
