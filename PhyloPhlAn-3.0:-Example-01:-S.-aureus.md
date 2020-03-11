@@ -6,10 +6,10 @@ Go back to the main **[PhyloPhlAn 3.0 wiki](https://github.com/biobakery/PhyloPh
 
 ---
 
-Before starting make sure to have PhyloPhlAn 3.0 [installed](https://github.com/biobakery/PhyloPhlAn/wiki/PhyloPhlAn-3.0#installation).
+Before starting, make sure to have PhyloPhlAn 3.0 [installed](https://github.com/biobakery/PhyloPhlAn/wiki/PhyloPhlAn-3.0#installation).
 
 * Make sure PhyloPhlAn 3.0 scripts are executable and available in your command line
-* The commands in this tutorial assumes that you are inside the tutorial folder `examples/01_saureus`
+* The commands in this tutorial assume that you are inside the tutorial folder `examples/01_saureus`
 * All the steps below are reported in the `run_01.sh` script
 
 By following these steps, the user will be able to build a high-resolution phylogeny of 135 *S. aureus* isolate genomes as published in *[Manara, S et al. Genome Medicine (2018)](https://doi.org/10.1186/s13073-018-0593-7)*.
@@ -26,7 +26,7 @@ Create a directory called `input_isolates` in the PhyloPhlAn 3.0 `examples/01_sa
 mkdir -p input_isolates
 ~~~
 
-The 135 *S. aureus* isoltae genomes used in this tutorial can be downloaded by following one of the below steps:
+The 135 *S. aureus* isolate genomes used in this tutorial can be downloaded by following one of the steps below:
 
 1. Automatic download using the `download_saureus_genomes.sh` script, which is done as shown below:
 
@@ -37,13 +37,13 @@ for i in $(cut -f4 135_saureus_isolates.tsv | sed 1d); do
 done
 ~~~
 
-3. Manual download the genomes deposited in NCBI, Bioproject: [PRJNA400143](https://www.ncbi.nlm.nih.gov/bioproject/400143), and move the downloaded genomes into the `input_genomes` directory.
+3. Manually download the genomes deposited in NCBI, Bioproject: [PRJNA400143](https://www.ncbi.nlm.nih.gov/bioproject/400143), and move the downloaded genomes into the `input_genomes` directory.
 
 
 ---
 
 
-# Step 2. Generate the database f UniRef90 core proteins for *S. aureus*
+# Step 2. Generate the database of UniRef90 core proteins for *S. aureus*
 
 Automatically retrieve the set of core UniRef90 proteins for the *S. aureus* species:
 
@@ -53,9 +53,9 @@ phylophlan_setup_database.py -g s__Staphylococcus_aureus \
     --verbose 2>&1 | tee logs/phylophlan_setup_database.log
 ~~~
 
-During the above download some UniRef90 might fail, PhyloPhlAn 3.0 will automatically try to resolve invalid IDs and re-download them.
+During the download, some UniRef90 might fail. PhyloPhlAn 3.0 will automatically try to resolve invalid IDs and re-download them.
 
-**Note**: if there are UniRef90 proteins that were not downloaded they will be reported in `<db_name>/<db_name>_core_proteins_not_mapped.txt`
+**Note**: if there are UniRef90 proteins that were not downloaded, they are reported in `<db_name>/<db_name>_core_proteins_not_mapped.txt`
 
 
 ---
@@ -63,7 +63,7 @@ During the above download some UniRef90 might fail, PhyloPhlAn 3.0 will automati
 
 # Step 3. Build the phylogeny of the 135 *S. aureus* isolate genomes
 
-The phylogenetic tree of the 135 isolate genomes of *S. aurues* can be reconstructed with the following command:
+The phylogenetic tree of the 135 *S. aureus* isolate genomes can be reconstructed with the following command:
 
 ~~~Bash
 phylophlan.py \
@@ -83,12 +83,12 @@ phylophlan.py \
     --verbose 2>&1 | tee logs/phylophlan__output_isolates.log
 ~~~
 
-The output phylogeny s `RAxML_bestTree.output_isolates_refined.tre` and can be found inside the `output_isolates` output folder.
+The output phylogeny is `RAxML_bestTree.output_isolates_refined.tre` and can be found inside the `output_isolates` output folder.
 
-**Note 1**: in this example ee use the `--diversity low` option since we are building a phylogenetic tree with genomes all from a single bacterial species.
+**Note 1**: in this example, we use the `--diversity low` option since we are building a phylogenetic tree with genomes belonging to a single bacterial species.
 
-**Note 2**: you can change the `--nproc` param to modify the numbe of CPUs used by PhyloPhlAn 3.0 as explained in the main [tutorial](https://bitbucket.org/nsegata/phylophlan/wiki/phylophlan#markdown-header-parallel-computations).
-Using 4 CPUs the process should take approximately 24 hours.
+**Note 2**: you can change the `--nproc` param to modify the number of CPUs used by PhyloPhlAn 3.0, as explained in the main [tutorial](https://bitbucket.org/nsegata/phylophlan/wiki/phylophlan#markdown-header-parallel-computations).
+Using 4 CPUs, the process should take approximately 24 hours.
 
 The configuration file is provided in the example folder and can be generated with:
 
@@ -111,7 +111,7 @@ phylophlan_write_config_file.py -o isolates_config.cfg \
 
 # Step 4. Add *S. aureus* reference genomes
 
-If we want to add public available reference genomes of *S. aureus* we can use PhyloPhlAn 3.0 to download them:
+If we want to add public available *S. aureus* reference genomes, we can use PhyloPhlAn 3.0 to download them:
 
 ~~~Bash
 phylophlan_get_reference.py -g s__Staphylococcus_aureus \
@@ -120,13 +120,13 @@ phylophlan_get_reference.py -g s__Staphylococcus_aureus \
     --verbose 2>&1 | tee logs/phylophlan_get_reference.log
 ~~~
 
-We copy the 135 isolate genomes inside `input_isolates` into the `input_references` folder that contains the 1,000 reference genomes just downloaded:
+We copy the 135 isolate genomes currently inside `input_isolates` into the `input_references` folder that contains the 1,000 reference genomes just downloaded:
 
 ~~~Bash
 cp -a input_isolates/* input_references/
 ~~~
 
-And we can now build a new phylogenetic tree of 1,135 *S. aureus* genomes:
+and we can now build a phylogenetic tree of 1,135 *S. aureus* genomes:
 
 ~~~Bash
 phylophlan.py \
@@ -177,7 +177,7 @@ graphlan_annotate.py --annot graphlan/isolates_annotation.txt \
     graphlan/isolates_annotated.xml
 ~~~
 
-And then generate the output image in png format with a resolution of 300 dpi (other formats available: svg, pdf, ps, eps)
+And then generate the output image in png format with a resolution of 300 dpi (other formats available: svg, pdf, ps, eps):
 
 ~~~Bash
 graphlan.py --dpi 300 \
