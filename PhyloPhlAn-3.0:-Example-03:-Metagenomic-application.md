@@ -47,7 +47,7 @@ phylophlan_metagenomic.py -i input_metagenomic \
     --verbose 2>&1 | tee logs/phylophlan_metagenomic.log
 ~~~
 
-In this case, we are interested in only the closest SGB for each genome bin (`-n 1`) and for such bin in the output that will have a [Mash](http://mash.readthedocs.org/) distance <5%, the taxonomic label of the SGB can be assigned to the genome bin.
+In this case, for each genome bin, we are interested in only the closest SGB (`-n 1`), which is reported in the output. If the genome bin has a [Mash](http://mash.readthedocs.org/) distance <5% from the reported SGB, we can consider that bin as part of it and assign the SGB's taxonomic label.
 
 
 ---
