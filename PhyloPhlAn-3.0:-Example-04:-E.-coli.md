@@ -1,100 +1,112 @@
-# **High-resolution phylogeny of known genomes reconstructed from metagenomes of a given species (*E. coli*) ** #
+# High-resolution phylogeny of genomes and MAGs of a known species (*E. coli*)
 
 ---
 
-**[PhyloPhlAn2 wiki](https://bitbucket.org/nsegata/phylophlan/wiki/phylophlan2)**
-
----
-Before starting make sure to have PhyloPhlAn2 [installed](https://bitbucket.org/nsegata/phylophlan/wiki/phylophlan2#markdown-header-installation) and to have already followed the first two steps of the tutorial in [03. Metagenomic](https://bitbucket.org/nsegata/phylophlan/wiki/phylophlan2_example3_metagenomic).
-
-* Make sure PhyloPhlAn2 scripts are executable and available in your command line
-* The commands in this tutorial assumes that you are in the tutorial folder, in this case `examples/04_coli`
-* All the steps below are reported in the `run_04.sh` script.
-
-By following these steps, the user will be able to build a high-resolution phylogeny of the E. coli genome bins found in the metagenomic analysis carried out in [03. Metagenomic](https://bitbucket.org/nsegata/phylophlan/wiki/phylophlan2_example3_metagenomic). 
+Go back to the main **[PhyloPhlAn 3.0 wiki](https://github.com/biobakery/PhyloPhlAn/wiki/PhyloPhlAn-3.0)**
 
 ---
 
-[TOC]
+Before starting make sure to have PhyloPhlAn 3.0 [installed](https://github.com/biobakery/PhyloPhlAn/wiki/PhyloPhlAn-3.0#installation) and to have already followed the first two steps of the tutorial in [3. Metagenomic analysis of the Ethiopian cohort](https://github.com/biobakery/PhyloPhlAn/wiki/PhyloPhlAn-3.0:-Example-03:-Metagenomic-application).
+
+* Make sure PhyloPhlAn 3.0 scripts are executable and available in your command line
+* The commands in this tutorial assume that you are inside the tutorial folder `examples/04_ecoli`
+* All the steps below are reported in the `run_04.sh` script
+
+By following these steps, the user will be able to build a high-resolution phylogeny of the *E. coli* genome bins found in the metagenomic analysis performed in [3. Metagenomic analysis of the Ethiopian cohort](https://github.com/biobakery/PhyloPhlAn/wiki/PhyloPhlAn-3.0:-Example-03:-Metagenomic-application).
+
 
 ---
 
 
-# Step 1.  ** Retrieve the *E. coli* genome bins ** #
+# Step 1. Retrieve the *E. coli* genome bins
 
-First, you need to retrieve the genomes of interest, meaning the ones that have been assigned by `phylophlan2_metagenomic.py` to the *E. coli* bin and move them into a `input_bins` folder you will create.  
-Information about which genome belongs to which bin can be found in the `output_metagenomic.tsv` file obtained in the first step of the example [03. Metagenomic](https://bitbucket.org/nsegata/phylophlan/wiki/phylophlan2_example3_metagenomic).
-
+Retrieve the genomes that have been assigned by `phylophlan_metagenomic.py` to the *E. coli* SGB (ID 10068) and move them into the `input_bins` folder.
+The assignment of the genome bins to their SGB is reported in the `output_metagenomic.tsv` file obtained in the first step of the example [3. Metagenomic analysis of the Ethiopian cohort](https://github.com/biobakery/PhyloPhlAn/wiki/PhyloPhlAn-3.0:-Example-03:-Metagenomic-application).
 
 ~~~Bash
 mkdir -p input_bins
 for i in $(grep kSGB_10068 ../03_metagenomic/output_metagenomic.tsv | cut -f1); do
-    cp -a ../03_metagenomic/input_metagenomic/$i.fna input_bins/;
-done;
+    cp -a ../03_metagenomic/input_metagenomic/$i.fna input_bins/
+done
 ~~~
 
-Now you should have an `input_bins` folder containing the genomes of interest.
 
 ---
 
-# Step 2. **Generate the phylogenetic markers database for *E. coli* based on the core set of UniRef90 proteins ** #
 
-Automatically retrieve the core genes based on the UniRef90 for the *E. coli* species
+# Step 2. Generate a custom database of markers for *E. coli* UniRef90 proteins
 
-~~~Bash
-phylophlan2_setup_database.py -g s__Escherichia_coli \
---verbose 2>&1 | tee logs/phylophlan2_setup_database.log
-~~~
-
-# Step 3. ** Add *E. coli* reference genomes ** #
-
-This command allows to download a number -n of *E. coli* reference genomes:
+We will use `phylophlan_setup_database.py` to automatically retrieve the core set of UniRef90 proteins for the *E. coli* species.
 
 ~~~Bash
-phylophlan2_get_reference.py -g s__Escherichia_coli -o input_references/ \
--n 200 --verbose 2>&1 | tee logs/phylophlan2_get_reference.log
-~~~
-
-To create a phylogenetic tree that includes both the *E. coli* bins from Metagenomic and the 200 *E. coli* reference genomes, you need them to be in the same directory: 
-
-~~~Bash
-cp -a input_bins/* input_references/
+phylophlan_setup_database.py -g s__Escherichia_coli \
+    --verbose 2>&1 | tee logs/phylophlan_setup_database.log
 ~~~
 
 
-# Step 4.  **Build the phylogeny** #
+---
 
-Now you can execute the following command:
 
-~~~Bash
-phylophlan2.py \
--i input_references \
--o output_references \
--d s__Escherichia_coli \
--t a -f references_config.cfg --nproc 4 \
---diversity low --verbose 2>&1 |tee logs/phylophlan2__s__Escherichia_coli.log
-~~~
+# Step 3. Add *E. coli* reference genomes
 
-We use the `--diversity low` option since we are building a phylogenetic tree with genomes coming from a single bacterial species. If you would like to run PhyloPhlAn2 with a different number of CPUs, modify the option `--nproc` as explained in the [PhyloPhlAn2 wiki](https://bitbucket.org/nsegata/phylophlan/wiki/phylophlan2#markdown-header-parallel-computations)
-
-The configuration file provided as `references_config.cfg` has been built with: 
+To insert our *E. coli* Ethiopian MAGs with other *E. coli* genomes deposited in public databases, we will use `phylophlan_get_reference.py` to automatically download 200 reference genomes from [GenBank](https://www.ncbi.nlm.nih.gov/genbank/).
 
 ~~~Bash
-phylophlan2_write_config_file.py -o references_config.cfg -d a --db_aa diamond \
---map_aa diamond --map_dna diamond --msa mafft --trim trimal --tree1 fasttree --tree2 raxml
+phylophlan_get_reference.py -g s__Escherichia_coli \
+    -o input_bins/ \
+    -n 200 \
+    --verbose 2>&1 | tee logs/phylophlan_get_reference.log
 ~~~
 
-The files produced by the pipeline are available in the `output_references` folder. `RAxML_bestTree.output_isolates_refined.tre` is the final refined Newick tree generated by the pipeline.
 
-The final tree will look similar to this:
-
-
-![image.png](https://bitbucket.org/repo/z8ybnR/images/2471226966-image.png)
-
-It appears to be a reference genome `GCA_000529265` that does not really belong to the *E. coli* species, since it has been placed by phylogenetic inference way too distant from the others. 
-When something like this happens it is advised to remove the node that otherwise would keep us from looking at high-resolution details.
-
-The 8 assembled genomes from the Ethiopian cohort are highlighted:
+---
 
 
-![Screenshot from 2019-06-24 18-08-57.jpg](https://bitbucket.org/repo/z8ybnR/images/4185850632-Screenshot%20from%202019-06-24%2018-08-57.jpg)
+# Step 4. Build the phylogeny
+
+Build the phylogenetic tree with:
+
+~~~Bash
+phylophlan.py -i input_references \
+    -o output_references \
+    -d s__Escherichia_coli \
+    -t a \
+    -f references_config.cfg \
+    --nproc 4 \
+    --diversity low \
+    --fast \
+    --verbose 2>&1 |tee logs/phylophlan__s__Escherichia_coli.log
+~~~
+
+The output files will be available in the `output_references` folder, and the output phylogeny is: `RAxML_bestTree.output_isolates_refined.tre`.
+
+**Note**: we use the `--diversity low` option since we are building a phylogenetic tree with genomes coming from a single bacterial species. If you would like to run PhyloPhlAn 3.0 with a different number of CPUs, modify the option `--nproc` as explained in the [Parallel computations](https://github.com/biobakery/PhyloPhlAn/wiki/PhyloPhlAn-3.0#parallel-computations) section.
+
+The configuration file provided can be easily generated with: 
+
+~~~Bash
+phylophlan2_write_config_file.py -o references_config.cfg \
+    -d a \
+    --db_aa diamond \
+    --map_aa diamond \
+    --map_dna diamond \
+    --msa mafft \
+    --trim trimal \
+    --tree1 fasttree \
+    --tree2 raxml
+~~~
+
+
+---
+
+
+The output phylogeny will look like this:
+
+![PhyloPhlAn 3.0: Example 04: E. coli complete](ppa3_ex4_1.png)
+
+
+It appears though that a reference genome (`GCA_000529265`) is phylogenetically distant from the others *E. coli* reference genomes and MAGs.
+By removing it we can better appreciate the phylogenetic relationships between out Ethiopian *E. coli* MAGs and the 199 reference genomes retrieved from [GenBank](https://www.ncbi.nlm.nih.gov/genbank/).
+The 8 assembled genomes from the Ethiopian cohort are highlighted in purple.
+
+![PhyloPhlAn 3.0: Example 04: E. coli cleaned](ppa3_ex4_2.png)
