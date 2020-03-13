@@ -85,7 +85,7 @@ The output files will be available in the `output_references` folder, and the ou
 The configuration file provided can be easily generated with: 
 
 ~~~Bash
-phylophlan2_write_config_file.py -o references_config.cfg \
+phylophlan_write_config_file.py -o references_config.cfg \
     -d a \
     --db_aa diamond \
     --map_aa diamond \
