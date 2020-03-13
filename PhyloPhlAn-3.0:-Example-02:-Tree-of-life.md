@@ -42,14 +42,14 @@ If you wish to phylogenetically place your genomes into the prokaryotes tree of 
 To reconstruct the prokaryotes tree of life (potentially including your newly sequenced genomes) you can run PhyloPhlAn 3.0 as follows:
 
 ~~~Bash
-phylophlan2.py -i input_genomes \
+phylophlan.py -i input_genomes \
     -d phylophlan \
     -f 02_tol.cfg \
     --diversity high \
     --fast \
     -o output_tol \
     --nproc 16 \
-    --verbose 2>&1 | tee logs/phylophlan2.log 
+    --verbose 2>&1 | tee logs/phylophlan.log 
 ~~~
 
 In this case, we specified both `--diversity high` and `--fast` since we want to use the configurations inside PhyloPhlAn 3.0 tuned for very-large phylogenies (see [here](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#accurate-or-fast) for more information).
@@ -71,7 +71,7 @@ phylophlan_write_config_file.py -d a \
     --msa mafft \
     --trim trimal \
     --tree1 iqtree \
-    --verbose 2>&1 | tee phylophlan2_write_config_file.log
+    --verbose 2>&1 | tee phylophlan_write_config_file.log
 ~~~
 
 
