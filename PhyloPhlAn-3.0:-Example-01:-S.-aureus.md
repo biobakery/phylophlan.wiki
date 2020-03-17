@@ -163,9 +163,9 @@ phylophlan_write_config_file.py -o references_config.cfg \
 
 # Step 5. Visualize the phylogenetic tree with GraPhlAn
 
-The phylogeny obtined at [**Step 3** ](https://github.com/biobakery/PhyloPhlAn/wiki/PhyloPhlAn-3.0:-Example-01:-S.-aureus#step-3-build-the-phylogeny-of-the-135-s-aureus-isolate-genomes) can be visualized using any of the common tree editors ([see here for a list](https://en.wikipedia.org/wiki/List_of_phylogenetic_tree_visualization_software)).
+The phylogeny obtined at the [**Step 3**](https://github.com/biobakery/PhyloPhlAn/wiki/PhyloPhlAn-3.0:-Example-01:-S.-aureus#step-3-build-the-phylogeny-of-the-135-s-aureus-isolate-genomes) above, can be visualized using any of the common tree editors ([see here for a list](https://en.wikipedia.org/wiki/List_of_phylogenetic_tree_visualization_software)).
 
-For this example, we provide the annotations file (`isolates_annotation.txt` inside the `graphlan` directory) to visualize the phylogenetic tree using [GraphlAn]().
+For this example, we provide the annotations file (`isolates_annotation.txt` inside the `graphlan` directory) to visualize the phylogenetic tree using [GraPhlAn](https://github.com/biobakery/graphlan).
 
 **Note**: Make sure to have GraphlAn installed in your system, [see here for the installation instructions]().
 
