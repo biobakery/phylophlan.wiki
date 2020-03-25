@@ -237,7 +237,7 @@ When building a phylogeny, PhyloPhlAn 3.0 makes sure that input genomes/proteome
 * `--min_num_proteins <n>`: used to discard proteomes (.faa) with less than the specified number of proteins. Default is 1.
 * `--min_len_protein <n>`: this parameter is associated with the previous one and it is used to specify the minimum length of a protein in the proteomes. Proteins shorter than this value will not be considered. Default is 50.
 
-The above two parameters have no effect when inputs are only genomes, see this [section](#nucleotide-or-amino-acid-pipeline) for more information.
+The above two parameters have no effect when inputs are only genomes, see this [section](#nucleotide-or-amino-acid) for more information.
 
 * `--min_num_markers <n>`: input genomes or proteomes that map to less than the specified number of markers will be discarded. Default is 1, unless the database specified with `-d` is `phylophlan` or `amphora`, in these cases default is respectively 100 and 34.
 
@@ -701,7 +701,7 @@ A usage example of `phylophlan_draw_metagenomic.py` is given in the example [3. 
 * [Python](https://www.python.org/) (version >=3.0)
 * [NumPy](http://www.numpy.org/) (version >=1.12.1)
 * [Biopython](http://biopython.org/) (version >=1.70)
-* [DendroPy](https://pythonhosted.org/DendroPy/) (version >=4.2.0)
+* [DendroPy](https://dendropy.org/) (version >=4.2.0)
 
 
 ## External Tools
