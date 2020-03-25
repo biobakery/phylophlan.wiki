@@ -14,7 +14,7 @@ The main features of PhyloPhlAn are:
 
 == Obtaining PhyloPhlAn ==
 
-PhyloPhlAn 1.0 can be downloaded as [[https://www.dropbox.com/s/r4nx1bd8yxn17dp/phylophlan-1.0.zip?dl=0|zip]] or [[https://www.dropbox.com/s/3bbeaqtoyshj5ij/phylophlan-1.0.tar.bz2?dl=0|tar.gz]].
+PhyloPhlAn 1.0 can be downloaded as [[zip|https://www.dropbox.com/s/r4nx1bd8yxn17dp/phylophlan-1.0.zip?dl=0]] or [[tar.gz|https://www.dropbox.com/s/3bbeaqtoyshj5ij/phylophlan-1.0.tar.bz2?dl=0]].
 
 
 ----
