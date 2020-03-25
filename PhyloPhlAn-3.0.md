@@ -1305,3 +1305,16 @@ optional arguments:
   -v, --version         Print the current phylophlan_draw_metagenomic.py
                         version and exit
 ~~~
+
+
+---
+
+
+# PhyloPhlAn 1.0
+
+You can find [here](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-1.0) the wiki of the first PhyloPhlAn implementation and here the [code]() as in:
+
+**PhyloPhlAn is a new method for improved phylogenetic and taxonomic placement of microbes**  
+_Nicola Segata_, _Daniela Börnigen_, _Xochitl C. Morgan_, and _Curtis Huttenhower_  
+Nature Communications, vol. 4, p. 2304, Jul. 2013  
+DOI: [10.1038/ncomms3304](https://doi.org/10.1038/ncomms3304)
