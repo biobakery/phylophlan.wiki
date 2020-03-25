@@ -2,11 +2,11 @@
 
 ---
 
-Go back to the main **[PhyloPhlAn 3.0 wiki](https://github.com/biobakery/PhyloPhlAn/wiki/PhyloPhlAn-3.0)**
+Go back to the main **[PhyloPhlAn 3.0 wiki](https://github.com/biobakery/PhyloPhlAn/wiki)**
 
 ---
 
-Before starting, make sure to have PhyloPhlAn 3.0 [installed](https://github.com/biobakery/PhyloPhlAn/wiki/PhyloPhlAn-3.0#installation).
+Before starting, make sure to have PhyloPhlAn 3.0 [installed](https://github.com/biobakery/PhyloPhlAn/wiki#installation).
 
 * Make sure PhyloPhlAn 3.0 scripts are executable and available in your command line
 * The commands in this tutorial assume that you are inside the tutorial folder `examples/02_tol`
@@ -20,7 +20,7 @@ By following these steps, the user will be able to build the microbial tree of l
 
 # Step 1. Download reference genomes
 
-For this tutorial, you need to download at least one genome from each bacterial and archaeal species and you can do this by using `phylophlan_get_reference` with the parameters `-n 1` and `-g all` as explained in the [tutorial](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#getting-reference-genomes-of-a-specified-species):
+For this tutorial, you need to download at least one genome from each bacterial and archaeal species and you can do this by using `phylophlan_get_reference` with the parameters `-n 1` and `-g all` as explained in the [tutorial](https://github.com/biobakery/PhyloPhlAn/wiki#getting-reference-genomes-of-a-specified-species):
 
 ~~~Bash
 phylophlan_get_reference.py -g all \
@@ -52,9 +52,9 @@ phylophlan.py -i input_genomes \
     --verbose 2>&1 | tee logs/phylophlan.log 
 ~~~
 
-In this case, we specified both `--diversity high` and `--fast` since we want to use the configurations inside PhyloPhlAn 3.0 tuned for very-large phylogenies (see [here](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#accurate-or-fast) for more information).
+In this case, we specified both `--diversity high` and `--fast` since we want to use the configurations inside PhyloPhlAn 3.0 tuned for very-large phylogenies (see [here](https://github.com/biobakery/PhyloPhlAn/wiki#accurate-or-fast) for more information).
 
-Also, in the above command, we specified `--nproc 16`, but we suggest to use as many cores as possible as explained in the [tutorial](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#parallel-computations).
+Also, in the above command, we specified `--nproc 16`, but we suggest to use as many cores as possible as explained in the [tutorial](https://github.com/biobakery/PhyloPhlAn/wiki#parallel-computations).
 
 The output files produced by the pipeline are available in the output folder `output_tol` and the final tree file is `input_genomes.tre.treefile`.
 

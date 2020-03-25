@@ -12,29 +12,10 @@ The main features of PhyloPhlAn are:
 * taxonomic curation for the produced phylogenetic trees
 
 
-----
-
-
-If you used PhyloPhlAn 1.0 and found it useful, please cite:
-
-**PhyloPhlAn is a new method for improved phylogenetic and taxonomic placement of microbes**  \\
-//Nicola Segata//, //Daniela Börnigen//, //Xochitl C. Morgan//, and //Curtis Huttenhower//  \\
-Nature Communications, vol. 4, p. 2304, Jul. 2013  \\
-DOI: [[https://doi.org/10.1038/ncomms3304|10.1038/ncomms3304]]
-
-
 == Obtaining PhyloPhlAn ==
 
-PhyloPhlAn can be  [[https://bitbucket.org/nsegata/phylophlan/get/default.tar.gz|downloaded here]] or accessed from our [[https://bitbucket.org/nsegata/phylophlan|live source code repository]].
+PhyloPhlAn 1.0 can be downloaded [[|here]].
 
-PhyloPhlAn can also be obtained using [[http://mercurial.selenic.com/|Mercurial]] as follows:
-{{{
-$ hg clone https://bitbucket.org/nsegata/phylophlan
-}}}
-
-The package can also be downloaded as a compressed file in [[https://bitbucket.org/nsegata/phylophlan/get/default.zip|zip]],  and [[https://bitbucket.org/nsegata/phylophlan/get/default.tar.bz2|bz2]] formats.
-
-PhyloPhlAn has been developed and tested on Unix-based systems. On Windows or Mac systems, PhyloPhlAn may require some tweaking.
 
 ----
 
@@ -50,7 +31,9 @@ Nature Communications 4, 2013
 You can download PhyloPhlAn's [[https://bitbucket.org/nsegata/phylophlan/wiki/bs_tree.reroot.nwk|inferred phylogenetic tree as a Newick file]] (with bootstrapping support) in which the genome 
 labels are encoded with [[http://img.jgi.doe.gov/cgi-bin/w/main.cgi|IMG]] taxon ID (prefixed with 't'). The same tree with leaf nodes annotated with labels for [[https://bitbucket.org/nsegata/phylophlan/wiki/bs_tree.reroot.spe_labels.nwk|species]], [[https://bitbucket.org/nsegata/phylophlan/wiki/bs_tree.reroot.gen_labels.nwk|genera]], [[https://bitbucket.org/nsegata/phylophlan/wiki/bs_tree.reroot.fam_labels.nwk|families]], and [[https://bitbucket.org/nsegata/phylophlan/wiki/bs_tree.reroot.phy_labels.nwk|phyla]] are available. In addition, we provide the [[https://bitbucket.org/nsegata/phylophlan/src/ee2e2ed911c8/data/ppaalns/ppa.aln.tar.bz2|400 alignments]], and the [[https://bitbucket.org/nsegata/phylophlan/wiki/ppafull.aln.faa.tar.bz2|subsampled concatenated alignment]].
 
+
 ----
+
 
 The image below reports the comprehensive, automated, and high-resolution microbial tree of life with taxonomic annotations obtained with PhyloPhlAn.
 It contains a total of 3,737 microbial genomes
@@ -68,7 +51,9 @@ If you questions and comments or you would like to be notified about new version
 
 [[https://groups.google.com/d/forum/phylophlan-users|PhyloPhlAn google group]]
 
+
 ----
+
 
 == Common commands and examples ==
 

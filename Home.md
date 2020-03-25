@@ -4,7 +4,7 @@ PhyloPhlAn 3.0 is an integrated pipeline for large-scale phylogenetic profiling 
 
 Most likely the easiest way to understand how you can use PhyloPhlAn 3.0 in your analysis is to check out the examples below:
 
-1. [Phylogenetic characterization of isolate genomes of a given species (*S. aureus*)](PhyloPhlAn-3.0:-Example-01:-S.-aureus)
+1. [Phylogenetic characterization of isolate genomes of a given species (*S. aureus*)](https://github.com/biobakery/PhyloPhlAn/wiki/PhyloPhlAn-3.0:-Example-01:-S.-aureus)
 2. [Prokaryotes Tree of life reconstruction](https://github.com/biobakery/PhyloPhlAn/wiki/PhyloPhlAn-3.0:-Example-02:-Tree-of-life)
 3. [Metagenomic analysis of the Ethiopian cohort](https://github.com/biobakery/PhyloPhlAn/wiki/PhyloPhlAn-3.0:-Example-03:-Metagenomic-application)
 4. [High-resolution phylogeny of genomes and MAGs of a known species (*E. coli*)](https://github.com/biobakery/PhyloPhlAn/wiki/PhyloPhlAn-3.0:-Example-04:-E.-coli)
@@ -16,7 +16,7 @@ Most likely the easiest way to understand how you can use PhyloPhlAn 3.0 in your
 
 # Installation
 
-There are three installation methods available, we recommend you to use the Conda-based ones to guarantee that all PhyloPhlAn 3.0 [dependencies](Home#dependencies) will be automatically satisfied.
+There are three installation methods available, we recommend you to use the Conda-based ones to guarantee that all PhyloPhlAn 3.0 [dependencies](#dependencies) will be automatically satisfied.
 
 
 ## ~~Conda package [easy]~~
@@ -34,7 +34,7 @@ conda install phylophlan
 
 ## Conda environment [medium]
 
-This installation procedure doesn't install the [external tools](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#external-tools). You are advised to follow this procedure if you wish to install and configure the tools independently.
+This installation procedure doesn't install the [external tools](#external-tools). You are advised to follow this procedure if you wish to install and configure the tools independently.
 
 **Step 1**: Clone the `ppa2` conda environment
 
@@ -54,7 +54,7 @@ git clone https://github.com/biobakery/phylophlan
 
 > PhyloPhlAn 3.0 is at the moment available only in the `dev` branch of the repository, so you should change branch after having cloned the repository with `cd phylophlan && git checkout dev`
 
-**Step 3**: Install the [Dependencies and Tools](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#requirements) necessary to run the PhyloPhlAn 3.0 pipeline
+**Step 3**: Install the [Dependencies and Tools](#requirements) necessary to run the PhyloPhlAn 3.0 pipeline
 
 **Step 4**: Activate the `ppa2` conda environment
 
@@ -66,7 +66,7 @@ conda activate ppa2
 
 If correctly activated, at the beginning of the command line you should see the `(ppa2)` prefix.
 
-**Note**: If you follow the medium installation process you should be aware that every command for each [example](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#phylophlan-30) has to be preceded by `./`.
+**Note**: If you follow the medium installation process you should be aware that every command for each [example](#phylophlan-30) has to be preceded by `./`.
 
 
 ## Repository from GitHub [hard]
@@ -79,9 +79,9 @@ This requires [git](https://git-scm.com).
 git clone https://github.com/biobakery/phylophlan
 ~~~
 
-**Step 2**: Install the [Dependencies and Tools](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#requirements) necessary to run the PhyloPhlAn 3.0 pipeline
+**Step 2**: Install the [Dependencies and Tools](#requirements) necessary to run the PhyloPhlAn 3.0 pipeline
 
-**Note**: If you follow the hard installation process you should be aware that every command for each [example](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#phylophlan-30) has to be preceded by `./`.
+**Note**: If you follow the hard installation process you should be aware that every command for each [example](#phylophlan-30) has to be preceded by `./`.
 
 
 ## Test PhyloPhlAn 3.0 installation
@@ -131,10 +131,10 @@ phylophlan.py -i <input_folder> \
 
 where:
 
-* `<input_folder>` is the folder containing your input genomes and/or proteomes, a [detailed description is available here](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#input-files)
-* `<database>` is the name of the database of markers to use, a [detailed description is available here](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#databases)
-* `--diversity` takes value in {`low`, `medium`, `high`} and it's used to automatically set the analysis to the type of phylogeny to build, a [detailed description is available here](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#diversity)
-* `<configuration_file>` is the path to the configuration file necessary to properly run PhyloPhlAn 3.0, a [detailed description is available here](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#configuration-file)
+* `<input_folder>` is the folder containing your input genomes and/or proteomes, a [detailed description is available here](#input-files)
+* `<database>` is the name of the database of markers to use, a [detailed description is available here](#databases)
+* `--diversity` takes value in {`low`, `medium`, `high`} and it's used to automatically set the analysis to the type of phylogeny to build, a [detailed description is available here](#diversity)
+* `<configuration_file>` is the path to the configuration file necessary to properly run PhyloPhlAn 3.0, a [detailed description is available here](#configuration-file)
 
 
 ## Input Files
@@ -147,7 +147,7 @@ If needed, genomes and proteomes file extensions can be specified using the `--g
 
 ## Nucleotide or Amino acid
 
-When using PhyloPhlAn 3.0, the user can customize each step of the pipeline to build the tree (marker genes identification, multiple sequence alignment, concatenation or gene trees inference, and phylogeny reconstruction) by specifying the desired tools in the [configuration file](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#configuration-file). These steps should be tuned according to the type of markers present in the database and the input used in the analysis:
+When using PhyloPhlAn 3.0, the user can customize each step of the pipeline to build the tree (marker genes identification, multiple sequence alignment, concatenation or gene trees inference, and phylogeny reconstruction) by specifying the desired tools in the [configuration file](#configuration-file). These steps should be tuned according to the type of markers present in the database and the input used in the analysis:
 
 * when both markers and inputs are nucleotides, the phylogenetic analysis will be done on nucleotides and the configuration file should specify the tools and params to work with nucleotides
 * when markers are proteins and inputs a mix of genomes and proteomes, it will proceed in translated sequence space, so amino acids. If the inputs are all genomes, the user can decide to specify the `--force_nucletides` parameter to perform the phylogenetic analysis on nucleotides. The configuration file should be created using the `--force_nucleotides` parameter with the `phylophlan_write_config_file.py` script.
@@ -172,7 +172,7 @@ If not specified, PhyloPhlAn 3.0 will automatically run with the `--accurate` op
 
 The `--fast` option can be specified to have a faster phylogenetic pipeline.
 
-Both options will affect several other parameters that depend on the `--diversity` parameter. A [detailed description is available here](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#accurate-or-fast-1).
+Both options will affect several other parameters that depend on the `--diversity` parameter. A [detailed description is available here](#accurate-or-fast-1).
 
 
 ## Output
@@ -219,7 +219,7 @@ PhyloPhlAn 3.0 is able to automatically download two databases of universal mark
 1. **PhyloPhlAn** (`-d phylophlan`, 400 universal marker genes) presented in *[Segata, N et al. NatComm 4:2304 (2013)](https://www.nature.com/articles/ncomms3304)*
 2. **AMPHORA2** (`-d amphora2`, 136 universal marker genes) presented in  *[Wu M, Scott AJ Bioinformatics 28.7 (2012)](https://academic.oup.com/bioinformatics/article/28/7/1033/210898)*
 
-Moreover, in addition to the two databases provided, as explained in the following [database setup](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#database-setup) section, it is possible to retrieve a set of core proteins of a specific species, or even build custom databases starting from either a folder containing marker files or a multi-fasta file containing the marker sequences (e.g., multi-fasta file with the core genes sequences from Roary).
+Moreover, in addition to the two databases provided, as explained in the following [database setup](#database-setup) section, it is possible to retrieve a set of core proteins of a specific species, or even build custom databases starting from either a folder containing marker files or a multi-fasta file containing the marker sequences (e.g., multi-fasta file with the core genes sequences from Roary).
 
 
 ---
@@ -237,7 +237,7 @@ When building a phylogeny, PhyloPhlAn 3.0 makes sure that input genomes/proteome
 * `--min_num_proteins <n>`: used to discard proteomes (.faa) with less than the specified number of proteins. Default is 1.
 * `--min_len_protein <n>`: this parameter is associated with the previous one and it is used to specify the minimum length of a protein in the proteomes. Proteins shorter than this value will not be considered. Default is 50.
 
-The above two parameters have no effect when inputs are only genomes, see this [section](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#nucleotide-or-amino-acid-pipeline) for more information.
+The above two parameters have no effect when inputs are only genomes, see this [section](#nucleotide-or-amino-acid-pipeline) for more information.
 
 * `--min_num_markers <n>`: input genomes or proteomes that map to less than the specified number of markers will be discarded. Default is 1, unless the database specified with `-d` is `phylophlan` or `amphora`, in these cases default is respectively 100 and 34.
 
@@ -277,7 +277,7 @@ The default is `None`, the trimming step will not be performed.
 
 ## Subsampling
 
-Site subsampling strategy allows retaining only a certain amount of phylogenetically relevant positions (selected based on the [scoring function](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#scoring-function)).
+Site subsampling strategy allows retaining only a certain amount of phylogenetically relevant positions (selected based on the [scoring function](#scoring-function)).
 
 In PhyloPhlAn 3.0, you can specify the subsample strategy using the `--subsample` parameter.
 
@@ -304,7 +304,7 @@ The default is `None`. In this case, the subsampling will not be performed and t
 
 ## Scoring function
 
-In PhyloPhlAn 3.0, a scoring function is used to assign a phylogenetic score to each column in the MSAs, that will be then used to rank the MSA positions to retain a subset of them (see [Subsampling](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#subsampling)).
+In PhyloPhlAn 3.0, a scoring function is used to assign a phylogenetic score to each column in the MSAs, that will be then used to rank the MSA positions to retain a subset of them (see [Subsampling](#subsampling)).
 
 The `--scoring_function` parameter allows three different scoring functions:
 
@@ -386,7 +386,7 @@ PhyloPhlAn 3.0 relies on the configuration file for handling the external softwa
 
 A configuration file can be specified in `phylophlan.py` with `-f <config_file>`.
 
-A configuration file is composed of different sections (some are [mandatory](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#mandatory-sections) and needed to ensure to execute the minimum steps in the pipeline to complete a phylogenetic analysis, and some are [optional](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#optional-sections)).
+A configuration file is composed of different sections (some are [mandatory](#mandatory-sections) and needed to ensure to execute the minimum steps in the pipeline to complete a phylogenetic analysis, and some are [optional](#optional-sections)).
 Each section refers to a specific step in the phylogenetic pipeline and contains all the details for the external software to be correctly executed.
 
 In PhyloPhlAn 3.0 you can find the `phylophlan_write_default_configs.sh` script that will generate four ready-to-use configuration files:
@@ -396,9 +396,9 @@ In PhyloPhlAn 3.0 you can find the `phylophlan_write_default_configs.sh` script 
 * `supertree_aa.cfg`
 * `supertree_nt.cfg`
 
-More information about the supermatrix and supertree approaches are available in the following [section](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#supermatrix-or-supertree-approach).
+More information about the supermatrix and supertree approaches are available in the following [section](#supermatrix-or-supertree-approach).
 
-**Note**: Please, if you have specified in your configuration file and are going to use diamond in your analysis, be aware that there are [known issues](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#known-issues).
+**Note**: Please, if you have specified in your configuration file and are going to use diamond in your analysis, be aware that there are [known issues](#known-issues).
 
 
 ## Custom configuration file
@@ -425,7 +425,7 @@ where:
 * `-d`: indicates the type of database this configuration file is tailored for (a [detailed description is available here](#markdown-header-databases) )
 * `--db_dna`, `--map_dna`, `--msa`, `--trim`, `--tree1`, `--tree2`: indicate the sections the configuration file will contain
 
-**Note**: Please, if you have specified in your configuration file and are going to use diamond in your analysis, be aware that there are [known issues](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#known-issues).
+**Note**: Please, if you have specified in your configuration file and are going to use diamond in your analysis, be aware that there are [known issues](#known-issues).
 
 
 ## Mandatory sections
@@ -549,7 +549,7 @@ The type of phylogenetic pipeline that will be executed is determined based on t
 
 ## Supermatrix (or concatenation)
 
-The Supermatrix pipeline is the default in PhyloPhlAn 3.0, determined also by the [mandatory sections](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#mandatory-sections).
+The Supermatrix pipeline is the default in PhyloPhlAn 3.0, determined also by the [mandatory sections](#mandatory-sections).
 
 In other words, when neither `gene_tree1` nor `gene_tree2` sections are present in the configuration file, PhyloPhlAn 3.0 will perform a concatenation pipeline.
 
@@ -667,7 +667,7 @@ The `phylophlan_strain_finder.py` script requires as input the phylogenetic tree
 phylophlan_strain_finder.py -i <input_tree> -m <mutation_rates.tsv>
 ~~~
 
-**Note**: PhyloPhlAn 3.0 outputs the `<mutation_rates.tsv>` table only if the parameter `--mutation_rates` is specified when executing `phylophlan.py`, as explained [here](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#mutation-rates-table).
+**Note**: PhyloPhlAn 3.0 outputs the `<mutation_rates.tsv>` table only if the parameter `--mutation_rates` is specified when executing `phylophlan.py`, as explained [here](#mutation-rates-table).
 
 
 ---
@@ -683,7 +683,7 @@ phylophlan_draw_metagenomic.py -i <output_metagenomic> --map <bin2meta.tsv>
 
 where:
 
-* `<output_metagenomic>`: is the output file generated by `phylophlan_metagenomic.py` as detailed [above](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#phylophlan-metagenomic-sgbs)
+* `<output_metagenomic>`: is the output file generated by `phylophlan_metagenomic.py` as detailed [above](#phylophlan-metagenomic-sgbs)
 * `<bin2meta.tsv>`: is a mapping file that links each bin to the metagenome it has been reconstructed from. It is a tab-separated file where the input bins are in the first column and metagenomes in the second column
 
 **Note**: when building the mapping file, make sure the names used for bins are consistent with the ones used as inputs with `phylophlan_metagenomic.py`
@@ -739,7 +739,7 @@ What we advise to do to continue the analysis is, in this order:
 
 # `phylophlan.py`
 
-This is the main PhyloPhlAn 3.0 script, other information available [here](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#basic-usage).
+This is the main PhyloPhlAn 3.0 script, other information available [here](#basic-usage).
 
 ~~~
 usage: phylophlan.py [-h] [-i PROJECT_NAME | -c CLEAN] [-o OUTPUT]
@@ -959,8 +959,8 @@ Filename extensions:
 
 # `phylophlan_setup_database.py`
 
-This script is used to build a custom database and it should be used if the user decides not to use one of the two [databases provided](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#databases). The output is a folder containing the markers ready to be used in `phylophlan.py` through the option `-d`, followed by the name of the said folder.
-Other information [here](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#database-setup).
+This script is used to build a custom database and it should be used if the user decides not to use one of the two [databases provided](#databases). The output is a folder containing the markers ready to be used in `phylophlan.py` through the option `-d`, followed by the name of the said folder.
+Other information [here](#database-setup).
 
 ~~~
 usage: phylophlan_setup_database.py [-h] [-i INPUT | -g GET_CORE_PROTEINS]
@@ -1013,8 +1013,8 @@ optional arguments:
 
 # `phylophlan_write_config_file.py`
 
-This script allows the user to customize the phylogenetic analysis by creating a personalized configuration file, deciding which software to use for every [mandatory section](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#mandatory-sections) among the available ones, as seen above. The output is a text file, so if the user desires to customize the parameters of the selected software according to specific needs and the type of the analysis to be executed, the user should open the generated configuration file with a text editor and then add/remove the specific options.
-Other information [here](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#custom-configuration-file).
+This script allows the user to customize the phylogenetic analysis by creating a personalized configuration file, deciding which software to use for every [mandatory section](#mandatory-sections) among the available ones, as seen above. The output is a text file, so if the user desires to customize the parameters of the selected software according to specific needs and the type of the analysis to be executed, the user should open the generated configuration file with a text editor and then add/remove the specific options.
+Other information [here](#custom-configuration-file).
 
 ~~~
 usage: phylophlan_write_config_file.py [-h] -o OUTPUT -d {n,a}
@@ -1102,7 +1102,7 @@ optional arguments:
 # `phylophlan_metagenomic.py`
 
 For each bin that comes from a metagenomic assembly analysis, this script reports the closest species-level genome bins (SGBs). This is particularly useful when the user needs to analyze bins assembled from metagenomes. The main output file to consider will be a tsv file containing, for each bin of interest, information about the SGB it has been assigned to.
-Other information [here](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#phylophlan-metagenomic-sgbs).
+Other information [here](#phylophlan-metagenomic-sgbs).
 
 ~~~
 usage: phylophlan_metagenomic.py [-h] [-i INPUT] [-o OUTPUT_PREFIX]
@@ -1172,7 +1172,7 @@ optional arguments:
 
 # `phylophlan_get_reference.py`
 
-This script is used to get reference genomes of a specified species. This is particularly useful when the user needs to build a tree to confront samples with an existing one. When using the `-g` parameter, the output will be a directory with the requested genomes. Other information [here](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#getting-reference-genomes-of-a-specified-species).
+This script is used to get reference genomes of a specified species. This is particularly useful when the user needs to build a tree to confront samples with an existing one. When using the `-g` parameter, the output will be a directory with the requested genomes. Other information [here](#getting-reference-genomes-of-a-specified-species).
 
 ~~~
 usage: phylophlan_get_reference.py [-h] [-g GET | -l] [--database_update]
@@ -1222,7 +1222,7 @@ optional arguments:
 # `phylophlan_strain_finder.py`
 
 This script can be used to perform analysis on trees built with `phylophlan.py`. The output is a table that contains the subtrees and information about the minimum, mean, and maximum distance between nodes in the subtree, the minimum, mean and maximum mutation rate between nodes in the subtree, and the distance and mutation rate between each node in the subtree.
-Other information [here](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#finding-strains-in-trees).
+Other information [here](#finding-strains-in-trees).
 
 ~~~
 usage: phylophlan_strain_finder.py [-h] -i INPUT -m MUTATION_RATES
@@ -1274,7 +1274,7 @@ optional arguments:
 # `phylophlan_draw_metagenomic.py`
 
 This script can be used to visualize the results obtained with `phylophlan_metagenomic.py`. The outputs are two heatmaps, one showing the presence/absence of the top SGBs (customizable through `--top`) in the metagenomes, the other showing the number of kSGBs and uSGBs in each metagenome, and two relative output files containing the data used to build them.
-Other information [here](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0#drawing-heatmaps-to-visualize-the-output-from-phylophlan_metagenomicpy)
+Other information [here](#drawing-heatmaps-to-visualize-the-output-from-phylophlan_metagenomicpy)
 
 ~~~
 usage: phylophlan_draw_metagenomic.py [-h] -i INPUT -m MAP [--top TOP]

@@ -2,11 +2,11 @@
 
 ---
 
-Go back to the main **[PhyloPhlAn 3.0 wiki](https://github.com/biobakery/PhyloPhlAn/wiki/PhyloPhlAn-3.0)**
+Go back to the main **[PhyloPhlAn 3.0 wiki](https://github.com/biobakery/PhyloPhlAn/wiki)**
 
 ---
 
-Before starting, make sure to have PhyloPhlAn 3.0 [installed](https://github.com/biobakery/PhyloPhlAn/wiki/PhyloPhlAn-3.0#installation).
+Before starting, make sure to have PhyloPhlAn 3.0 [installed](https://github.com/biobakery/PhyloPhlAn/wiki#installation).
 
 * Make sure PhyloPhlAn 3.0 scripts are executable and available in your command line
 * The commands in this tutorial assume that you are inside the tutorial folder `examples/01_saureus`
@@ -87,7 +87,7 @@ The output phylogeny is `RAxML_bestTree.output_isolates_refined.tre` and can be 
 
 **Note 1**: in this example, we use the `--diversity low` option since we are building a phylogenetic tree with genomes belonging to a single bacterial species.
 
-**Note 2**: you can change the `--nproc` param to modify the number of CPUs used by PhyloPhlAn 3.0, as explained in the main [tutorial](https://bitbucket.org/nsegata/phylophlan/wiki/phylophlan#markdown-header-parallel-computations).
+**Note 2**: you can change the `--nproc` param to modify the number of CPUs used by PhyloPhlAn 3.0, as explained in the main [tutorial](https://github.com/biobakery/phylophlan/wiki#parallel-computations).
 Using 4 CPUs, the process should take approximately 24 hours.
 
 The configuration file is provided in the example folder and can be generated with:
@@ -163,7 +163,7 @@ phylophlan_write_config_file.py -o references_config.cfg \
 
 # Step 5. Visualize the phylogenetic tree with GraPhlAn
 
-The phylogeny obtined at the [**Step 3**](https://github.com/biobakery/PhyloPhlAn/wiki/PhyloPhlAn-3.0:-Example-01:-S.-aureus#step-3-build-the-phylogeny-of-the-135-s-aureus-isolate-genomes) above, can be visualized using any of the common tree editors ([see here for a list](https://en.wikipedia.org/wiki/List_of_phylogenetic_tree_visualization_software)).
+The phylogeny obtined at the [**Step 3**](https://github.com/biobakery/PhyloPhlAn/wiki/Home:-Example-01:-S.-aureus#step-3-build-the-phylogeny-of-the-135-s-aureus-isolate-genomes) above, can be visualized using any of the common tree editors ([see here for a list](https://en.wikipedia.org/wiki/List_of_phylogenetic_tree_visualization_software)).
 
 For this example, we provide the annotations file (`isolates_annotation.txt` inside the `graphlan` directory) to visualize the phylogenetic tree using [GraPhlAn](https://github.com/biobakery/graphlan).
 
