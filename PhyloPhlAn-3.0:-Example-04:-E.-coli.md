@@ -20,7 +20,7 @@ By following these steps, the user will be able to build a high-resolution phylo
 
 # Step 1. Retrieve the *E. coli* genome bins
 
-Retrieve the genomes that `phylophlan_metagenomic.py` has assigned to the *E. coli* SGB (ID 10068) and move them into the `input_bins` folder.
+Retrieve the genomes that `phylophlan_metagenomic` has assigned to the *E. coli* SGB (ID 10068) and move them into the `input_bins` folder.
 To check which genome bins have been assigned to each SGB, check the `output_metagenomic.tsv` file obtained in the first step of the example [3. Metagenomic analysis of the Ethiopian cohort](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0:-Example-03:-Metagenomic-application).
 
 ~~~Bash
@@ -36,10 +36,10 @@ done
 
 # Step 2. Generate a custom database of markers for *E. coli* UniRef90 proteins
 
-We will use `phylophlan_setup_database.py` to automatically retrieve the core set of UniRef90 proteins for the *E. coli* species.
+We will use `phylophlan_setup_database` to automatically retrieve the core set of UniRef90 proteins for the *E. coli* species.
 
 ~~~Bash
-phylophlan_setup_database.py -g s__Escherichia_coli \
+phylophlan_setup_database -g s__Escherichia_coli \
     --verbose 2>&1 | tee logs/phylophlan_setup_database.log
 ~~~
 
@@ -49,10 +49,10 @@ phylophlan_setup_database.py -g s__Escherichia_coli \
 
 # Step 3. Add *E. coli* reference genomes
 
-To insert our *E. coli* Ethiopian MAGs with other *E. coli* genomes deposited in public databases, we will use `phylophlan_get_reference.py` to automatically download 200 reference genomes from [GenBank](https://www.ncbi.nlm.nih.gov/genbank/).
+To insert our *E. coli* Ethiopian MAGs with other *E. coli* genomes deposited in public databases, we will use `phylophlan_get_reference` to automatically download 200 reference genomes from [GenBank](https://www.ncbi.nlm.nih.gov/genbank/).
 
 ~~~Bash
-phylophlan_get_reference.py -g s__Escherichia_coli \
+phylophlan_get_reference -g s__Escherichia_coli \
     -o input_bins/ \
     -n 200 \
     --verbose 2>&1 | tee logs/phylophlan_get_reference.log
@@ -67,7 +67,7 @@ phylophlan_get_reference.py -g s__Escherichia_coli \
 Build the phylogenetic tree with:
 
 ~~~Bash
-phylophlan.py -i input_references \
+phylophlan -i input_references \
     -o output_references \
     -d s__Escherichia_coli \
     -t a \
@@ -85,7 +85,7 @@ The output files will be available in the `output_references` folder, and the ou
 The configuration file provided can be easily generated with: 
 
 ~~~Bash
-phylophlan_write_config_file.py -o references_config.cfg \
+phylophlan_write_config_file -o references_config.cfg \
     -d a \
     --db_aa diamond \
     --map_aa diamond \

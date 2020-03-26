@@ -63,7 +63,7 @@ You'll find these two files in the example folder. To automatically download the
 Now we are going to download up to one reference genome for each species in the Epsilonproteobacteria class with:
 
 ~~~Bash
-phylophlan_get_reference.py -g c__Espilonproteobacteria \
+phylophlan_get_reference -g c__Espilonproteobacteria \
     -n -1 \
     -o input_bins \
     --verbose 2>&1 | tee logs/phylophlan_get_reference.log
@@ -79,7 +79,7 @@ To expand the phylogenetic context of our phylogeny reconstructyion, we are goin
 
 ~~~Bash
 for i in Spirochaetes Chlamydiae Planctomycetes Candidatus_Omintrophica Lentisphaerae Verrucomicrobia; do
-    phylophlan_get_reference.py -g p__${i} \
+    phylophlan_get_reference -g p__${i} \
         -n 1 \
         -o input_bins \
         --verbose 2>&1 | tee logs/phylophlan_get_reference_${i}.log
@@ -95,7 +95,7 @@ done;
 Build the phylogenetic tree with:
 
 ~~~Bash
-phylophlan.py -i examples/05_proteobacteria/input_bins \
+phylophlan -i examples/05_proteobacteria/input_bins \
     -d phylophlan \
     --diversity medium \
     --accurate \
@@ -114,7 +114,7 @@ The output tree is `RaxML_bestTree.input_bins_refined.tre`.
 The configuration file is provided in `examples/05_proteobacteria/proteobacteria.cfg` and can be easily generated with:
 
 ~~~Bash
-phylophlan_write_config_file.py  \
+phylophlan_write_config_file  \
     -d a \
     -o examples/05_proteobacteria/proteobacteria_config.cfg \
     --db_aa diamond \

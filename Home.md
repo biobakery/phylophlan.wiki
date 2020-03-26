@@ -19,69 +19,28 @@ Most likely the easiest way to understand how you can use PhyloPhlAn 3.0 in your
 There are three installation methods available, we recommend you to use the Conda-based ones to guarantee that all PhyloPhlAn 3.0 [dependencies](#dependencies) will be automatically satisfied.
 
 
-## ~~Conda package [easy]~~
+## Conda package [easy]
 
-> This option will be available soon
-
-~~This requires a working [Conda](https://conda.io/docs/user-guide/install/index.html) installation.~~
+This requires a working [Conda](https://conda.io/docs/user-guide/install/index.html) installation.
 
 ~~~Bash
-conda install phylophlan
+conda install -c bioconda phylophlan
 ~~~
-
-~~Potentially add `-c bioconda` in case the Bioconda channel is not in your default channels list.~~
-
-
-## Conda environment [medium]
-
-This installation procedure doesn't install the [external tools](#external-tools). You are advised to follow this procedure if you wish to install and configure the tools independently.
-
-**Step 1**: Clone the `ppa2` conda environment
-
-This step requires a working [Conda](https://conda.io/docs/user-guide/install/index.html) installation.
-
-~~~Bash
-conda env create fasnicar/ppa2
-~~~
-
-**Step 2**: Clone the PhyloPhlAn repository
-
-This step requires [git](https://git-scm.com).
-
-~~~Bash
-git clone https://github.com/biobakery/phylophlan
-~~~
-
-> PhyloPhlAn 3.0 is at the moment available only in the `dev` branch of the repository, so you should change branch after having cloned the repository with `cd phylophlan && git checkout dev`
-
-**Step 3**: Install the [Dependencies and Tools](#requirements) necessary to run the PhyloPhlAn 3.0 pipeline
-
-**Step 4**: Activate the `ppa2` conda environment
-
-Before running PhyloPhlAn 3.0, you need to activate the conda environment:
-
-~~~Bash
-conda activate ppa2
-~~~
-
-If correctly activated, at the beginning of the command line you should see the `(ppa2)` prefix.
-
-**Note**: If you follow the medium installation process you should be aware that every command for each [example](#phylophlan-30) has to be preceded by `./`.
 
 
 ## Repository from GitHub [hard]
 
-**Step 1**: Get the latest PhyloPhlAn 3.0 version from the repository
+**Step 1**: Get the PhyloPhlAn from the GitHub repository
 
 This requires [git](https://git-scm.com).
 
 ~~~Bash
 git clone https://github.com/biobakery/phylophlan
+cd phylophlan
+python setup.py install
 ~~~
 
 **Step 2**: Install the [Dependencies and Tools](#requirements) necessary to run the PhyloPhlAn 3.0 pipeline
-
-**Note**: If you follow the hard installation process you should be aware that every command for each [example](#phylophlan-30) has to be preceded by `./`.
 
 
 ## Test PhyloPhlAn 3.0 installation
@@ -89,7 +48,7 @@ git clone https://github.com/biobakery/phylophlan
 To verify that PhyloPhlAn 3.0 is properly installed, you can execute the following command:
 
 ~~~Bash
-phylophlan.py --version
+phylophlan --version
 ~~~
 
 that should output:
@@ -123,7 +82,7 @@ where `<path-to-directory>` is the absolute path to the repository folder.
 # Basic usage
 
 ~~~Bash
-phylophlan.py -i <input_folder> \
+phylophlan -i <input_folder> \
     -d <database> \
     --diversity <low-medium-high> \
     -f <configuration_file>
@@ -150,7 +109,7 @@ If needed, genomes and proteomes file extensions can be specified using the `--g
 When using PhyloPhlAn 3.0, the user can customize each step of the pipeline to build the tree (marker genes identification, multiple sequence alignment, concatenation or gene trees inference, and phylogeny reconstruction) by specifying the desired tools in the [configuration file](#configuration-file). These steps should be tuned according to the type of markers present in the database and the input used in the analysis:
 
 * when both markers and inputs are nucleotides, the phylogenetic analysis will be done on nucleotides and the configuration file should specify the tools and params to work with nucleotides
-* when markers are proteins and inputs a mix of genomes and proteomes, it will proceed in translated sequence space, so amino acids. If the inputs are all genomes, the user can decide to specify the `--force_nucletides` parameter to perform the phylogenetic analysis on nucleotides. The configuration file should be created using the `--force_nucleotides` parameter with the `phylophlan_write_config_file.py` script.
+* when markers are proteins and inputs a mix of genomes and proteomes, it will proceed in translated sequence space, so amino acids. If the inputs are all genomes, the user can decide to specify the `--force_nucletides` parameter to perform the phylogenetic analysis on nucleotides. The configuration file should be created using the `--force_nucleotides` parameter with the `phylophlan_write_config_file` script.
 
 
 ## Diversity
@@ -197,7 +156,7 @@ For instance, using the `supermatrix_aa.cfg` configuration file that can be auto
 The user can specify the number of CPUs to use with the `--nproc` parameter:
 
 ~~~Bash
-phylophlan.py -i <input_folder> \
+phylophlan -i <input_folder> \
     -d <database> \
     --diversity <low-med-high> \
     -f <configuration_file> \
@@ -356,10 +315,10 @@ When using the PhyloPhlAn database (`-d phylophlan`), `--sort` will be automatic
 
 # Database setup
 
-To build a custom database, we provide the `phylophlan_setup_database.py` script to be run with the following syntax:
+To build a custom database, we provide the `phylophlan_setup_database` script to be run with the following syntax:
 
 ~~~Bash
-phylophlan_setup_database.py -i <input_file_or_folder> \
+phylophlan_setup_database -i <input_file_or_folder> \
     -d <database_name> \
     -e <input_extension> \
     -t <database_type>
@@ -368,13 +327,13 @@ phylophlan_setup_database.py -i <input_file_or_folder> \
 where:
 
 * `<input_file_or_folder>`: is the folder containing markers' files or a multi-fasta file containing the markers
-* `<database_name>`: is the database name chosen by the user (the name to provide to `phylophlan.py` when running it)
+* `<database_name>`: is the database name chosen by the user (the name to provide to `phylophlan` when running it)
 * `<input_extension>`: is the extension of the input file(s)
 * `<database_type>`: has to be `n` if the user is using a nucleotide database or `a` if the user is using an amino acids database
 
 The database will be created in the same folder of the input file(s), or you can specify an output folder with the `-o` option.
 
-The `phylophlan_setup_database.py` script can also be used to automatically retrieve a set of core proteins of a specific species using the `-g` option (instead of the `-i` param). In this case, you need to specify the species name like `-g s__<species_name>`. This is also going to be the default name of the database if not differently specified with `-d`.
+The `phylophlan_setup_database` script can also be used to automatically retrieve a set of core proteins of a specific species using the `-g` option (instead of the `-i` param). In this case, you need to specify the species name like `-g s__<species_name>`. This is also going to be the default name of the database if not differently specified with `-d`.
 
 
 ---
@@ -384,7 +343,7 @@ The `phylophlan_setup_database.py` script can also be used to automatically retr
 
 PhyloPhlAn 3.0 relies on the configuration file for handling the external software and their parameters.
 
-A configuration file can be specified in `phylophlan.py` with `-f <config_file>`.
+A configuration file can be specified in `phylophlan` with `-f <config_file>`.
 
 A configuration file is composed of different sections (some are [mandatory](#mandatory-sections) and needed to ensure to execute the minimum steps in the pipeline to complete a phylogenetic analysis, and some are [optional](#optional-sections)).
 Each section refers to a specific step in the phylogenetic pipeline and contains all the details for the external software to be correctly executed.
@@ -403,12 +362,12 @@ More information about the supermatrix and supertree approaches are available in
 
 ## Custom configuration file
 
-If you want to generate your own configuration file, you can use the `phylophlan_write_config_file.py` script.
+If you want to generate your own configuration file, you can use the `phylophlan_write_config_file` script.
 
 Below is an example of the command used to create a customized configuration file where `diamond` is used instead of `blastn` and `muscle` instead of `mafft`, with respect to the `supermatrix_nt.cfg` configuration file generated by the `phylophlan_write_default_configs.sh` script:
 
 ~~~Bash
-python phylophlan_write_config_file.py \
+python phylophlan_write_config_file \
     -o custom_config_nt.cfg \
     -d n \
     --db_dna makeblastdb \
@@ -584,7 +543,7 @@ PhyloPhlAn 3.0 allows you to assign to each bin that comes from a metagenomic as
 The only mandatory parameter is `-i`, followed by the name of the input directory that contains the bins, for example:
 
 ~~~Bash
-phylophlan_metagenomic.py -i <input_folder>
+phylophlan_metagenomic -i <input_folder>
 ~~~
 
 Other parameters that can be specified are:
@@ -598,7 +557,7 @@ A practical example of its usage is given in the example [3. Metagenomic analysi
 
 ## Output description
 
-The `phylophlan_metagenomic.py` script has three different types of outputs: **(1)** list of the top `-n/--how_many` SGBs sorted by their average Mash distance, **(2)** closest SGB, GGB, FGB, and reference genomes, and **(3)** "all vs. all" matrix of all pairwise Mash distances.
+The `phylophlan_metagenomic` script has three different types of outputs: **(1)** list of the top `-n/--how_many` SGBs sorted by their average Mash distance, **(2)** closest SGB, GGB, FGB, and reference genomes, and **(3)** "all vs. all" matrix of all pairwise Mash distances.
 
 
 **Output 1**
@@ -626,7 +585,7 @@ Similar to **Output 1.**, with the difference that the information reported are 
 
 **Output 3**
 
-In this case, `phylophlan_metagenomic.py` produces a square matrix of all pairwise distances of the only input bins against themselves.
+In this case, `phylophlan_metagenomic` produces a square matrix of all pairwise distances of the only input bins against themselves.
 
 
 ---
@@ -652,7 +611,7 @@ The `<label>` must represent any valid taxonomic level or the special case `all`
 
 # Finding strains in trees
 
-The `phylophlan_strain_finder.py` script can be used to automatically detect subtrees in a phylogeny that are likely representing a strain, based on  two measures that can be computed during the PhyloPhlAn 3.0 phylogenetic analysis: the phylogenetic distance and the mutation rates between all nodes of a subtree.
+The `phylophlan_strain_finder` script can be used to automatically detect subtrees in a phylogeny that are likely representing a strain, based on  two measures that can be computed during the PhyloPhlAn 3.0 phylogenetic analysis: the phylogenetic distance and the mutation rates between all nodes of a subtree.
 
 These threshold values for these two measures can be tuned using:
 
@@ -661,34 +620,34 @@ These threshold values for these two measures can be tuned using:
 
 When both of these conditions are satisfied for all nodes of a sub-tree, they are defined as the same strain.
 
-The `phylophlan_strain_finder.py` script requires as input the phylogenetic tree (`-i` param) and the mutation rates table with the `-m` param:
+The `phylophlan_strain_finder` script requires as input the phylogenetic tree (`-i` param) and the mutation rates table with the `-m` param:
 
 ~~~Bash
-phylophlan_strain_finder.py -i <input_tree> -m <mutation_rates.tsv>
+phylophlan_strain_finder -i <input_tree> -m <mutation_rates.tsv>
 ~~~
 
-**Note**: PhyloPhlAn 3.0 outputs the `<mutation_rates.tsv>` table only if the parameter `--mutation_rates` is specified when executing `phylophlan.py`, as explained [here](#mutation-rates-table).
+**Note**: PhyloPhlAn 3.0 outputs the `<mutation_rates.tsv>` table only if the parameter `--mutation_rates` is specified when executing `phylophlan`, as explained [here](#mutation-rates-table).
 
 
 ---
 
 
-# Drawing heatmaps to visualize the output from phylophlan_metagenomic.py
+# Drawing heatmaps to visualize the output from phylophlan_metagenomic
 
-The `phylophlan_draw_metagenomic.py` script can be used to visualize the results obtained form `phylophlan_metagenomic.py`. Its basic usage is:
+The `phylophlan_draw_metagenomic` script can be used to visualize the results obtained form `phylophlan_metagenomic`. Its basic usage is:
 
 ~~~Bash
-phylophlan_draw_metagenomic.py -i <output_metagenomic> --map <bin2meta.tsv>
+phylophlan_draw_metagenomic -i <output_metagenomic> --map <bin2meta.tsv>
 ~~~
 
 where:
 
-* `<output_metagenomic>`: is the output file generated by `phylophlan_metagenomic.py` as detailed [above](#phylophlan-metagenomic-sgbs)
+* `<output_metagenomic>`: is the output file generated by `phylophlan_metagenomic` as detailed [above](#phylophlan-metagenomic-sgbs)
 * `<bin2meta.tsv>`: is a mapping file that links each bin to the metagenome it has been reconstructed from. It is a tab-separated file where the input bins are in the first column and metagenomes in the second column
 
-**Note**: when building the mapping file, make sure the names used for bins are consistent with the ones used as inputs with `phylophlan_metagenomic.py`
+**Note**: when building the mapping file, make sure the names used for bins are consistent with the ones used as inputs with `phylophlan_metagenomic`
 
-A usage example of `phylophlan_draw_metagenomic.py` is given in the example [3. Metagenomic analysis of the Ethiopian cohort](https://github.com/biobakery/PhyloPhlAn/wiki/PhyloPhlAn-3.0:-Example-03:-Metagenomic-application).
+A usage example of `phylophlan_draw_metagenomic` is given in the example [3. Metagenomic analysis of the Ethiopian cohort](https://github.com/biobakery/PhyloPhlAn/wiki/PhyloPhlAn-3.0:-Example-03:-Metagenomic-application).
 
 
 ---
@@ -959,7 +918,7 @@ Filename extensions:
 
 # `phylophlan_setup_database.py`
 
-This script is used to build a custom database and it should be used if the user decides not to use one of the two [databases provided](#databases). The output is a folder containing the markers ready to be used in `phylophlan.py` through the option `-d`, followed by the name of the said folder.
+This script is used to build a custom database and it should be used if the user decides not to use one of the two [databases provided](#databases). The output is a folder containing the markers ready to be used in `phylophlan` through the option `-d`, followed by the name of the said folder.
 Other information [here](#database-setup).
 
 ~~~
@@ -1221,7 +1180,7 @@ optional arguments:
 
 # `phylophlan_strain_finder.py`
 
-This script can be used to perform analysis on trees built with `phylophlan.py`. The output is a table that contains the subtrees and information about the minimum, mean, and maximum distance between nodes in the subtree, the minimum, mean and maximum mutation rate between nodes in the subtree, and the distance and mutation rate between each node in the subtree.
+This script can be used to perform analysis on trees built with `phylophlan`. The output is a table that contains the subtrees and information about the minimum, mean, and maximum distance between nodes in the subtree, the minimum, mean and maximum mutation rate between nodes in the subtree, and the distance and mutation rate between each node in the subtree.
 Other information [here](#finding-strains-in-trees).
 
 ~~~
@@ -1273,7 +1232,7 @@ optional arguments:
 
 # `phylophlan_draw_metagenomic.py`
 
-This script can be used to visualize the results obtained with `phylophlan_metagenomic.py`. The outputs are two heatmaps, one showing the presence/absence of the top SGBs (customizable through `--top`) in the metagenomes, the other showing the number of kSGBs and uSGBs in each metagenome, and two relative output files containing the data used to build them.
+This script can be used to visualize the results obtained with `phylophlan_metagenomic`. The outputs are two heatmaps, one showing the presence/absence of the top SGBs (customizable through `--top`) in the metagenomes, the other showing the number of kSGBs and uSGBs in each metagenome, and two relative output files containing the data used to build them.
 Other information [here](#drawing-heatmaps-to-visualize-the-output-from-phylophlan_metagenomicpy)
 
 ~~~

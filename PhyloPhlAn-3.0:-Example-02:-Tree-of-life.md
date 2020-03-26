@@ -23,7 +23,7 @@ By following these steps, the user will be able to build the microbial tree of l
 For this tutorial, you need to download at least one genome from each bacterial and archaeal species and you can do this by using `phylophlan_get_reference` with the parameters `-n 1` and `-g all` as explained in the [tutorial](https://github.com/biobakery/PhyloPhlAn/wiki#getting-reference-genomes-of-a-specified-species):
 
 ~~~Bash
-phylophlan_get_reference.py -g all \
+phylophlan_get_reference -g all \
     -o input_genomes/ \
     -n 1 \
     --verbose 2>&1 | tee logs/phylophlan_get_reference.log
@@ -42,7 +42,7 @@ If you wish to phylogenetically place your genomes into the prokaryotes tree of 
 To reconstruct the prokaryotes tree of life (potentially including your newly sequenced genomes) you can run PhyloPhlAn 3.0 as follows:
 
 ~~~Bash
-phylophlan.py -i input_genomes \
+phylophlan -i input_genomes \
     -d phylophlan \
     -f 02_tol.cfg \
     --diversity high \
@@ -63,7 +63,7 @@ The resulting tree can be visualized using all the common tree editors (see [her
 The configuration file for this analysis is provided in the file `02_tol.cfg` and can be generated with the following command: 
 
 ~~~Bash
-phylophlan_write_config_file.py -d a \
+phylophlan_write_config_file -d a \
     -o 02_tol.cfg \
     --db_aa diamond \
     --map_dna diamond \

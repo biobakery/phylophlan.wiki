@@ -48,7 +48,7 @@ done
 Automatically retrieve the set of core UniRef90 proteins for the *S. aureus* species:
 
 ~~~Bash
-phylophlan_setup_database.py -g s__Staphylococcus_aureus \
+phylophlan_setup_database -g s__Staphylococcus_aureus \
     -o examples/01_saureus/ \
     --verbose 2>&1 | tee logs/phylophlan_setup_database.log
 ~~~
@@ -66,7 +66,7 @@ During the download, some UniRef90 might fail. PhyloPhlAn 3.0 will automatically
 The phylogenetic tree of the 135 *S. aureus* isolate genomes can be reconstructed with the following command:
 
 ~~~Bash
-phylophlan.py \
+phylophlan \
     -i input_isolates \
     -o output_isolates \
     -d s__Staphylococcus_aureus \
@@ -93,7 +93,7 @@ Using 4 CPUs, the process should take approximately 24 hours.
 The configuration file is provided in the example folder and can be generated with:
 
 ~~~Bash
-phylophlan_write_config_file.py -o isolates_config.cfg \
+phylophlan_write_config_file -o isolates_config.cfg \
     -d a \
     --force_nucleotides \
     --db_aa diamond \
@@ -114,7 +114,7 @@ phylophlan_write_config_file.py -o isolates_config.cfg \
 If we want to add public available *S. aureus* reference genomes, we can use PhyloPhlAn 3.0 to download them:
 
 ~~~Bash
-phylophlan_get_reference.py -g s__Staphylococcus_aureus \
+phylophlan_get_reference -g s__Staphylococcus_aureus \
     -o input_references/ \
     -n 1000 \
     --verbose 2>&1 | tee logs/phylophlan_get_reference.log
@@ -129,7 +129,7 @@ cp -a input_isolates/* input_references/
 and we can now build a phylogenetic tree of 1,135 *S. aureus* genomes:
 
 ~~~Bash
-phylophlan.py \
+phylophlan \
     -i input_references \
     -o output_references \
     -d s__Staphylococcus_aureus \
@@ -146,7 +146,7 @@ The output phylogeny is `RAxML_bestTree.output_references_refined.tre` and can b
 The configuration file provided as `references_config.cfg` can be generated with:
 
 ~~~Bash
-phylophlan_write_config_file.py -o references_config.cfg \
+phylophlan_write_config_file -o references_config.cfg \
     -d a \
     --db_aa diamond \
     --map_aa diamond \
