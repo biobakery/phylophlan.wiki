@@ -59,21 +59,17 @@ PhyloPhlAn version 3.0 (1 April 2020)
 
 **Note 1**: The above version number and date might be different according to the version you have installed.
 
-**Note 2**: If you have followed the medium or hard installation methods, in order to use PhyloPhlAn 3.0 you should do one of the following:
 
-* Move to the repository folder:
+---
 
-~~~Bash
-cd phylophlan/
-~~~
 
-* Add to your `.bashrc` file the following line:
+# Citation
 
-~~~Bash
-export PATH="<path-to-directory>:$PATH"
-~~~
+If you used PhyloPhlAn please cite the following paper: 
 
-where `<path-to-directory>` is the absolute path to the repository folder.
+**Precise phylogenetic analysis of microbial isolates and genomes from metagenomes using PhyloPhlAn 3.0**  
+_Francesco Asnicar_, _Andrew Maltez Thomas_, _Francesco Beghini_, _Claudia Mengoni_, _Serena Manara_, _Paolo Manghi_, _Qiyun Zhu_, _Mattia Bolzan_, _Fabio Cumbo_, _Uyen May_, _Jon G. Sanders_, _Moreno Zolfo_, _Evguenia Kopylova_, _Edoardo Pasolli_, _Rob Knight_, _Siavash Mirarab_, _Curtis Huttenhower_, and _Nicola Segata_  
+In review
 
 
 ---
