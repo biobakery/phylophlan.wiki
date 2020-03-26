@@ -1,10 +1,10 @@
 # Prokaryotes Tree of life reconstruction #
 
----
-
 Go back to the main **[PhyloPhlAn 3.0 wiki](https://github.com/biobakery/PhyloPhlAn/wiki)**
 
+
 ---
+
 
 Before starting, make sure to have PhyloPhlAn 3.0 [installed](https://github.com/biobakery/PhyloPhlAn/wiki#installation).
 
@@ -13,9 +13,6 @@ Before starting, make sure to have PhyloPhlAn 3.0 [installed](https://github.com
 * All the steps below are reported in the `run_02.sh` script
 
 By following these steps, the user will be able to build the microbial tree of life and, if desired, place newly sequenced genomes into it.
-
-
----
 
 
 # Step 1. Download reference genomes
@@ -32,9 +29,6 @@ phylophlan_get_reference -g all \
 This will create a directory called `input_genomes` inside the `examples/02_tol` directory, which will contain all the genomes necessary to build the prokaryotes tree of life.
 
 If you wish to phylogenetically place your genomes into the prokaryotes tree of life, you can move your newly sequenced genomes inside the same directory where the reference genomes have been downloaded (i.e. `examples/02_tol/input_genomes`).
-
-
----
 
 
 # Step 2. Reconstruct the prokaryotes tree of life
@@ -73,9 +67,6 @@ phylophlan_write_config_file -d a \
     --tree1 iqtree \
     --verbose 2>&1 | tee phylophlan_write_config_file.log
 ~~~
-
-
----
 
 
 ![PhyloPhlAn 3.0: Example 02: Tree of life](ppa3_ex2.png)

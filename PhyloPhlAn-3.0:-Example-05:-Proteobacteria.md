@@ -1,10 +1,10 @@
 # Phylogenetic characterization of an unknown SGB assigned to the Proteobacteria phylum
 
----
-
 Go back to the main **[PhyloPhlAn 3.0 wiki](https://github.com/biobakery/PhyloPhlAn/wiki)**
 
+
 ---
+
 
 Before starting, make sure to have PhyloPhlAn 3.0 [installed](https://github.com/biobakery/PhyloPhlAn/wiki#installation) and to have already completed the first two steps of the tutorial [3. Metagenomic analysis of the Ethiopian cohort](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0:-Example-03:-Metagenomic-application).
 
@@ -13,9 +13,6 @@ Before starting, make sure to have PhyloPhlAn 3.0 [installed](https://github.com
 * All the steps below are reported in the `run_05.sh` script
 
 By following these steps, the user will be able to phylogenetically characterize the MAGs of uSGB 19436, including the MAGs from the example [3. Metagenomic analysis of the Ethiopian cohort](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0:-Example-03:-Metagenomic-application). The SGB we consider in this example (uSGB 19436) has been assigned to the Proteobacteria phylum according to the Jan19 SGB release.
-
-
----
 
 
 # Step 1. Retrieve the uSGB 19436 genome bins used in the PhyloPhlAn 3.0 Metagenomic application example
@@ -28,9 +25,6 @@ for i in $(grep uSGB_19436 ../03_metagenomic/output_metagenomic.tsv | cut -f1); 
     cp -a ../03_metagenomic/input_metagenomic/$i.fna input_bins/
 done
 ~~~
-
-
----
 
 
 # Step 2. Download other genomes of uSGB 19436
@@ -55,9 +49,6 @@ You'll find these two files in the example folder. To automatically download the
 ~~~
 
 
----
-
-
 # Step 3. Download reference genomes for each species in the Espilonproteobacteria class
 
 Now we are going to download up to one reference genome for each species in the Epsilonproteobacteria class with:
@@ -68,9 +59,6 @@ phylophlan_get_reference -g c__Espilonproteobacteria \
     -o input_bins \
     --verbose 2>&1 | tee logs/phylophlan_get_reference.log
 ~~~
-
-
----
 
 
 # Step 4. Download reference genomes from close phyla
@@ -85,9 +73,6 @@ for i in Spirochaetes Chlamydiae Planctomycetes Candidatus_Omintrophica Lentisph
         --verbose 2>&1 | tee logs/phylophlan_get_reference_${i}.log
 done;
 ~~~
-
-
----
 
 
 # Step 5. Build the phylogeny
@@ -126,9 +111,6 @@ phylophlan_write_config_file  \
     --tree2 raxml \
     --verbose 2>&1 | tee examples/05_proteobacteria/logs/phylophlan_write_config_file.log
 ~~~
-
-
----
 
 
 ![PhyloPhlAn 3.0: Example 05: Proteobacteria](ppa3_ex5.png)

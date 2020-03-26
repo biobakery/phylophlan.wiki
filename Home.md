@@ -11,9 +11,6 @@ Most likely the easiest way to understand how you can use PhyloPhlAn 3.0 in your
 5. [Phylogenetically characterization of an unknown SGB from the Proteobacteria phylum](https://github.com/biobakery/PhyloPhlAn/wiki/PhyloPhlAn-3.0:-Example-05:-Proteobacteria)
 
 
----
-
-
 # Installation
 
 There are three installation methods available, we recommend you to use the Conda-based ones to guarantee that all PhyloPhlAn 3.0 [dependencies](#dependencies) will be automatically satisfied.
@@ -60,9 +57,6 @@ PhyloPhlAn version 3.0 (1 April 2020)
 **Note 1**: The above version number and date might be different according to the version you have installed.
 
 
----
-
-
 # Citation
 
 If you used PhyloPhlAn please cite the following paper: 
@@ -70,9 +64,6 @@ If you used PhyloPhlAn please cite the following paper:
 **Precise phylogenetic analysis of microbial isolates and genomes from metagenomes using PhyloPhlAn 3.0**  
 _Francesco Asnicar_, _Andrew Maltez Thomas_, _Francesco Beghini_, _Claudia Mengoni_, _Serena Manara_, _Paolo Manghi_, _Qiyun Zhu_, _Mattia Bolzan_, _Fabio Cumbo_, _Uyen May_, _Jon G. Sanders_, _Moreno Zolfo_, _Evguenia Kopylova_, _Edoardo Pasolli_, _Rob Knight_, _Siavash Mirarab_, _Curtis Huttenhower_, and _Nicola Segata_  
 In review
-
-
----
 
 
 # Basic usage
@@ -175,9 +166,6 @@ PhyloPhlAn 3.0 is able to automatically download two databases of universal mark
 2. **AMPHORA2** (`-d amphora2`, 136 universal marker genes) presented in  *[Wu M, Scott AJ Bioinformatics 28.7 (2012)](https://academic.oup.com/bioinformatics/article/28/7/1033/210898)*
 
 Moreover, in addition to the two databases provided, as explained in the following [database setup](#database-setup) section, it is possible to retrieve a set of core proteins of a specific species, or even build custom databases starting from either a folder containing marker files or a multi-fasta file containing the marker sequences (e.g., multi-fasta file with the core genes sequences from Roary).
-
-
----
 
 
 # Expert usage
@@ -306,9 +294,6 @@ When using the PhyloPhlAn database (`-d phylophlan`), `--sort` will be automatic
 **Note**: the sort preference is used only for the super-matrix approach (concatenation).
 
 
----
-
-
 # Database setup
 
 To build a custom database, we provide the `phylophlan_setup_database` script to be run with the following syntax:
@@ -330,9 +315,6 @@ where:
 The database will be created in the same folder of the input file(s), or you can specify an output folder with the `-o` option.
 
 The `phylophlan_setup_database` script can also be used to automatically retrieve a set of core proteins of a specific species using the `-g` option (instead of the `-i` param). In this case, you need to specify the species name like `-g s__<species_name>`. This is also going to be the default name of the database if not differently specified with `-d`.
-
-
----
 
 
 # Configuration File
@@ -529,9 +511,6 @@ version = -i /../path_to_astral/../astral-4.11.1/test_data/song_mammals.424.gene
 **Note**: the order of the options for the `[tree1]` section can differ from the above example when the config is automatically generated.
 
 
----
-
-
 # PhyloPhlAn metagenomic SGBs
 
 PhyloPhlAn 3.0 allows you to assign to each bin that comes from a metagenomic assembly analysis its closest species-level genome bins (SGBs, as defined in *[Pasolli, E et al. Cell (2019)](https://doi.org/10.1016/j.cell.2019.01.001)*).
@@ -584,9 +563,6 @@ Similar to **Output 1.**, with the difference that the information reported are 
 In this case, `phylophlan_metagenomic` produces a square matrix of all pairwise distances of the only input bins against themselves.
 
 
----
-
-
 # Getting reference genomes of a specified species
 
 This feature is used for retrieving reference genomes of a specified taxonomy.
@@ -600,9 +576,6 @@ The `<label>` must represent any valid taxonomic level or the special case `all`
 * `-g s__<species_name>`: an example is given in [1. High-resolution phylogeny of 135 *Staphylococcus aureus* isolate genomes](https://github.com/biobakery/PhyloPhlAn/wiki/PhyloPhlAn-3.0:-Example-01:-S.-aureus)
 
 * `-g all`: an example is given in [2. Build the tree of life and insert newly sequenced genomes into it](https://github.com/biobakery/PhyloPhlAn/wiki/PhyloPhlAn-3.0:-Example-02:-Tree-of-life)
-
-
----
 
 
 # Finding strains in trees
@@ -625,9 +598,6 @@ phylophlan_strain_finder -i <input_tree> -m <mutation_rates.tsv>
 **Note**: PhyloPhlAn 3.0 outputs the `<mutation_rates.tsv>` table only if the parameter `--mutation_rates` is specified when executing `phylophlan`, as explained [here](#mutation-rates-table).
 
 
----
-
-
 # Drawing heatmaps to visualize the output from phylophlan_metagenomic
 
 The `phylophlan_draw_metagenomic` script can be used to visualize the results obtained form `phylophlan_metagenomic`. Its basic usage is:
@@ -644,9 +614,6 @@ where:
 **Note**: when building the mapping file, make sure the names used for bins are consistent with the ones used as inputs with `phylophlan_metagenomic`
 
 A usage example of `phylophlan_draw_metagenomic` is given in the example [3. Metagenomic analysis of the Ethiopian cohort](https://github.com/biobakery/PhyloPhlAn/wiki/PhyloPhlAn-3.0:-Example-03:-Metagenomic-application).
-
-
----
 
 
 # Requirements
@@ -670,9 +637,6 @@ PhyloPhlAn 3.0 also needs the following tools:
 * [USEARCH](https://www.drive5.com/usearch/) and/or [DIAMOND](https://ab.inf.uni-tuebingen.de/software/diamond) for database building and mapping of nucleotides and/or amino acids databases
 
 
----
-
-
 # Known Issues
 
 If you use DIAMOND, be aware that sometimes it may crash, most likely due to temporary files not removed.
@@ -687,9 +651,6 @@ What we advise to do to continue the analysis is, in this order:
 * If the previous solution does not work, re-start PhyloPhlAn changing the `-i` parameter with `-c` in order to clean all the `output` and `output/tmp` folders.
 
 * If also the previous solution does not work, re-start PhyloPhlAn with `--clean_all` and this will remove all installation and database files that are automatically generated at the first run of PhyloPhlAn 3.0.
-
-
----
 
 
 # `phylophlan.py`
@@ -909,9 +870,6 @@ Filename extensions:
 ~~~
 
 
----
-
-
 # `phylophlan_setup_database.py`
 
 This script is used to build a custom database and it should be used if the user decides not to use one of the two [databases provided](#databases). The output is a folder containing the markers ready to be used in `phylophlan` through the option `-d`, followed by the name of the said folder.
@@ -961,9 +919,6 @@ optional arguments:
   -v, --version         Print the current phylophlan_setup_database.py
                         version and exit
 ~~~
-
-
----
 
 
 # `phylophlan_write_config_file.py`
@@ -1051,9 +1006,6 @@ optional arguments:
 ~~~
 
 
----
-
-
 # `phylophlan_metagenomic.py`
 
 For each bin that comes from a metagenomic assembly analysis, this script reports the closest species-level genome bins (SGBs). This is particularly useful when the user needs to analyze bins assembled from metagenomes. The main output file to consider will be a tsv file containing, for each bin of interest, information about the SGB it has been assigned to.
@@ -1122,9 +1074,6 @@ optional arguments:
 ~~~
 
 
----
-
-
 # `phylophlan_get_reference.py`
 
 This script is used to get reference genomes of a specified species. This is particularly useful when the user needs to build a tree to confront samples with an existing one. When using the `-g` parameter, the output will be a directory with the requested genomes. Other information [here](#getting-reference-genomes-of-a-specified-species).
@@ -1169,9 +1118,6 @@ optional arguments:
   -v, --version         Print the current phylophlan_get_reference.py version
                         and exit
 ~~~
-
-
----
 
 
 # `phylophlan_strain_finder.py`
@@ -1223,9 +1169,6 @@ optional arguments:
 ~~~
 
 
----
-
-
 # `phylophlan_draw_metagenomic.py`
 
 This script can be used to visualize the results obtained with `phylophlan_metagenomic`. The outputs are two heatmaps, one showing the presence/absence of the top SGBs (customizable through `--top`) in the metagenomes, the other showing the number of kSGBs and uSGBs in each metagenome, and two relative output files containing the data used to build them.
@@ -1260,9 +1203,6 @@ optional arguments:
   -v, --version         Print the current phylophlan_draw_metagenomic.py
                         version and exit
 ~~~
-
-
----
 
 
 # PhyloPhlAn 1.0

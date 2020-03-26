@@ -1,10 +1,10 @@
 # High-resolution phylogeny of genomes and MAGs of a known species (*E. coli*)
 
----
-
 Go back to the main **[PhyloPhlAn 3.0 wiki](https://github.com/biobakery/PhyloPhlAn/wiki)**
 
+
 ---
+
 
 Before starting, make sure to have PhyloPhlAn 3.0 [installed](https://github.com/biobakery/PhyloPhlAn/wiki#installation) and to have already followed the first two steps of the tutorial in [3. Metagenomic analysis of the Ethiopian cohort](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0:-Example-03:-Metagenomic-application).
 
@@ -13,9 +13,6 @@ Before starting, make sure to have PhyloPhlAn 3.0 [installed](https://github.com
 * All the steps below are reported in the `run_04.sh` script
 
 By following these steps, the user will be able to build a high-resolution phylogeny of the *E. coli* genome bins found in the metagenomic analysis performed in [3. Metagenomic analysis of the Ethiopian cohort](https://github.com/biobakery/phylophlan/wiki/PhyloPhlAn-3.0:-Example-03:-Metagenomic-application).
-
-
----
 
 
 # Step 1. Retrieve the *E. coli* genome bins
@@ -31,9 +28,6 @@ done
 ~~~
 
 
----
-
-
 # Step 2. Generate a custom database of markers for *E. coli* UniRef90 proteins
 
 We will use `phylophlan_setup_database` to automatically retrieve the core set of UniRef90 proteins for the *E. coli* species.
@@ -42,9 +36,6 @@ We will use `phylophlan_setup_database` to automatically retrieve the core set o
 phylophlan_setup_database -g s__Escherichia_coli \
     --verbose 2>&1 | tee logs/phylophlan_setup_database.log
 ~~~
-
-
----
 
 
 # Step 3. Add *E. coli* reference genomes
@@ -57,9 +48,6 @@ phylophlan_get_reference -g s__Escherichia_coli \
     -n 200 \
     --verbose 2>&1 | tee logs/phylophlan_get_reference.log
 ~~~
-
-
----
 
 
 # Step 4. Build the phylogeny
@@ -95,9 +83,6 @@ phylophlan_write_config_file -o references_config.cfg \
     --tree1 fasttree \
     --tree2 raxml
 ~~~
-
-
----
 
 
 The output phylogeny will look like this:

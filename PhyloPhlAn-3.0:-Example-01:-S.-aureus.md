@@ -1,10 +1,10 @@
 # High-resolution phylogeny of 135 *Staphylococcus aureus* isolate genomes
 
----
-
 Go back to the main **[PhyloPhlAn 3.0 wiki](https://github.com/biobakery/PhyloPhlAn/wiki)**
 
+
 ---
+
 
 Before starting, make sure to have PhyloPhlAn 3.0 [installed](https://github.com/biobakery/PhyloPhlAn/wiki#installation).
 
@@ -13,9 +13,6 @@ Before starting, make sure to have PhyloPhlAn 3.0 [installed](https://github.com
 * All the steps below are reported in the `run_01.sh` script
 
 By following these steps, the user will be able to build a high-resolution phylogeny of 135 *S. aureus* isolate genomes as published in *[Manara, S et al. Genome Medicine (2018)](https://doi.org/10.1186/s13073-018-0593-7)*.
-
-
----
 
 
 # Step 1. Download the 135 *S. aureus* isolate genomes
@@ -40,9 +37,6 @@ done
 3. Manually download the genomes deposited in NCBI, Bioproject: [PRJNA400143](https://www.ncbi.nlm.nih.gov/bioproject/400143), and move the downloaded genomes into the `input_genomes` directory.
 
 
----
-
-
 # Step 2. Generate the database of UniRef90 core proteins for *S. aureus*
 
 Automatically retrieve the set of core UniRef90 proteins for the *S. aureus* species:
@@ -56,9 +50,6 @@ phylophlan_setup_database -g s__Staphylococcus_aureus \
 During the download, some UniRef90 might fail. PhyloPhlAn 3.0 will automatically try to resolve invalid IDs and re-download them.
 
 **Note**: if there are UniRef90 proteins that were not downloaded, they are reported in `<db_name>/<db_name>_core_proteins_not_mapped.txt`
-
-
----
 
 
 # Step 3. Build the phylogeny of the 135 *S. aureus* isolate genomes
@@ -104,9 +95,6 @@ phylophlan_write_config_file -o isolates_config.cfg \
     --tree1 fasttree \
     --tree2 raxml
 ~~~
-
-
----
 
 
 # Step 4. Add *S. aureus* reference genomes
@@ -158,9 +146,6 @@ phylophlan_write_config_file -o references_config.cfg \
 ~~~
 
 
----
-
-
 # Step 5. Visualize the phylogenetic tree with GraPhlAn
 
 The phylogeny obtined at the [**Step 3**](#step-3-build-the-phylogeny-of-the-135-s-aureus-isolate-genomes) above, can be visualized using any of the common tree editors ([see here for a list](https://en.wikipedia.org/wiki/List_of_phylogenetic_tree_visualization_software)).
@@ -184,9 +169,6 @@ graphlan.py --dpi 300 \
     graphlan/isolates_annotated.xml \
     graphlan/saureus_isolates.png
 ~~~
-
-
----
 
 
 ![ppa3_ex1.png](ppa3_ex1.png)

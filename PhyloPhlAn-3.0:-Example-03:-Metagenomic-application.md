@@ -1,10 +1,10 @@
 # **Metagenomic analysis of the Ethiopian cohort** #
 
----
-
 Go back to the main **[PhyloPhlAn 3.0 wiki](https://github.com/biobakery/PhyloPhlAn/wiki)**
 
+
 ---
+
 
 Before starting, make sure to have PhyloPhlAn 3.0 [installed].
 
@@ -13,9 +13,6 @@ Before starting, make sure to have PhyloPhlAn 3.0 [installed].
 * All the steps below are reported in the `run_03.sh` script
 
 By following these steps, the user will be able to build two heatmaps of the 21 species-level genome bins (SGBs) most prevalent in 50 Ethiopian metagenomes. 
-
-
----
 
 
 # Step 1. Download the Ethiopian genome bins
@@ -29,9 +26,6 @@ wget https://www.dropbox.com/s/fuafzwj67tguj31/ethiopian_mags.tar.bz2?dl=1 -O et
 mkdir -p input_metagenomic
 tar -xjf ethiopian_mags.tar.bz2 -C input_metagenomic/
 ~~~
-
-
----
 
 
 # Step 2. Assign a taxonomic label to each bin
@@ -48,9 +42,6 @@ phylophlan_metagenomic -i input_metagenomic \
 ~~~
 
 In this case, for each genome bin, we are interested in only the closest SGB (`-n 1`), which is reported in the output. If the genome bin has a [Mash](http://mash.readthedocs.org/) distance <5% from the reported SGB, we can consider that bin as part of it and assign the SGB's taxonomic label.
-
-
----
 
 
 # Step 3. Heatmaps of the top 21 SGBs found in the Ethiopian metagenomes
@@ -75,16 +66,10 @@ This will produce two heatmaps:
 2. The second heatmap shows how many uSGBs, kSGBs, and unassigned bins are present in each metagenome
 
 
----
-
-
 ![PhyloPhlAn 3.0: Example 03: Metagenomic application: presence / absence heatmap](ppa3_ex3_1.png)
 
 
 ![PhyloPhlAn 3.0: Example 03: Metagenomic application: counter uSGBs, kSGBs, unassinged heatmap](ppa3_ex3_2.png)
-
-
----
 
 
 # What to do after the SGBs profiling?
