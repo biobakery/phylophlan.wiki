@@ -70,7 +70,7 @@ The output files will be available in the `output_references` folder, and the ou
 
 **Note**: we use the `--diversity low` option because we are building a phylogenetic tree with genomes coming from a single bacterial species. If you would like to run PhyloPhlAn 3.0 with a different number of CPUs, modify the option `--nproc` as explained in the [Parallel computations](https://github.com/biobakery/PhyloPhlAn/wiki#parallel-computations) section.
 
-The configuration file provided can be easily generated with: 
+The configuration file provided can be easily generated with:
 
 ~~~Bash
 phylophlan_write_config_file -o references_config.cfg \

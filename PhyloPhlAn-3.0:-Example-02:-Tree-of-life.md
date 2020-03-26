@@ -43,7 +43,7 @@ phylophlan -i input_genomes \
     --fast \
     -o output_tol \
     --nproc 16 \
-    --verbose 2>&1 | tee logs/phylophlan.log 
+    --verbose 2>&1 | tee logs/phylophlan.log
 ~~~
 
 In this case, we specified both `--diversity high` and `--fast` since we want to use the configurations inside PhyloPhlAn 3.0 tuned for very-large phylogenies (see [here](https://github.com/biobakery/PhyloPhlAn/wiki#accurate-or-fast) for more information).
@@ -54,7 +54,7 @@ The output files produced by the pipeline are available in the output folder `ou
 
 The resulting tree can be visualized using all the common tree editors (see [here](https://en.wikipedia.org/wiki/List_of_phylogenetic_tree_visualization_software) for a list).
 
-The configuration file for this analysis is provided in the file `02_tol.cfg` and can be generated with the following command: 
+The configuration file for this analysis is provided in the file `02_tol.cfg` and can be generated with the following command:
 
 ~~~Bash
 phylophlan_write_config_file -d a \

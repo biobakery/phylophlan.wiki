@@ -12,7 +12,7 @@ Before starting, make sure to have PhyloPhlAn 3.0 [installed].
 * The commands in this tutorial assume that you are inside the tutorial folder `examples/03_metagenomic`
 * All the steps below are reported in the `run_03.sh` script
 
-By following these steps, the user will be able to build two heatmaps of the 21 species-level genome bins (SGBs) most prevalent in 50 Ethiopian metagenomes. 
+By following these steps, the user will be able to build two heatmaps of the 21 species-level genome bins (SGBs) most prevalent in 50 Ethiopian metagenomes.
 
 
 # Step 1. Download the Ethiopian genome bins
@@ -49,7 +49,7 @@ In this case, for each genome bin, we are interested in only the closest SGB (`-
 This step allows you to visualize the top 21 SGBs found in the Ethiopian metagenomes.
 
 To be able to do this, you need to provide a mapping file that maps each genome bin to the metagenome it was assembled from.
-The mapping file should be a tab-separated text file where the genome bins are listed in the first column and the corresponding metagenome in the second column. 
+The mapping file should be a tab-separated text file where the genome bins are listed in the first column and the corresponding metagenome in the second column.
 
 For this example, we are providing the mapping file `bin2meta.tsv` present inside the example folder.
 

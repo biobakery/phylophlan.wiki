@@ -59,7 +59,7 @@ PhyloPhlAn version 3.0 (1 April 2020)
 
 # Citation
 
-If you used PhyloPhlAn please cite the following paper: 
+If you used PhyloPhlAn please cite the following paper:
 
 **Precise phylogenetic analysis of microbial isolates and genomes from metagenomes using PhyloPhlAn 3.0**  
 _Francesco Asnicar_, _Andrew Maltez Thomas_, _Francesco Beghini_, _Claudia Mengoni_, _Serena Manara_, _Paolo Manghi_, _Qiyun Zhu_, _Mattia Bolzan_, _Fabio Cumbo_, _Uyen May_, _Jon G. Sanders_, _Moreno Zolfo_, _Evguenia Kopylova_, _Edoardo Pasolli_, _Rob Knight_, _Siavash Mirarab_, _Curtis Huttenhower_, and _Nicola Segata_  
@@ -846,7 +846,7 @@ Folder paths:
                         (default: phylophlan_databases/)
   --submat_folder SUBMAT_FOLDER
                         Path to the folder containing the substitution
-                        matrices to be used to compute the column score for 
+                        matrices to be used to compute the column score for
                         the subsampling step (default:
                         phylophlan_substitution_matrices/)
   --submod_folder SUBMOD_FOLDER
@@ -1104,8 +1104,8 @@ optional arguments:
                         Specify extension of the output files
                         (default: .fna.gz)
   -o OUTPUT, --output OUTPUT
-                        Specify the path to the output folder where to save 
-                        the files, required when -g/--get is specified 
+                        Specify the path to the output folder where to save
+                        the files, required when -g/--get is specified
                         (default: None)
   -n HOW_MANY, --how_many HOW_MANY
                         Specify how many reference genomes to download, where
@@ -1158,7 +1158,7 @@ optional arguments:
   --tree_format {newick,nexus,phyloxml,cdao,nexml}
                         Specify the format of the input tree (default: newick)
   -o OUTPUT, --output OUTPUT
-                        Specify the output filename. If not specified, it will 
+                        Specify the output filename. If not specified, it will
                         be stdout (default: None)
   --overwrite           Overwrite the output file if exists (default: False)
   -s {;,,,	}, --separator {;,,,	}
