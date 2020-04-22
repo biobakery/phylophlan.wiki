@@ -278,12 +278,14 @@ The format of the file is very simple, it should be a two-columns file separated
 
 For example, the first 5 lines of the `phylophlan.tsv` file:
 
-```p0000	PROTCATLG
+```
+p0000	PROTCATLG
 p0001	PROTCATLG
 p0002	PROTCATLG
 p0003	PROTCATLG
 p0004	PROTCATLG
-p0005	PROTCATCPREVF```
+p0005	PROTCATCPREVF
+```
 
 
 ## Mutation rates table
