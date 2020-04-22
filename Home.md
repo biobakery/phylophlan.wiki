@@ -270,6 +270,22 @@ However, the set of substitution matrices could be extended with user-defined on
 The user can generate its own substitution matrices using the scripts (`generate_matrices.sh` and `serialize_matrix.py`) provided into the `phylophlan_substitution_matrices` folder.
 
 
+## Substitution models
+
+If you are running a gene tree pipeline you have to specify also the `--maas` parameter providing a mapping file that specifies the substitution model to use for each specific marker. Within PhyloPhlAn you can find the `phylophlan.tsv` file (present inside the `phylophlan_substitution_models` folder) that lists the substitution models for each of the 400 universal markers of the PhyloPhlAn database.
+
+The format of the file is very simple, it should be a two-columns file separated by TAB, where in the first column you specify the name of the marker and in the second the name of the substitution model to use.
+
+For example, the first 5 lines of the `phylophlan.tsv` file:
+
+```p0000	PROTCATLG
+p0001	PROTCATLG
+p0002	PROTCATLG
+p0003	PROTCATLG
+p0004	PROTCATLG
+p0005	PROTCATCPREVF```
+
+
 ## Mutation rates table
 
 PhyloPhlAn 3.0 implements the `--mutation_rates` option that computes the amount of nucleotide or amino acid changes in each aligned marker.
