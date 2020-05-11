@@ -7,7 +7,7 @@ Most likely the easiest way to understand how you can use PhyloPhlAn 3.0 in your
 
 # Installation
 
-There are three installation methods available, we recommend you to use the Conda-based ones to guarantee that all PhyloPhlAn 3.0 [dependencies](#dependencies) will be automatically satisfied.
+There are two installation methods available, we recommend you to use the Conda-based ones to guarantee that all PhyloPhlAn 3.0 [dependencies](#dependencies) will be automatically satisfied.
 
 
 ## Conda package [easy]
@@ -17,6 +17,17 @@ This requires a working [Conda](https://conda.io/docs/user-guide/install/index.h
 ~~~Bash
 conda install -c bioconda phylophlan
 ~~~
+
+**Note 1**: we recommend you to install PhyloPhlAn in a new, dedicated environment so that all dependencies will be properly resolved by conda. This can be easily done with:
+```
+conda create -n "phylophlan" -c bioconda phylophlan=3.0
+```
+
+
+**Note 2**: for generating the four default configuration files, after the installation please execute:
+```
+phylophlan_write_default_configs.sh [output_folder]
+```
 
 
 ## Repository from GitHub [hard]
@@ -48,7 +59,7 @@ that should output:
 PhyloPhlAn version 3.0 (1 April 2020)
 ~~~
 
-**Note 1**: The above version number and date might be different according to the version you have installed.
+**Note**: The above version number and date might be different according to the version you have installed.
 
 
 # Citation
