@@ -358,8 +358,6 @@ In PhyloPhlAn 3.0 you can find the `phylophlan_write_default_configs.sh` script 
 
 More information about the supermatrix and supertree approaches are available in the following [section](#supermatrix-or-supertree-approach).
 
-**Note**: Please, if you have specified in your configuration file and are going to use diamond in your analysis, be aware that there are [known issues](#known-issues).
-
 
 ## Custom configuration file
 
@@ -385,7 +383,19 @@ where:
 * `-d`: indicates the type of database this configuration file is tailored for (a [detailed description is available here](#markdown-header-databases) )
 * `--db_dna`, `--map_dna`, `--msa`, `--trim`, `--tree1`, `--tree2`: indicate the sections the configuration file will contain
 
-**Note**: Please, if you have specified in your configuration file and are going to use diamond in your analysis, be aware that there are [known issues](#known-issues).
+**Note 1**: Please note that if you are going to use MAFFT and in your system either `/local-storage` or `/tmp` is available, it will be used for the temporary files by exporting the `TMPDIR` variable. If you want to change the temporary folder for MAFFT please add to (or edit) your config file under the `[msa]` section where MAFFT is specified:
+```
+environment = TMPDIR=/path/to/temp/folder
+```
+
+**Note 2**: Please note that if you specified fasttree in your configuration file the number of CPUs will be set to 3 as suggested in the [FastTree FAQs](http://www.microbesonline.org/fasttree/#FAQ). If you want to change the number of CPUs for fasttree you can add (or edit) your config file under the `[tree1]` section where fasttree is specified:
+```
+environment = OMP_NUM_THREADS=3
+```
+
+**Note 3**: Please, if you are going to use DIAMOND in your analysis, be aware that there are [known issues](#known-issues).
+
+**Note 4**: Please, if you are going to use MAFFT in your analysis, be aware that there are [known issues](#known-issues).
 
 
 ## Mandatory sections
@@ -495,9 +505,9 @@ command_line = #program_name# #params# #input# > #output#
 In the `command_line` option it is specified that there should be the information provided in the `program_name` option as the first element, followed by the information in the `params` option and the information about the `input` option.
 After the `input` option, there is the output redirect sign (`>`) followed by the `output` option.
 
-**Note 1**: no `input` option is specified, so PhyloPhlAn 3.0 will read the input from the standard input.
+**Note 1**: if no `input` option is specified, PhyloPhlAn 3.0 will read the input from the standard input.
 
-**Note 2**: no `output` option is specified, so PhyloPhlAn 3.0 will redirect the output to the output file.
+**Note 2**: if no `output` option is specified, PhyloPhlAn 3.0 will redirect the output to the output file.
 
 
 # Supermatrix or Supertree approach
@@ -662,12 +672,11 @@ PhyloPhlAn 3.0 also needs the following tools:
 
 # Known Issues
 
-If you use DIAMOND, be aware that sometimes it may crash, most likely due to temporary files not removed.
-This means that if PhyloPhlAn 3.0 crashes during the execution of DIAMOND, the user has to remove the last directory generated in the `output/tmp` folder and re-launch the main command to restart PhyloPhlan 3.0 from where it crashed.
-
 In general, given that PhyloPhlAn 3.0 is a pipeline that interacts with external software, it might happen that from time to time the failure of one of the external tools may cause an unwanted interruption of the execution.
 
-What we advise to do to continue the analysis is, in this order:
+If you use DIAMOND or MAFFT, be aware that sometimes they might crash, most likely due to temporary files not correctly removed.
+
+This means that if PhyloPhlAn 3.0 crashes during the execution of either DIAMOND or MAFFT, what we advise you to do to continue the analysis is, in this order:
 
 * Remove the last directory that has been generated in the `output/tmp` folder and re-launch the command, PhyloPhlan will re-start from where it failed, so the computation made up to that point is not lost.
 
