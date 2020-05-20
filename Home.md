@@ -2,7 +2,7 @@
 
 PhyloPhlAn 3.0 is an integrated pipeline for large-scale phylogenetic profiling of genomes and metagenomes.
 
-Most likely the easiest way to understand how you can use PhyloPhlAn 3.0 in your analysis is to check out the examples in the PhyloPhlAn [tutorial](https://github.com/biobakery/biobakery/wiki/PhyloPhlAn).
+Most likely the easiest way to understand how you can use PhyloPhlAn 3.0 in your analysis is to check out the examples in the PhyloPhlAn [tutorial](https://github.com/biobakery/biobakery/wiki/PhyloPhlAn3).
 
 
 # Installation
