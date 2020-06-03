@@ -340,6 +340,8 @@ The database will be created in the same folder of the input file(s), or you can
 
 The `phylophlan_setup_database` script can also be used to automatically retrieve a set of core proteins of a specific species using the `-g` option (instead of the `-i` param). In this case, you need to specify the species name like `-g s__<species_name>`. This is also going to be the default name of the database if not differently specified with `-d`.
 
+In this case, a set of UniRef90 species-specific proteins for the `species_name` provided will be downloaded. As UniRef90 IDs might change in time, you might see failed downloads in the output of the program for some of the proteins. The `phylophlan_setup_database` script will save them and re-try the download by using the UniRed APIs to resolve the old IDs into the new ones. If also the second attempt fails to download some of the UniRef90 proteins, those will be reported in the `<species_name>_core_proteins_not_mapped.txt` file, saved inside the database folder.
+
 
 # Configuration File
 
