@@ -181,17 +181,47 @@ If you wish to download the databases and make them available offline, you can f
 **Option 1.** The easiest thing to do is to run phylophlan from a machine with an internet connection specifying the database you want to use and the location where to store it using the `--databases_folder` param.
 
 ~~~Bash
-phylophlan [mandatory_params] -d phylophlan --databases_folder /opt/data/phylophlan/3.02 --verbose
-phylophlan [mandatory_params] -d amphora2 --databases_folder /opt/data/phylophlan/3.02 --verbose
+phylophlan [mandatory_params] -d phylophlan --databases_folder /my/databases/folder --verbose
+phylophlan [mandatory_params] -d amphora2 --databases_folder /my/databases/folder --verbose
 ~~~
 
-_Note_: You can kill the runs above as soon as the database is downloaded.
+_Note_: You can kill the runs above as soon as the database is downloaded and set up.
 
-**Option 2.** Alternatively, you can download the [`phylophlan_databases.txt`](http://cmprod1.cibio.unitn.it/databases/PhyloPhlAn/phylophlan_databases.txt) file and then download the files listed inside it:
+**Option 2.** Download the [`phylophlan_databases.txt`](http://cmprod1.cibio.unitn.it/databases/PhyloPhlAn/phylophlan_databases.txt) file and then download the files listed inside it and put them inside `/my/databases/folder`:
  * [`amphora2.tar`](http://cmprod1.cibio.unitn.it/databases/PhyloPhlAn/amphora2.tar)
  * [`amphora2.md5`](http://cmprod1.cibio.unitn.it/databases/PhyloPhlAn/amphora2.md5)
  * [`phylophlan.tar`](http://cmprod1.cibio.unitn.it/databases/PhyloPhlAn/phylophlan.tar)
  * [`phylophlan.md5`](http://cmprod1.cibio.unitn.it/databases/PhyloPhlAn/phylophlan.md5)
+
+_Note 1_: The following commands assume that the current working directory is `/my/databases/folder`.
+
+You can verify the md5 checksums of the `.tar` archives and compare them with those in the `.md5` file just downloaded:
+
+~~~Bash
+diff <(md5sum amphora2.tar) amphora2.md5
+diff <(md5sum phylophlan.tar) phylophlan.md5
+~~~
+
+Then you need to untar the tar files and decompress their contents:
+
+~~~Bash
+tar -xf amphora2.tar
+bzcat amphora2/*.bz2 > amphora2/amphora2.faa
+~~~
+
+~~~Bash
+tar -xf phylophlan.tar
+bunzip2 -k phylophlan/phylophlan.bz2
+~~~
+
+Finally you can index the databases, but in doing so you should make sure you use the very same version you'll specify in the PhyloPhlAn configuration file when running your phylogenetic analysis. For instance, if you are going to use `diamond` you can index the databases with the following commands:
+
+~~~Bash
+diamond makedb --in amphora2/amphora2.faa --db amphora2/amphora2
+diamond makedb --in phylophlan/phylophlan.faa --db phylophlan/phylophlan
+~~~
+
+_Note_: Thanks to [Eric Deveaud](https://github.com/EricDeveaud) for the suggestions in putting this section together.
 
 
 # Expert usage
