@@ -174,6 +174,26 @@ PhyloPhlAn 3.0 is able to automatically download two databases of universal mark
 Moreover, in addition to the two databases provided, as explained in the following [database setup](#database-setup) section, it is possible to retrieve a set of core proteins of a specific species, or even build custom databases starting from either a folder containing marker files or a multi-fasta file containing the marker sequences (e.g., multi-fasta file with the core genes sequences from Roary).
 
 
+### Offline installation
+
+If you wish to download the databases and make them available offline, you can follow one of the following options:
+
+**Option 1.** The easiest thing to do is to run phylophlan from a machine with an internet connection specifying the database you want to use and the location where to store it using the `--databases_folder` param.
+
+~~~Bash
+phylophlan [mandatory_params] -d phylophlan --databases_folder /opt/data/phylophlan/3.02 --verbose
+phylophlan [mandatory_params] -d amphora2 --databases_folder /opt/data/phylophlan/3.02 --verbose
+~~~
+
+_Note_: You can kill the runs above as soon as the database is downloaded.
+
+**Option 2.** Alternatively, you can download the [`phylophlan_databases.txt`](http://cmprod1.cibio.unitn.it/databases/PhyloPhlAn/phylophlan_databases.txt) file and then download the files listed inside it:
+ * [`amphora2.tar`](http://cmprod1.cibio.unitn.it/databases/PhyloPhlAn/amphora2.tar)
+ * [`amphora2.md5`](http://cmprod1.cibio.unitn.it/databases/PhyloPhlAn/amphora2.md5)
+ * [`phylophlan.tar`](http://cmprod1.cibio.unitn.it/databases/PhyloPhlAn/phylophlan.tar)
+ * [`phylophlan.md5`](http://cmprod1.cibio.unitn.it/databases/PhyloPhlAn/phylophlan.md5)
+
+
 # Expert usage
 
 In this section, we provide as many details as possible for the parameters and configurations available in PhyloPhlAn 3.0.
