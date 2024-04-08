@@ -1,13 +1,13 @@
-# PhyloPhlAn 3.0
+# PhyloPhlAn 3
 
-PhyloPhlAn 3.0 is an integrated pipeline for large-scale phylogenetic profiling of genomes and metagenomes.
+PhyloPhlAn is an integrated pipeline for large-scale phylogenetic profiling of genomes and metagenomes.
 
-Most likely the easiest way to understand how you can use PhyloPhlAn 3.0 in your analysis is to check out the examples in the PhyloPhlAn [tutorial](https://github.com/biobakery/biobakery/wiki/PhyloPhlAn3).
+Most likely the easiest way to understand how you can use PhyloPhlAn in your analysis is to check out the examples in the PhyloPhlAn [tutorial](https://github.com/biobakery/biobakery/wiki/PhyloPhlAn3).
 
 
 # Installation
 
-There are two installation methods available, we recommend you to use the Conda-based ones to guarantee that all PhyloPhlAn 3.0 [dependencies](#dependencies) will be automatically satisfied.
+There are two installation methods available, we recommend you use the Conda-based ones to guarantee that all PhyloPhlAn [dependencies](#dependencies) will be automatically satisfied.
 
 
 ## Conda package [easy]
@@ -18,9 +18,9 @@ This requires a working [Conda](https://conda.io/docs/user-guide/install/index.h
 conda install -c bioconda phylophlan
 ~~~
 
-**Note 1**: we recommend you to install PhyloPhlAn in a new, dedicated environment so that all dependencies will be properly resolved by conda. This can be easily done with:
+**Note 1**: we recommend you install PhyloPhlAn in a new, dedicated environment so that all dependencies will be properly resolved by conda. This can be easily done with:
 ```
-conda create -n "phylophlan" -c bioconda phylophlan=3.0
+conda create -n "phylophlan" -c bioconda phylophlan=3.1.1
 ```
 
 
@@ -42,12 +42,12 @@ cd phylophlan
 python setup.py install
 ~~~
 
-**Step 2**: Install the [Dependencies and Tools](#requirements) necessary to run the PhyloPhlAn 3.0 pipeline
+**Step 2**: Install the [Dependencies and Tools](#requirements) necessary to run PhyloPhlAn
 
 
-## Test PhyloPhlAn 3.0 installation
+## Test PhyloPhlAn installation
 
-To verify that PhyloPhlAn 3.0 is properly installed, you can execute the following command:
+To verify that PhyloPhlAn is properly installed, you can execute the following command:
 
 ~~~Bash
 phylophlan --version
