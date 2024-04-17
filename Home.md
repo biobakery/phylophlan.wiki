@@ -56,7 +56,7 @@ phylophlan --version
 that should output:
 
 ~~~
-PhyloPhlAn version 3.0 (1 April 2020)
+PhyloPhlAn version 3.1.68 (6 March 2024)
 ~~~
 
 **Note**: The above version number and date might be different according to the version you have installed.
@@ -86,12 +86,12 @@ where:
 * `<input_folder>` is the folder containing your input genomes and/or proteomes, a [detailed description is available here](#input-files)
 * `<database>` is the name of the database of markers to use, a [detailed description is available here](#databases)
 * `--diversity` takes value in {`low`, `medium`, `high`} and it's used to automatically set the analysis to the type of phylogeny to build, a [detailed description is available here](#diversity)
-* `<configuration_file>` is the path to the configuration file necessary to properly run PhyloPhlAn 3.0, a [detailed description is available here](#configuration-file)
+* `<configuration_file>` is the path to the configuration file necessary to properly run PhyloPhlAn 3, a [detailed description is available here](#configuration-file)
 
 
 ## Input Files
 
-PhyloPhlAn 3.0 takes FASTA files (also compressed in Gzip, `.gz` and/or Bzip2, `.bz2`) as input.
+PhyloPhlAn 3 takes FASTA files (also compressed in Gzip, `.gz` and/or Bzip2, `.bz2`) as input.
 Inputs can be both genomes and proteomes, also mixed, and by default genomes and proteomes are distinguished by the `.fna` and `.faa` extension, respectively.
 
 If needed, genomes and proteomes file extensions can be specified using the `--genome_extension` and `--proteome_extension` params, respectively.
@@ -99,7 +99,7 @@ If needed, genomes and proteomes file extensions can be specified using the `--g
 
 ## Nucleotide or Amino acid
 
-When using PhyloPhlAn 3.0, the user can customize each step of the pipeline to build the tree (marker genes identification, multiple sequence alignment, concatenation or gene trees inference, and phylogeny reconstruction) by specifying the desired tools in the [configuration file](#configuration-file). These steps should be tuned according to the type of markers present in the database and the input used in the analysis:
+When using PhyloPhlAn 3, the user can customize each step of the pipeline to build the tree (marker genes identification, multiple sequence alignment, concatenation or gene trees inference, and phylogeny reconstruction) by specifying the desired tools in the [configuration file](#configuration-file). These steps should be tuned according to the type of markers present in the database and the input used in the analysis:
 
 * when both markers and inputs are nucleotides, the phylogenetic analysis will be done on nucleotides and the configuration file should specify the tools and params to work with nucleotides
 * when markers are proteins and inputs a mix of genomes and proteomes, it will proceed in translated sequence space, so amino acids. If the inputs are all genomes, the user can decide to specify the `--force_nucletides` parameter to perform the phylogenetic analysis on nucleotides. The configuration file should be created using the `--force_nucleotides` parameter with the `phylophlan_write_config_file` script.
@@ -120,7 +120,7 @@ The user can choose among three values:
 
 ## Accurate or Fast
 
-If not specified, PhyloPhlAn 3.0 will automatically run with the `--accurate` option, which will consider more phylogenetic positions and should result in a more accurate phylogenetic reconstruction.
+If not specified, PhyloPhlAn 3 will automatically run with the `--accurate` option, which will consider more phylogenetic positions and should result in a more accurate phylogenetic reconstruction.
 
 The `--fast` option can be specified to have a faster phylogenetic pipeline.
 
@@ -129,7 +129,7 @@ Both options will affect several other parameters that depend on the `--diversit
 
 ## Output
 
-All files produced by PhyloPhlAn 3.0 are available in the `<input_folder>_<database>` folder (or in the folder specified with `--output_folder`).
+All files produced by PhyloPhlAn 3 are available in the `<input_folder>_<database>` folder (or in the folder specified with `--output_folder`).
 
 Inside there is a temporary folder (`<input_folder>_<database>/tmp`) that contains all the intermediate and temporary files produced during the analysis.
 
@@ -156,7 +156,7 @@ phylophlan -i <input_folder> \
     --nproc <N>
 ~~~
 
-Please note that regardless of the number of CPUs specified with `--nproc`, PhyloPhlAn 3.0 will run:
+Please note that regardless of the number of CPUs specified with `--nproc`, PhyloPhlAn 3 will run:
 
 1. RAxML with no more than 20 CPUs in the case `--nproc` is greater than 20 as in our experience using more than 20 CPUs with RAxML does not shorten the computational time required for the phylogeny reconstruction.
 2. FastTree with 3 CPUs (as suggested in the [FastTree FAQs](http://www.microbesonline.org/fasttree/#FAQ)) but this is not regulated by the `--nproc` param because FastTree uses the `OMP_NUM_THREADS` variable, which is defined in the configuration file.
@@ -166,7 +166,7 @@ Please note that regardless of the number of CPUs specified with `--nproc`, Phyl
 
 ## Databases
 
-PhyloPhlAn 3.0 is able to automatically download two databases of universal markers for prokaryotes:
+PhyloPhlAn 3 is able to automatically download two databases of universal markers for prokaryotes:
 
 1. **PhyloPhlAn** (`-d phylophlan`, 400 universal marker genes) presented in *[Segata, N et al. NatComm 4:2304 (2013)](https://www.nature.com/articles/ncomms3304)*
 2. **AMPHORA2** (`-d amphora2`, 136 universal marker genes) presented in  *[Wu M, Scott AJ Bioinformatics 28.7 (2012)](https://academic.oup.com/bioinformatics/article/28/7/1033/210898)*
@@ -226,12 +226,12 @@ _Note_: Thanks to [Eric Deveaud](https://github.com/EricDeveaud) for the suggest
 
 # Expert usage
 
-In this section, we provide as many details as possible for the parameters and configurations available in PhyloPhlAn 3.0.
+In this section, we provide as many details as possible for the parameters and configurations available in PhyloPhlAn 3.
 
 
 ## Quality control of inputs and phylogenetic markers
 
-When building a phylogeny, PhyloPhlAn 3.0 makes sure that input genomes/proteomes and markers respect a certain threshold of quality. It is possible to customize these thresholds through the two following parameters:
+When building a phylogeny, PhyloPhlAn 3 makes sure that input genomes/proteomes and markers respect a certain threshold of quality. It is possible to customize these thresholds through the two following parameters:
 
 * `--min_num_proteins <n>`: used to discard proteomes (.faa) with less than the specified number of proteins. Default is 1.
 * `--min_len_protein <n>`: this parameter is associated with the previous one and it is used to specify the minimum length of a protein in the proteomes. Proteins shorter than this value will not be considered. Default is 50.
@@ -278,7 +278,7 @@ The default is `None`, the trimming step will not be performed.
 
 Site subsampling strategy allows retaining only a certain amount of phylogenetically relevant positions (selected based on the [scoring function](#scoring-function)).
 
-In PhyloPhlAn 3.0, you can specify the subsample strategy using the `--subsample` parameter.
+In PhyloPhlAn 3, you can specify the subsample strategy using the `--subsample` parameter.
 
 There are several options available that will set a different amount of retained positions:
 
@@ -303,7 +303,7 @@ The default is `None`. In this case, the subsampling will not be performed and t
 
 ## Scoring function
 
-In PhyloPhlAn 3.0, a scoring function is used to assign a phylogenetic score to each column in the MSAs, that will be then used to rank the MSA positions to retain a subset of them (see [Subsampling](#subsampling)).
+In PhyloPhlAn 3, a scoring function is used to assign a phylogenetic score to each column in the MSAs, that will be then used to rank the MSA positions to retain a subset of them (see [Subsampling](#subsampling)).
 
 The `--scoring_function` parameter allows three different scoring functions:
 
@@ -327,7 +327,7 @@ Substitution matrices can be specified using the `--submat` param that could ass
 | `miqs` | substitution matrix proposed by *[Tomii K and Kazunori Y Humana Press, New York, NY, 1415 (2016)](https://doi.org/10.1007/978-1-4939-3572-7_11)* |
 | `pfasum60` | substitution matrix proposed by *[Keul F et al. BMC Bioinformatics 18.1 (2017)](http://dx.doi.org/10.1186/s12859-017-1703-z)* |
 
-The substitution matrices presented above are distributed within PhyloPhlAn 3.0.
+The substitution matrices presented above are distributed within PhyloPhlAn 3.
 However, the set of substitution matrices could be extended with user-defined ones.
 The user can generate its own substitution matrices using the scripts (`generate_matrices.sh` and `serialize_matrix.py`) provided into the `phylophlan_substitution_matrices` folder.
 
@@ -352,7 +352,7 @@ p0005	PROTCATCPREVF
 
 ## Mutation rates table
 
-PhyloPhlAn 3.0 implements the `--mutation_rates` option that computes the amount of nucleotide or amino acid changes in each aligned marker.
+PhyloPhlAn 3 implements the `--mutation_rates` option that computes the amount of nucleotide or amino acid changes in each aligned marker.
 
 In the  output folder `<input_folder>_<database>/mutation_rates/`, you can find a mutation rate table for all the markers whereas the `<input_folder>_<database>/mutation_rates.tsv` output file contains the summarized mutation rates table for the complete multiple sequence alignment.
 
@@ -361,7 +361,7 @@ The upper-triangular of the mutation rates table contains the decimal value of t
 
 ## Sorting
 
-Using the `--sort` parameter it is possible to sort the markers and hence force PhyloPhlAn 3.0 to consider them in a specific order when concatenating the sequences.
+Using the `--sort` parameter it is possible to sort the markers and hence force PhyloPhlAn 3 to consider them in a specific order when concatenating the sequences.
 
 When using the PhyloPhlAn database (`-d phylophlan`), `--sort` will be automatically set to `True`.
 
@@ -395,14 +395,14 @@ In this case, a set of UniRef90 species-specific proteins for the `species_name`
 
 # Configuration File
 
-PhyloPhlAn 3.0 relies on the configuration file for handling the external software and their parameters.
+PhyloPhlAn 3 relies on the configuration file for handling the external software and their parameters.
 
 A configuration file can be specified in `phylophlan` with `-f <config_file>`.
 
 A configuration file is composed of different sections (some are [mandatory](#mandatory-sections) and needed to ensure to execute the minimum steps in the pipeline to complete a phylogenetic analysis, and some are [optional](#optional-sections)).
 Each section refers to a specific step in the phylogenetic pipeline and contains all the details for the external software to be correctly executed.
 
-In PhyloPhlAn 3.0 you can find the `phylophlan_write_default_configs.sh` script that will generate four ready-to-use configuration files:
+In PhyloPhlAn 3 you can find the `phylophlan_write_default_configs.sh` script that will generate four ready-to-use configuration files:
 
 * `supermatrix_aa.cfg`
 * `supermatrix_nt.cfg`
@@ -475,7 +475,7 @@ The following sections are strictly required in any configuration file:
 
 ## Integrating new tools in the framework
 
-PhyloPhlAn 3.0 allows users to integrate new tools that are not available in the framework, as well as their parameters, for each of the different steps. This is done by manually editing the configuration file or creating a new configuration file with the desired tools/parameters.
+PhyloPhlAn 3 allows users to integrate new tools that are not available in the framework, as well as their parameters, for each of the different steps. This is done by manually editing the configuration file or creating a new configuration file with the desired tools/parameters.
 
 **Important**: The only requirement for this integration is that the input and output files of the tool to be integrated are in the same format used by PhyloPhlAn.
 
@@ -489,7 +489,7 @@ version = --version
 command_line = #program_name# #params# #input# > #output#
 ~~~
 
-And here is the same section manually modified to use Clustal Omega that is not a default option in PhyloPhlAn 3.0 for the MSA:
+And here is the same section manually modified to use Clustal Omega that is not a default option in PhyloPhlAn 3 for the MSA:
 
 ~~~
 [msa]
@@ -558,23 +558,23 @@ command_line = #program_name# #params# #input# > #output#
 In the `command_line` option it is specified that there should be the information provided in the `program_name` option as the first element, followed by the information in the `params` option and the information about the `input` option.
 After the `input` option, there is the output redirect sign (`>`) followed by the `output` option.
 
-**Note 1**: if no `input` option is specified, PhyloPhlAn 3.0 will read the input from the standard input.
+**Note 1**: if no `input` option is specified, PhyloPhlAn 3 will read the input from the standard input.
 
-**Note 2**: if no `output` option is specified, PhyloPhlAn 3.0 will redirect the output to the output file.
+**Note 2**: if no `output` option is specified, PhyloPhlAn 3 will redirect the output to the output file.
 
 
 # Supermatrix or Supertree approach
 
-PhyloPhlAn 3.0 allows performing either a Supermatrix (or concatenation) pipeline or a Supertree (or gene trees) pipeline.
+PhyloPhlAn 3 allows performing either a Supermatrix (or concatenation) pipeline or a Supertree (or gene trees) pipeline.
 
 The type of phylogenetic pipeline that will be executed is determined based on the settings present in the configuration file.
 
 
 ## Supermatrix (or concatenation)
 
-The Supermatrix pipeline is the default in PhyloPhlAn 3.0, determined also by the [mandatory sections](#mandatory-sections).
+The Supermatrix pipeline is the default in PhyloPhlAn 3, determined also by the [mandatory sections](#mandatory-sections).
 
-In other words, when neither `gene_tree1` nor `gene_tree2` sections are present in the configuration file, PhyloPhlAn 3.0 will perform a concatenation pipeline.
+In other words, when neither `gene_tree1` nor `gene_tree2` sections are present in the configuration file, PhyloPhlAn 3 will perform a concatenation pipeline.
 
 
 ## Supertree (or gene trees)
@@ -597,14 +597,14 @@ version = -i /../path_to_astral/../astral-4.11.1/test_data/song_mammals.424.gene
 **Note**: the order of the options for the `[tree1]` section can differ from the above example when the config is automatically generated.
 
 
-# PhyloPhlAn metagenomic SGBs
+# PhyloPhlAn assign SGBs
 
-PhyloPhlAn 3.0 allows you to assign to each bin that comes from a metagenomic assembly analysis its closest species-level genome bins (SGBs, as defined in *[Pasolli, E et al. Cell (2019)](https://doi.org/10.1016/j.cell.2019.01.001)*).
+PhyloPhlAn 3 allows you to assign to each bin that comes from a metagenomic assembly analysis its closest species-level genome bins (SGBs, as defined in *[Pasolli, E et al. Cell (2019)](https://doi.org/10.1016/j.cell.2019.01.001)*).
 
 The only mandatory parameter is `-i`, followed by the name of the input directory that contains the bins, for example:
 
 ~~~Bash
-phylophlan_metagenomic -i <input_folder>
+phylophlan_assign_sgbs -i <input_folder>
 ~~~
 
 Other parameters that can be specified are:
@@ -613,12 +613,12 @@ Other parameters that can be specified are:
 * `-n`: allows you to decide how many SGBs (sorted by increasing average genomic distance) will be reported for each input bin in the output file, the keyword `all` is accepted. If not specified, default is `10`
 * `--nproc`: allows you to set how many CPUs can be used. Default is `1`
 
-A practical example of its usage is given in the example [3. Metagenomic analysis of the Ethiopian cohort](https://github.com/biobakery/PhyloPhlAn/wiki/PhyloPhlAn-3.0:-Example-03:-Metagenomic-application)
+A practical example of its usage is given in the example [3. Metagenomic analysis of the Ethiopian cohort](https://github.com/biobakery/biobakery/wiki/PhyloPhlAn-3:-Example-03:-Metagenomic-application)
 
 
 ## Output description
 
-The `phylophlan_metagenomic` script has three different types of outputs: **(1)** list of the top `-n/--how_many` SGBs sorted by their average Mash distance, **(2)** closest SGB, GGB, FGB, and reference genomes, and **(3)** "all vs. all" matrix of all pairwise Mash distances.
+The `phylophlan_assign_sgbs` script has three different types of outputs: **(1)** list of the top `-n/--how_many` SGBs sorted by their average Mash distance, **(2)** closest SGB, GGB, FGB, and reference genomes, and **(3)** "all vs. all" matrix of all pairwise Mash distances.
 
 
 **Output 1**
@@ -646,7 +646,7 @@ Similar to **Output 1.**, with the difference that the information reported are 
 
 **Output 3**
 
-In this case, `phylophlan_metagenomic` produces a square matrix of all pairwise distances of the only input bins against themselves.
+In this case, `phylophlan_assign_sgbs` produces a square matrix of all pairwise distances of the only input bins against themselves.
 
 
 # Getting reference genomes of a specified species
@@ -666,7 +666,7 @@ The `<label>` must represent any valid taxonomic level or the special case `all`
 
 # Finding strains in trees
 
-The `phylophlan_strain_finder` script can be used to automatically detect subtrees in a phylogeny that are likely representing a strain, based on  two measures that can be computed during the PhyloPhlAn 3.0 phylogenetic analysis: the phylogenetic distance and the mutation rates between all nodes of a subtree.
+The `phylophlan_strain_finder` script can be used to automatically detect subtrees in a phylogeny that are likely representing a strain, based on  two measures that can be computed during the PhyloPhlAn 3 phylogenetic analysis: the phylogenetic distance and the mutation rates between all nodes of a subtree.
 
 These threshold values for these two measures can be tuned using:
 
@@ -681,12 +681,12 @@ The `phylophlan_strain_finder` script requires as input the phylogenetic tree (`
 phylophlan_strain_finder -i <input_tree> -m <mutation_rates.tsv>
 ~~~
 
-**Note**: PhyloPhlAn 3.0 outputs the `<mutation_rates.tsv>` table only if the parameter `--mutation_rates` is specified when executing `phylophlan`, as explained [here](#mutation-rates-table).
+**Note**: PhyloPhlAn 3 outputs the `<mutation_rates.tsv>` table only if the parameter `--mutation_rates` is specified when executing `phylophlan`, as explained [here](#mutation-rates-table).
 
 
-# Drawing heatmaps to visualize the output from phylophlan_metagenomic
+# Drawing heatmaps to visualize the output from phylophlan_assign_sgbs
 
-The `phylophlan_draw_metagenomic` script can be used to visualize the results obtained form `phylophlan_metagenomic`. Its basic usage is:
+The `phylophlan_draw_metagenomic` script can be used to visualize the results obtained form `phylophlan_assign_sgbs`. Its basic usage is:
 
 ~~~Bash
 phylophlan_draw_metagenomic -i <output_metagenomic> --map <bin2meta.tsv>
@@ -694,12 +694,12 @@ phylophlan_draw_metagenomic -i <output_metagenomic> --map <bin2meta.tsv>
 
 where:
 
-* `<output_metagenomic>`: is the output file generated by `phylophlan_metagenomic` as detailed [above](#phylophlan-metagenomic-sgbs)
+* `<output_metagenomic>`: is the output file generated by `phylophlan_assign_sgbs` as detailed [above](#phylophlan-metagenomic-sgbs)
 * `<bin2meta.tsv>`: is a mapping file that links each bin to the metagenome it has been reconstructed from. It is a tab-separated file where the input bins are in the first column and metagenomes in the second column
 
-**Note**: when building the mapping file, make sure the names used for bins are consistent with the ones used as inputs with `phylophlan_metagenomic`
+**Note**: when building the mapping file, make sure the names used for bins are consistent with the ones used as inputs with `phylophlan_assign_sgbs`
 
-A usage example of `phylophlan_draw_metagenomic` is given in the example [3. Metagenomic analysis of the Ethiopian cohort](https://github.com/biobakery/PhyloPhlAn/wiki/PhyloPhlAn-3.0:-Example-03:-Metagenomic-application).
+A usage example of `phylophlan_draw_metagenomic` is given in the example [3. Metagenomic analysis of the Ethiopian cohort](https://github.com/biobakery/biobakery/wiki/PhyloPhlAn-3:-Example-03:-Metagenomic-application).
 
 
 # Requirements
@@ -714,7 +714,7 @@ A usage example of `phylophlan_draw_metagenomic` is given in the example [3. Met
 
 ## External Tools
 
-PhyloPhlAn 3.0 also needs the following tools:
+PhyloPhlAn 3 also needs the following tools:
 
 * At least one phylogenetic inference software tool: [RAxML](https://sco.h-its.org/exelixis/web/software/raxml/), [FastTree](http://www.microbesonline.org/fasttree/), [IQ-TREE](http://www.iqtree.org/)
 * At least one multiple sequence alignment tool: [MUSCLE](https://www.drive5.com/muscle/), [MAFFT](https://mafft.cbrc.jp/alignment/software/), [Opal](http://opal.cs.arizona.edu/index.html), [UPP](https://github.com/smirarab/sepp/blob/master/README.UPP.md)
@@ -725,22 +725,22 @@ PhyloPhlAn 3.0 also needs the following tools:
 
 # Known Issues
 
-In general, given that PhyloPhlAn 3.0 is a pipeline that interacts with external software, it might happen that from time to time the failure of one of the external tools may cause an unwanted interruption of the execution.
+In general, given that PhyloPhlAn 3 is a pipeline that interacts with external software, it might happen that from time to time the failure of one of the external tools may cause an unwanted interruption of the execution.
 
 If you use DIAMOND or MAFFT, be aware that sometimes they might crash, most likely due to temporary files not correctly removed.
 
-This means that if PhyloPhlAn 3.0 crashes during the execution of either DIAMOND or MAFFT, what we advise you to do to continue the analysis is, in this order:
+This means that if PhyloPhlAn 3 crashes during the execution of either DIAMOND or MAFFT, what we advise you to do to continue the analysis is, in this order:
 
 * Remove the last directory that has been generated in the `output/tmp` folder and re-launch the command, PhyloPhlan will re-start from where it failed, so the computation made up to that point is not lost.
 
 * If the previous solution does not work, re-start PhyloPhlAn changing the `-i` parameter with `-c` in order to clean all the `output` and `output/tmp` folders.
 
-* If also the previous solution does not work, re-start PhyloPhlAn with `--clean_all` and this will remove all installation and database files that are automatically generated at the first run of PhyloPhlAn 3.0.
+* If also the previous solution does not work, re-start PhyloPhlAn with `--clean_all` and this will remove all installation and database files that are automatically generated at the first run of PhyloPhlAn 3.
 
 
 # `phylophlan.py`
 
-This is the main PhyloPhlAn 3.0 script, other information available [here](#basic-usage).
+This is the main PhyloPhlAn 3 script, other information available [here](#basic-usage).
 
 ~~~
 usage: phylophlan.py [-h] [-i PROJECT_NAME | -c CLEAN] [-o OUTPUT]
@@ -1091,21 +1091,21 @@ optional arguments:
 ~~~
 
 
-# `phylophlan_metagenomic.py`
+# `phylophlan_assign_sgbs.py`
 
 For each bin that comes from a metagenomic assembly analysis, this script reports the closest species-level genome bins (SGBs). This is particularly useful when the user needs to analyze bins assembled from metagenomes. The main output file to consider will be a tsv file containing, for each bin of interest, information about the SGB it has been assigned to.
 Other information [here](#phylophlan-metagenomic-sgbs).
 
 ~~~
-usage: phylophlan_metagenomic.py [-h] [-i INPUT] [-o OUTPUT_PREFIX]
+usage: phylophlan_assign_sgbs.py [-h] [-i INPUT] [-o OUTPUT_PREFIX]
                                  [-d DATABASE] [--database_list]
                                  [--database_update] [-e INPUT_EXTENSION]
                                  [-n HOW_MANY] [--nproc NPROC]
                                  [--database_folder DATABASE_FOLDER]
-                                 [--only_input] [--add_ggb] [--add_fgb]
+                                 [--only_input] [--add_ggb_fgb]
                                  [--overwrite] [--verbose] [-v]
 
-The phylophlan_metagenomic.py script assigns SGB and taxonomy to a given set of
+The phylophlan_assign_sgbs.py script assigns SGB and taxonomy to a given set of
 input genomes. Outputs can be of three types: (1) for each input genome,
 returns the list of the closest -n/--how_many SGBs sorted by average Mash
 distance; (2) for each input genome, returns the closest SGB, GGB, FGB, and
@@ -1143,18 +1143,13 @@ optional arguments:
                         (default: phylophlan_databases/)
   --only_input          If specified, provide a distance matrix between only
                         the input genomes provided (default: False)
-  --add_ggb             If specified, add GGB assignments. If specified with
-                        --add_fgb, then -n/--how_many will be set to 1 and
-                        will be adding a column that reports the closest
-                        reference genome (default: False)
-  --add_fgb             If specified, add FGB assignments. If specified with
-                        --add_ggb, then -n/--how_many will be set to 1 and
-                        will be adding a column that reports the closest
-                        reference genome (default: False)
+  --add_ggb_fgb         If specified adds GGB and FGB assignments. It will be 
+                        adding a column for each that reports the closest reference 
+                        genome, -n/--how_many will be set to 1 (default: False)
   --overwrite           If specified, overwrite the output file if exists
                         (default: False)
   --verbose             Print more stuff (default: False)
-  -v, --version         Print the current phylophlan_metagenomic.py version
+  -v, --version         Print the current phylophlan_assign_sgbs.py version
                         and exit
 ~~~
 
@@ -1256,7 +1251,7 @@ optional arguments:
 
 # `phylophlan_draw_metagenomic.py`
 
-This script can be used to visualize the results obtained with `phylophlan_metagenomic`. The outputs are two heatmaps, one showing the presence/absence of the top SGBs (customizable through `--top`) in the metagenomes, the other showing the number of kSGBs and uSGBs in each metagenome, and two relative output files containing the data used to build them.
+This script can be used to visualize the results obtained with `phylophlan_assign_sgbs`. The outputs are two heatmaps, one showing the presence/absence of the top SGBs (customizable through `--top`) in the metagenomes, the other showing the number of kSGBs and uSGBs in each metagenome, and two relative output files containing the data used to build them.
 Other information [here](#drawing-heatmaps-to-visualize-the-output-from-phylophlan_metagenomicpy)
 
 ~~~
@@ -1265,7 +1260,7 @@ usage: phylophlan_draw_metagenomic.py [-h] -i INPUT -m MAP [--top TOP]
                                       [-f F] [--verbose] [-v]
 
 The phylophlan_draw_metagenomic.py script takes as input the output table
-generated from the phylophlan_metagenomic.py script and produces two heatmap
+generated from the phylophlan_assign_sgbs.py script and produces two heatmap
 figures: (1) presence/absence heatmap of the SGBs in the metagenomic samples;
 and (2) heatmap showing the amount of kSGBs and uSGBs in each metagenome.
 
@@ -1273,7 +1268,7 @@ optional arguments:
   -h, --help            Show this help message and exit
   -i INPUT, --input INPUT
                         The input file generated from
-                        phylophlan_metagenomic.py (default: None)
+                        phylophlan_assign_sgbs.py (default: None)
   -m MAP, --map MAP     A mapping file that maps each bin to its metagenome
                         (default: None)
   --top TOP             The number of SGBs to display in the figure (default:
